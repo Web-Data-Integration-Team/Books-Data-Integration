@@ -1,0 +1,46 @@
+{
+  "config_sha256": "a56d8fca85c0a5273102ab27c768a8817eddde8c9430755c8d96c63e489b7c8c",
+  "dev_results_sha256": {
+    "baseline/amazon_dbpedia_development_metrics.json": "f40a908465e14d937a86ee531a5ccbcd74fc9199d7072e908b20dcdcd54fbc23",
+    "baseline/goodreads_dbpedia_development_metrics.json": "b3795678f4f4bf9afaf6c0d0734017695d1a0dc3700d166436fb313a91958518",
+    "treatment/amazon_dbpedia_development_metrics.json": "6b66e42ec55e3672230e375086ee9502cfdccf8e1e63036aeddc365c151d3cc2",
+    "treatment/goodreads_dbpedia_development_metrics.json": "59bab058cf7e0d162c22bf82b403ebb391341b95a9b71d04925a9396611449f3"
+  },
+  "feature_names": [
+    "StringComparator(title_clean, jaro_winkler, tokenization=char, list_strategy=None)",
+    "StringComparator(title_clean, levenshtein, tokenization=char, list_strategy=None)",
+    "StringComparator(title, jaccard, tokenization=word, list_strategy=None)",
+    "StringComparator(title_after_colon, jaro_winkler, tokenization=char, list_strategy=None)",
+    "StringComparator(first_author, jaro_winkler, tokenization=char, list_strategy=None)",
+    "StringComparator(authors_author, jaccard, tokenization=word, list_strategy=best_match)",
+    "StringComparator(publisher_clean, jaccard, tokenization=word, list_strategy=None)",
+    "StringComparator(publisher_norm, jaccard, tokenization=word, list_strategy=None)",
+    "NumericComparator(year, absolute_difference, list_strategy=None)",
+    "NumericComparator(page_count, relative_difference, list_strategy=None)",
+    "StringComparator(format_clean, jaro_winkler, tokenization=char, list_strategy=None)",
+    "StringComparator(language_clean, jaro_winkler, tokenization=char, list_strategy=None)",
+    "BothPresent(year)",
+    "BothPresent(page_count)",
+    "BothPresent(publisher)",
+    "BothPresent(format)"
+  ],
+  "fitted_model_sha256": {
+    "baseline/amazon_dbpedia_model.joblib": "059d775103329bdc69c77b6f17875acf60e4988dc4c85723953f981d5c6fa43b",
+    "baseline/goodreads_dbpedia_model.joblib": "99fe68f4061559000de058263bc6af9c39a5a2dc5de423271589b1c189be4556",
+    "treatment/amazon_dbpedia_model.joblib": "530ff199c242731df15f651ad3cf56262ebb64a20c5acb95e630cdcde5f4395d",
+    "treatment/goodreads_dbpedia_model.joblib": "1ff84b7f3b3afcf14dc844be57d88e741241bf5bdb1da7469673c1afb27ed815"
+  },
+  "locked_at_utc": "2026-11-27T10:03:29.476475+00:00",
+  "model": {
+    "class": "sklearn.ensemble.RandomForestClassifier",
+    "fixed_for_both_arms": true,
+    "parameters": {
+      "class_weight": null,
+      "max_depth": null,
+      "n_estimators": 100,
+      "random_state": 42
+    },
+    "threshold": 0.5
+  },
+  "test_label_values_read": false
+}

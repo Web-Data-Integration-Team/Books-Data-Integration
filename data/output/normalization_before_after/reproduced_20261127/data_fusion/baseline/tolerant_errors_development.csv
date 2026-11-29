@@ -1,0 +1,16 @@
+eval_id,attribute,expected,predicted,strict_correct,tolerant_correct
+amazon_id_38872,title,The Caller,Caller,False,False
+dbpedia_id_55405,title,Trinity,Trinity: A Graphic History of the First Atomic Bomb,False,False
+dbpedia_id_19007,title,Hush,Hush: An Irish Princess' Tale,False,False
+dbpedia_id_26827,authors_author,['Ali Novak'],"['Ali Novak', 'Fallzswimmer']",False,False
+dbpedia_id_28903,publisher,HarperCollins,HarperCollinsChildren’sBooks,False,False
+dbpedia_id_14779,publisher,University of Queensland Press,University of Queensland Pr (Australia),False,False
+amazon_id_15673,publisher,Pocket Books,Gallery Books,False,False
+dbpedia_id_19007,publisher,Atheneum,Atheneum Books for Young Readers,False,False
+amazon_id_7026,publisher,Jove Books,Berkley,False,False
+dbpedia_id_27788,publication_date,1994,,False,False
+dbpedia_id_28903,page_count,616.0,400.0,False,False
+amazon_id_29139,page_count,437.0,422.0,False,False
+dbpedia_id_31382,page_count,241.0,255.0,False,False
+dbpedia_id_3499,page_count,422.0,432.0,False,False
+dbpedia_id_2714,page_count,316.0,336.0,False,False

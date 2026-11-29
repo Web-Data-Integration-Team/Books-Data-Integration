@@ -1,0 +1,53 @@
+attribute,function,pos,order,trust_order,strict_accuracy,strict_correct,strict_denominator,tolerant_accuracy,tolerant_correct,tolerant_denominator
+title,longest_string,0,,-,0.6666666666666666,16,24,0.7083333333333334,17,24
+title,shortest_string,1,,-,0.875,21,24,0.875,21,24
+title,voting,2,,-,0.75,18,24,0.75,18,24
+title,prefer_higher_trust,3,"['goodreads', 'amazon', 'dbpedia']",goodreads > amazon > dbpedia,0.75,18,24,0.75,18,24
+title,prefer_higher_trust,3,"['goodreads', 'dbpedia', 'amazon']",goodreads > dbpedia > amazon,0.75,18,24,0.75,18,24
+title,prefer_higher_trust,3,"['amazon', 'goodreads', 'dbpedia']",amazon > goodreads > dbpedia,0.75,18,24,0.75,18,24
+title,prefer_higher_trust,3,"['amazon', 'dbpedia', 'goodreads']",amazon > dbpedia > goodreads,0.8333333333333334,20,24,0.875,21,24
+title,prefer_higher_trust,3,"['dbpedia', 'goodreads', 'amazon']",dbpedia > goodreads > amazon,0.7916666666666666,19,24,0.8333333333333334,20,24
+title,prefer_higher_trust,3,"['dbpedia', 'amazon', 'goodreads']",dbpedia > amazon > goodreads,0.7916666666666666,19,24,0.8333333333333334,20,24
+authors_author,union,0,,-,0.9166666666666666,22,24,0.9166666666666666,22,24
+authors_author,intersection,1,,-,0.9166666666666666,22,24,0.9166666666666666,22,24
+authors_author,intersection_k_sources,2,,-,0.9166666666666666,22,24,0.9166666666666666,22,24
+authors_author,prefer_higher_trust,3,"['goodreads', 'amazon', 'dbpedia']",goodreads > amazon > dbpedia,0.9583333333333334,23,24,0.9583333333333334,23,24
+authors_author,prefer_higher_trust,3,"['goodreads', 'dbpedia', 'amazon']",goodreads > dbpedia > amazon,0.9583333333333334,23,24,0.9583333333333334,23,24
+authors_author,prefer_higher_trust,3,"['amazon', 'goodreads', 'dbpedia']",amazon > goodreads > dbpedia,0.9166666666666666,22,24,0.9166666666666666,22,24
+authors_author,prefer_higher_trust,3,"['amazon', 'dbpedia', 'goodreads']",amazon > dbpedia > goodreads,0.9166666666666666,22,24,0.9166666666666666,22,24
+authors_author,prefer_higher_trust,3,"['dbpedia', 'goodreads', 'amazon']",dbpedia > goodreads > amazon,0.9583333333333334,23,24,0.9583333333333334,23,24
+authors_author,prefer_higher_trust,3,"['dbpedia', 'amazon', 'goodreads']",dbpedia > amazon > goodreads,0.9166666666666666,22,24,0.9166666666666666,22,24
+publisher,longest_string,0,,-,0.3333333333333333,8,24,0.7083333333333334,17,24
+publisher,voting,1,,-,0.5833333333333334,14,24,0.75,18,24
+publisher,prefer_higher_trust,2,"['goodreads', 'amazon', 'dbpedia']",goodreads > amazon > dbpedia,0.5833333333333334,14,24,0.75,18,24
+publisher,prefer_higher_trust,2,"['goodreads', 'dbpedia', 'amazon']",goodreads > dbpedia > amazon,0.5833333333333334,14,24,0.75,18,24
+publisher,prefer_higher_trust,2,"['amazon', 'goodreads', 'dbpedia']",amazon > goodreads > dbpedia,0.5833333333333334,14,24,0.7916666666666666,19,24
+publisher,prefer_higher_trust,2,"['amazon', 'dbpedia', 'goodreads']",amazon > dbpedia > goodreads,0.5,12,24,0.7916666666666666,19,24
+publisher,prefer_higher_trust,2,"['dbpedia', 'goodreads', 'amazon']",dbpedia > goodreads > amazon,0.4583333333333333,11,24,0.75,18,24
+publisher,prefer_higher_trust,2,"['dbpedia', 'amazon', 'goodreads']",dbpedia > amazon > goodreads,0.4583333333333333,11,24,0.7916666666666666,19,24
+publisher,publisher_vote,3,"['goodreads', 'amazon', 'dbpedia']",goodreads > amazon > dbpedia,0.4583333333333333,11,24,0.75,18,24
+publisher,publisher_vote,3,"['goodreads', 'dbpedia', 'amazon']",goodreads > dbpedia > amazon,0.4583333333333333,11,24,0.75,18,24
+publisher,publisher_vote,3,"['amazon', 'goodreads', 'dbpedia']",amazon > goodreads > dbpedia,0.4583333333333333,11,24,0.7916666666666666,19,24
+publisher,publisher_vote,3,"['amazon', 'dbpedia', 'goodreads']",amazon > dbpedia > goodreads,0.5,12,24,0.7916666666666666,19,24
+publisher,publisher_vote,3,"['dbpedia', 'goodreads', 'amazon']",dbpedia > goodreads > amazon,0.5,12,24,0.75,18,24
+publisher,publisher_vote,3,"['dbpedia', 'amazon', 'goodreads']",dbpedia > amazon > goodreads,0.5,12,24,0.7916666666666666,19,24
+publication_date,voting,0,,-,0.9583333333333334,23,24,0.9583333333333334,23,24
+publication_date,earliest,1,,-,0.875,21,24,0.875,21,24
+publication_date,most_recent,2,,-,0.9583333333333334,23,24,0.9583333333333334,23,24
+publication_date,prefer_higher_trust,3,"['goodreads', 'amazon', 'dbpedia']",goodreads > amazon > dbpedia,0.9583333333333334,23,24,0.9583333333333334,23,24
+publication_date,prefer_higher_trust,3,"['goodreads', 'dbpedia', 'amazon']",goodreads > dbpedia > amazon,0.9583333333333334,23,24,0.9583333333333334,23,24
+publication_date,prefer_higher_trust,3,"['amazon', 'goodreads', 'dbpedia']",amazon > goodreads > dbpedia,0.9583333333333334,23,24,0.9583333333333334,23,24
+publication_date,prefer_higher_trust,3,"['amazon', 'dbpedia', 'goodreads']",amazon > dbpedia > goodreads,0.9166666666666666,22,24,0.9166666666666666,22,24
+publication_date,prefer_higher_trust,3,"['dbpedia', 'goodreads', 'amazon']",dbpedia > goodreads > amazon,0.875,21,24,0.875,21,24
+publication_date,prefer_higher_trust,3,"['dbpedia', 'amazon', 'goodreads']",dbpedia > amazon > goodreads,0.875,21,24,0.875,21,24
+page_count,median,0,,-,0.2608695652173913,6,23,0.6521739130434783,15,23
+page_count,average,1,,-,0.2608695652173913,6,23,0.6956521739130435,16,23
+page_count,maximum,2,,-,0.34782608695652173,8,23,0.5217391304347826,12,23
+page_count,minimum,3,,-,0.5652173913043478,13,23,0.782608695652174,18,23
+page_count,voting,4,,-,0.391304347826087,9,23,0.6521739130434783,15,23
+page_count,prefer_higher_trust,5,"['goodreads', 'amazon', 'dbpedia']",goodreads > amazon > dbpedia,0.391304347826087,9,23,0.6956521739130435,16,23
+page_count,prefer_higher_trust,5,"['goodreads', 'dbpedia', 'amazon']",goodreads > dbpedia > amazon,0.43478260869565216,10,23,0.7391304347826086,17,23
+page_count,prefer_higher_trust,5,"['amazon', 'goodreads', 'dbpedia']",amazon > goodreads > dbpedia,0.30434782608695654,7,23,0.5217391304347826,12,23
+page_count,prefer_higher_trust,5,"['amazon', 'dbpedia', 'goodreads']",amazon > dbpedia > goodreads,0.4782608695652174,11,23,0.5652173913043478,13,23
+page_count,prefer_higher_trust,5,"['dbpedia', 'goodreads', 'amazon']",dbpedia > goodreads > amazon,0.6086956521739131,14,23,0.7391304347826086,17,23
+page_count,prefer_higher_trust,5,"['dbpedia', 'amazon', 'goodreads']",dbpedia > amazon > goodreads,0.5217391304347826,12,23,0.6521739130434783,15,23

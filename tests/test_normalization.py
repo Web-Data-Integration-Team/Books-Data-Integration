@@ -28,11 +28,28 @@ def test_publication_year_preserves_missing_and_rejects_unrecognized_values():
     assert normalize_publication_year(None) is None
 
 
-def test_publisher_normalization_retains_distinguishing_terms_and_handles_missing():
+def test_publisher_normalization_uses_minji_stopwords_parentheticals_and_fallback():
     assert normalize_publisher("Hill and Wang") == normalize_publisher("Hill & Wang")
-    assert "press" in pub_tokens("Penguin Press")
-    assert "books" not in pub_tokens("Penguin Books")
+    assert normalize_publisher("Penguin Books") == "penguin"
+    assert normalize_publisher("Penguin Press") == "penguin"
+    assert normalize_publisher("Penguin Group") == "penguin"
+    assert normalize_publisher("Penguin Sons") == "penguin"
+    assert normalize_publisher("Penguin (USA)") == "penguin"
+    assert normalize_publisher("Penguin (New York)") == "penguin"
+    assert normalize_publisher("Penguin (UK) Books") == "penguin"
+    # Minji's fallback retains all original normalized tokens if the stop list removes every token.
+    assert normalize_publisher("The Book Group") == "book group the"
+    # Apostrophes are deleted without a special possessive-s rule.
+    assert normalize_publisher("Putnam's Sons") == "putnams"
+    assert normalize_publisher("Putnam Sons") == "putnam"
+    assert normalize_publisher("St. Martin's") == "martins st"
     assert pub_tokens(None) == set()
+    assert normalize_publisher(None) == ""
     assert pub_jaccard(None, None) == 0.0
-    assert pub_jaccard("Penguin Books", "Penguin Press") < 1.0
-    assert pub_jaccard("Penguin Group (USA)", "Penguin Group (UK)") < 1.0
+    assert pub_jaccard("Penguin Books", "Penguin Press") == 1.0
+
+
+def test_empty_publishers_never_compare_as_a_match():
+    assert pub_jaccard("", "") == 0.0
+    assert pub_jaccard("   ", None) == 0.0
+    assert pub_jaccard(None, "Penguin Press") == 0.0

@@ -1,0 +1,7 @@
+attribute,denominator,strict_correct,strict_accuracy,tolerant_correct,tolerant_accuracy,strict_errors,tolerant_errors
+title,24,23,0.9583333333333334,23,0.9583333333333334,1,1
+authors_author,24,21,0.875,22,0.9166666666666666,3,2
+publisher,24,14,0.5833333333333334,18,0.75,10,6
+publication_date,24,24,1.0,24,1.0,0,0
+page_count,23,10,0.43478260869565216,14,0.6086956521739131,13,9
+OVERALL,119,92,0.773109243697479,101,0.8487394957983193,27,18

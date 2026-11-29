@@ -1,0 +1,19 @@
+eval_id,attribute,expected,predicted,strict_correct,tolerant_correct
+dbpedia_id_47159,title,Corpus Delicti,The Method,False,False
+amazon_id_32034,authors_author,['Kristen Proby'],['Kristen Pro'],False,False
+amazon_id_7012,authors_author,"['James Patterson', 'David Ellis']",['James Patterson'],False,False
+dbpedia_id_48916,publisher,Amulet Books,Harry N. Abrams,False,False
+dbpedia_id_43574,publisher,Bloomsbury Children's Books,Bloomsbury USA Childrens,False,False
+amazon_id_4065,publisher,Pocket Books,MTV Books,False,False
+dbpedia_id_34457,publisher,"Little, Brown and Company","Little, Brown Books for Young Readers",False,False
+amazon_id_19576,publisher,Penguin Books,Penguin Classics,False,False
+amazon_id_1766,publisher,William Morrow,William Morrow Paperbacks,False,False
+amazon_id_12559,page_count,320.0,352.0,False,False
+amazon_id_32034,page_count,261.0,246.0,False,False
+amazon_id_21101,page_count,321.0,336.0,False,False
+amazon_id_39987,page_count,358.0,368.0,False,False
+amazon_id_7012,page_count,431.0,448.0,False,False
+amazon_id_31645,page_count,439.0,391.0,False,False
+amazon_id_32719,page_count,324.0,336.0,False,False
+amazon_id_3589,page_count,420.0,432.0,False,False
+dbpedia_id_29362,page_count,373.0,365.0,False,False

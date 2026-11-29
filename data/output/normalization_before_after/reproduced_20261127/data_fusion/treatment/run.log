@@ -1,0 +1,137 @@
+2026-11-27 11:36:14,454 INFO Starting treatment normalization arm
+2026-11-27 11:36:18,469 INFO Registered fuser for attribute 'title' using rule 'longest_string'
+2026-11-27 11:36:24,332 INFO Registered fuser for attribute 'title' using rule 'shortest_string'
+2026-11-27 11:36:30,864 INFO Registered fuser for attribute 'title' using rule 'voting'
+2026-11-27 11:36:36,968 INFO Registered fuser for attribute 'title' using rule 'prefer_higher_trust'
+2026-11-27 11:36:43,457 INFO Registered fuser for attribute 'title' using rule 'prefer_higher_trust'
+2026-11-27 11:36:49,923 INFO Registered fuser for attribute 'title' using rule 'prefer_higher_trust'
+2026-11-27 11:36:56,618 INFO Registered fuser for attribute 'title' using rule 'prefer_higher_trust'
+2026-11-27 11:37:03,214 INFO Registered fuser for attribute 'title' using rule 'prefer_higher_trust'
+2026-11-27 11:37:09,847 INFO Registered fuser for attribute 'title' using rule 'prefer_higher_trust'
+2026-11-27 11:37:16,463 INFO Registered fuser for attribute 'authors_author' using rule 'union'
+2026-11-27 11:37:23,114 INFO Registered fuser for attribute 'authors_author' using rule 'intersection'
+2026-11-27 11:37:29,389 INFO Registered fuser for attribute 'authors_author' using rule 'intersection_k_sources'
+2026-11-27 11:37:36,081 INFO Registered fuser for attribute 'authors_author' using rule 'prefer_higher_trust'
+2026-11-27 11:37:42,703 INFO Registered fuser for attribute 'authors_author' using rule 'prefer_higher_trust'
+2026-11-27 11:37:49,541 INFO Registered fuser for attribute 'authors_author' using rule 'prefer_higher_trust'
+2026-11-27 11:37:56,368 INFO Registered fuser for attribute 'authors_author' using rule 'prefer_higher_trust'
+2026-11-27 11:38:03,252 INFO Registered fuser for attribute 'authors_author' using rule 'prefer_higher_trust'
+2026-11-27 11:38:09,685 INFO Registered fuser for attribute 'authors_author' using rule 'prefer_higher_trust'
+2026-11-27 11:38:16,359 INFO Registered fuser for attribute 'publisher' using rule 'longest_string'
+2026-11-27 11:38:23,325 INFO Registered fuser for attribute 'publisher' using rule 'voting'
+2026-11-27 11:38:29,717 INFO Registered fuser for attribute 'publisher' using rule 'prefer_higher_trust'
+2026-11-27 11:38:36,126 INFO Registered fuser for attribute 'publisher' using rule 'prefer_higher_trust'
+2026-11-27 11:38:42,663 INFO Registered fuser for attribute 'publisher' using rule 'prefer_higher_trust'
+2026-11-27 11:38:49,653 INFO Registered fuser for attribute 'publisher' using rule 'prefer_higher_trust'
+2026-11-27 11:38:56,085 INFO Registered fuser for attribute 'publisher' using rule 'prefer_higher_trust'
+2026-11-27 11:39:02,966 INFO Registered fuser for attribute 'publisher' using rule 'prefer_higher_trust'
+2026-11-27 11:39:09,851 INFO Registered fuser for attribute 'publisher' using rule 'publisher_vote'
+2026-11-27 11:39:16,849 INFO Registered fuser for attribute 'publisher' using rule 'publisher_vote'
+2026-11-27 11:39:23,335 INFO Registered fuser for attribute 'publisher' using rule 'publisher_vote'
+2026-11-27 11:39:30,118 INFO Registered fuser for attribute 'publisher' using rule 'publisher_vote'
+2026-11-27 11:39:37,224 INFO Registered fuser for attribute 'publisher' using rule 'publisher_vote'
+2026-11-27 11:39:43,783 INFO Registered fuser for attribute 'publisher' using rule 'publisher_vote'
+2026-11-27 11:39:50,197 INFO Registered fuser for attribute 'publication_date' using rule 'voting'
+2026-11-27 11:39:56,719 INFO Registered fuser for attribute 'publication_date' using rule 'earliest'
+2026-11-27 11:40:28,970 INFO Registered fuser for attribute 'publication_date' using rule 'most_recent'
+2026-11-27 11:41:02,403 INFO Registered fuser for attribute 'publication_date' using rule 'prefer_higher_trust'
+2026-11-27 11:41:08,745 INFO Registered fuser for attribute 'publication_date' using rule 'prefer_higher_trust'
+2026-11-27 11:41:15,021 INFO Registered fuser for attribute 'publication_date' using rule 'prefer_higher_trust'
+2026-11-27 11:41:21,450 INFO Registered fuser for attribute 'publication_date' using rule 'prefer_higher_trust'
+2026-11-27 11:41:27,874 INFO Registered fuser for attribute 'publication_date' using rule 'prefer_higher_trust'
+2026-11-27 11:41:33,873 INFO Registered fuser for attribute 'publication_date' using rule 'prefer_higher_trust'
+2026-11-27 11:41:40,163 INFO Registered fuser for attribute 'page_count' using rule 'median'
+2026-11-27 11:41:46,425 INFO Registered fuser for attribute 'page_count' using rule 'average'
+2026-11-27 11:41:52,821 INFO Registered fuser for attribute 'page_count' using rule 'maximum'
+2026-11-27 11:41:59,375 INFO Registered fuser for attribute 'page_count' using rule 'minimum'
+2026-11-27 11:42:05,373 INFO Registered fuser for attribute 'page_count' using rule 'voting'
+2026-11-27 11:42:11,651 INFO Registered fuser for attribute 'page_count' using rule 'prefer_higher_trust'
+2026-11-27 11:42:17,771 INFO Registered fuser for attribute 'page_count' using rule 'prefer_higher_trust'
+2026-11-27 11:42:24,133 INFO Registered fuser for attribute 'page_count' using rule 'prefer_higher_trust'
+2026-11-27 11:42:30,363 INFO Registered fuser for attribute 'page_count' using rule 'prefer_higher_trust'
+2026-11-27 11:42:36,463 INFO Registered fuser for attribute 'page_count' using rule 'prefer_higher_trust'
+2026-11-27 11:42:42,647 INFO Registered fuser for attribute 'page_count' using rule 'prefer_higher_trust'
+2026-11-27 11:42:48,588 INFO Registered fuser for attribute 'title' using rule 'shortest_string'
+2026-11-27 11:42:48,588 INFO Registered fuser for attribute 'publisher' using rule 'prefer_higher_trust'
+2026-11-27 11:42:48,588 INFO Registered fuser for attribute 'publication_date' using rule 'voting'
+2026-11-27 11:42:48,588 INFO Registered fuser for attribute 'format' using rule 'prefer_higher_trust'
+2026-11-27 11:42:48,589 INFO Registered fuser for attribute 'language' using rule 'prefer_higher_trust'
+2026-11-27 11:42:48,589 INFO Registered fuser for attribute 'authors_author' using rule 'prefer_higher_trust'
+2026-11-27 11:42:48,590 INFO Registered fuser for attribute 'page_count' using rule 'minimum'
+2026-11-27 11:42:48,590 INFO Registered fuser for attribute 'rating' using rule 'median'
+2026-11-27 11:42:48,590 INFO Registered fuser for attribute 'ratings_count' using rule 'median'
+2026-11-27 11:42:48,591 INFO Registered fuser for attribute 'price' using rule 'prefer_higher_trust'
+2026-11-27 11:42:48,591 INFO Registered fuser for attribute 'genres_genre' using rule 'prefer_higher_trust'
+2026-11-27 11:42:48,591 INFO Registered fuser for attribute 'edition' using rule 'prefer_higher_trust'
+2026-11-27 11:42:48,591 INFO Registered fuser for attribute 'awards_award' using rule 'prefer_higher_trust'
+2026-11-27 11:42:48,592 INFO Registered evaluation function for attribute 'title' with params {'threshold': 0.8}
+2026-11-27 11:42:48,592 INFO Registered evaluation function for attribute 'authors_author' with params {'threshold': 0.8}
+2026-11-27 11:42:48,592 INFO Registered evaluation function for attribute 'format' with params {'threshold': 0.8}
+2026-11-27 11:42:48,592 INFO Registered evaluation function for attribute 'publisher' with params {'threshold': 0.8}
+2026-11-27 11:42:48,592 INFO Registered evaluation function for attribute 'publication_date'
+2026-11-27 11:42:48,593 INFO Registered evaluation function for attribute 'page_count' with params {'tolerance': 0.02}
+2026-11-27 11:42:48,594 INFO Selected strategies: [{'attribute': 'title', 'function': 'shortest_string', 'trust_order': '-', 'selection': 'development grid'}, {'attribute': 'publisher', 'function': 'prefer_higher_trust', 'trust_order': 'amazon > goodreads > dbpedia', 'selection': 'development grid'}, {'attribute': 'publication_date', 'function': 'voting', 'trust_order': '-', 'selection': 'development grid'}, {'attribute': 'format', 'function': 'prefer_higher_trust', 'trust_order': 'amazon > goodreads > dbpedia', 'selection': 'fixed source rule'}, {'attribute': 'language', 'function': 'prefer_higher_trust', 'trust_order': 'amazon > goodreads > dbpedia', 'selection': 'fixed source rule'}, {'attribute': 'authors_author', 'function': 'prefer_higher_trust', 'trust_order': 'goodreads > amazon > dbpedia', 'selection': 'development grid'}, {'attribute': 'page_count', 'function': 'minimum', 'trust_order': '-', 'selection': 'development grid'}, {'attribute': 'rating', 'function': 'median', 'trust_order': '-', 'selection': 'fixed source rule'}, {'attribute': 'ratings_count', 'function': 'median', 'trust_order': '-', 'selection': 'fixed source rule'}, {'attribute': 'price', 'function': 'prefer_higher_trust', 'trust_order': 'amazon > goodreads > dbpedia', 'selection': 'fixed source rule'}, {'attribute': 'genres_genre', 'function': 'prefer_higher_trust', 'trust_order': 'goodreads > amazon > dbpedia', 'selection': 'fixed, no gold truth'}, {'attribute': 'edition', 'function': 'prefer_higher_trust', 'trust_order': 'amazon > goodreads > dbpedia', 'selection': 'fixed, no gold truth'}, {'attribute': 'awards_award', 'function': 'prefer_higher_trust', 'trust_order': 'goodreads > amazon > dbpedia', 'selection': 'fixed, no gold truth'}]
+2026-11-27 11:42:48,594 INFO Fusion debug logging enabled; refer to /Users/snezihoglu/Downloads/Books-Data-Integration/data/output/normalization_before_after/reproduced_20261127/data_fusion/treatment/fusion_debug.jsonl for detailed traces.
+2026-11-27 11:42:48,594 INFO Starting data fusion with strategy 'Normalization_treatment'
+2026-11-27 11:42:48,595 INFO *    Loading correspondences    *
+2026-11-27 11:42:48,644 INFO Correspondence ID coverage: matched 23802 of 23802 unique IDs
+2026-11-27 11:42:52,500 INFO Created 139147 record groups from 13076 correspondences
+2026-11-27 11:42:52,510 INFO Group Size Distribution of 139147 clusters:
+2026-11-27 11:42:52,510 INFO 	Cluster Size	| Frequency	| Percentage
+2026-11-27 11:42:52,511 INFO 	──────────────────────────────────────────────────
+2026-11-27 11:42:52,511 INFO 		2	|	9801	|	7.04%
+2026-11-27 11:42:52,511 INFO 		3	|	1400	|	1.01%
+2026-11-27 11:42:52,734 INFO Attribute Consistencies:
+2026-11-27 11:42:52,734 INFO     _id: 0.00
+2026-11-27 11:42:52,734 INFO     authors_author: 0.77
+2026-11-27 11:42:52,735 INFO     authors_raw: 0.41
+2026-11-27 11:42:52,735 INFO     awards_award: 1.00
+2026-11-27 11:42:52,735 INFO     edition: 0.92
+2026-11-27 11:42:52,735 INFO     format: 0.90
+2026-11-27 11:42:52,736 INFO     genres_genre: 0.18
+2026-11-27 11:42:52,736 INFO     id: 0.00
+2026-11-27 11:42:52,736 INFO     language: 0.95
+2026-11-27 11:42:52,736 INFO     page_count: 0.40
+2026-11-27 11:42:52,736 INFO     price: 0.72
+2026-11-27 11:42:52,737 INFO     publication_date: 0.81
+2026-11-27 11:42:52,737 INFO     publication_date_raw: 0.47
+2026-11-27 11:42:52,737 INFO     publisher: 0.41
+2026-11-27 11:42:52,737 INFO     rating: 0.64
+2026-11-27 11:42:52,737 INFO     ratings_count: 0.64
+2026-11-27 11:42:52,738 INFO     title: 0.42
+2026-11-27 11:42:52,738 INFO     title_raw: 0.21
+2026-11-27 11:42:52,738 INFO *    Running data fusion    *
+2026-11-27 11:43:02,488 INFO Fusion complete: 139147 records from 139147 groups
+2026-11-27 11:43:02,489 INFO Fusion time: 13.89 seconds
+2026-11-27 11:43:02,586 INFO DataSet density: 0.76
+2026-11-27 11:43:02,586 INFO Attributes densities:
+2026-11-27 11:43:02,594 INFO     _id: 1.00
+2026-11-27 11:43:02,597 INFO     authors_author: 0.96
+2026-11-27 11:43:02,599 INFO     authors_raw: 0.96
+2026-11-27 11:43:02,602 INFO     awards_award: 0.08
+2026-11-27 11:43:02,604 INFO     edition: 0.21
+2026-11-27 11:43:02,610 INFO     format: 0.60
+2026-11-27 11:43:02,617 INFO     genres_genre: 0.81
+2026-11-27 11:43:02,626 INFO     id: 1.00
+2026-11-27 11:43:02,633 INFO     language: 0.90
+2026-11-27 11:43:02,634 INFO     page_count: 0.75
+2026-11-27 11:43:02,634 INFO     price: 0.51
+2026-11-27 11:43:02,636 INFO     publication_date: 0.88
+2026-11-27 11:43:02,644 INFO     publication_date_raw: 0.88
+2026-11-27 11:43:02,652 INFO     publisher: 0.89
+2026-11-27 11:43:02,652 INFO     rating: 0.64
+2026-11-27 11:43:02,652 INFO     ratings_count: 0.64
+2026-11-27 11:43:02,660 INFO     title: 1.00
+2026-11-27 11:43:02,666 INFO     title_raw: 1.00
+2026-11-27 11:43:04,075 INFO Fusion evaluation debug logging enabled; refer to /Users/snezihoglu/Downloads/Books-Data-Integration/data/output/normalization_before_after/reproduced_20261127/data_fusion/treatment/evaluation_debug.jsonl for mismatch details.
+2026-11-27 11:43:05,036 INFO Starting fusion evaluation
+2026-11-27 11:43:05,046 INFO Evaluation complete: 0.653 overall accuracy (109/167)
+2026-11-27 11:43:05,046 INFO Evaluation mismatches by attribute (debug): 58 total
+2026-11-27 11:43:05,047 INFO 	Attribute                        |  Errors | Percentage
+2026-11-27 11:43:05,047 INFO 	───────────────────────────────────────────────────────
+2026-11-27 11:43:05,047 INFO 	publication_date_raw             |      24 |     41.38%%
+2026-11-27 11:43:05,047 INFO 	title_raw                        |      15 |     25.86%%
+2026-11-27 11:43:05,048 INFO 	page_count                       |       9 |     15.52%%
+2026-11-27 11:43:05,048 INFO 	publisher                        |       6 |     10.34%%
+2026-11-27 11:43:05,048 INFO 	authors_author                   |       3 |      5.17%%
+2026-11-27 11:43:05,048 INFO 	title                            |       1 |      1.72%%

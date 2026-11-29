@@ -1,0 +1,23 @@
+{
+  "F1": 0.6172839506172839,
+  "FN": 26,
+  "FP": 5,
+  "TN": 113,
+  "TP": 25,
+  "arm": "treatment",
+  "candidate_pairs": 1212964,
+  "candidate_recall": 0.9607843137254902,
+  "candidate_true_positives": 49,
+  "evaluation_semantics": "PyDI sampled-pair evaluator; false positives are predictions explicitly labeled FALSE; unlabeled predictions are reported separately.",
+  "labeled_pairs": 169,
+  "model_fit_seconds": 112.789,
+  "negative_labels": 118,
+  "pair": "amazon_dbpedia",
+  "positive_labels": 51,
+  "precision": 0.8333333333333334,
+  "predicted_one_to_one_correspondences": 2484,
+  "recall": 0.49019607843137253,
+  "reduction_ratio": 0.999488373544795,
+  "threshold": 0.5,
+  "total_possible_pairs": 2370800000
+}

@@ -1,0 +1,271 @@
+\documentclass[runningheads]{llncs}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage[varvw]{newtxmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{url}
+\usepackage{hyperref}
+\hypersetup{hidelinks}
+
+\begin{document}
+\title{Integrating Book Metadata Across Goodreads, Amazon, and DBpedia}
+\titlerunning{Book Data Integration}
+\author{Lucia Bolduan\inst{1}\thanks{Student IDs in author order: 2261625, 2480414, 2390917, 2389125, 2389812, 1863435.}
+\and Safa Shaghely\inst{1}
+\and Selma Nezihoglu\inst{1}
+\and Minji Oh\inst{1}
+\and Kejsi Limaci\inst{1}
+\and Shiqi Xu\inst{1}}
+\authorrunning{Bolduan et al.}
+\institute{University of Mannheim}
+\maketitle
+
+\begin{abstract}
+Book integration must reconcile schemas, missing values, and uncertain entity granularity. This project combines Goodreads, Amazon Books, and DBpedia through schema mapping and XML translation, Identity Resolution, and Data Fusion. The inputs contain 52,478 Goodreads records, 40,000 Amazon records, and 59,270 DBpedia records. Identity Resolution uses blocking, PyDI similarity features, pair classifiers, and greedy one-to-one matching. In a new normalization comparison, held-out sampled-pair F1 for Goodreads--DBpedia rose from 0.746 to 0.760; Amazon--DBpedia remained at 0.750. A separate Data Fusion comparison used 13,076 fixed correspondences and 48 evaluation entities, assessing value selection rather than matching. On 119 held-out attribute values, both arms achieved 0.773 strict and 0.849 tolerant accuracy. The treatment arms used publisher helper version 524dbb, before the current aggressive policy. Evaluation labels are sampled and lack complete external citations. DBpedia's work or edition granularity remains uncertain, and the fused CSV has not been validated against the existing XSD. These results are not population-wide estimates.
+\keywords{Data integration \and Entity resolution \and Record linkage \and Data fusion \and Book metadata}
+\end{abstract}
+
+\section{Introduction}
+Book metadata is distributed across services with different schemas, coverage, and publication conventions. Integration requires resolving schema differences, deciding which records refer to the same entity, and handling conflicting and missing values. The sources are Goodreads' Best Books Ever dataset \cite{goodreads2020}, a 40,000-product subset of Amazon Reviews'23 \cite{amazon2023}, and DBpedia book resources \cite{dbpedia2007}. Goodreads is list-derived; the Amazon input is the 40,000 books with the most Amazon ratings, not a random sample. Current input counts are 52,478 Goodreads, 40,000 Amazon, and 59,270 DBpedia records.
+
+The implementation has three phases: (1) schema mapping and XML translation, (2) Identity Resolution (IR), and (3) Data Fusion (DF). The output is intended to retain unmatched source records as well as integrated groups. Entity granularity remains a limitation: Goodreads and Amazon records are product or edition oriented, while DBpedia's book resources can describe works and can carry edition-related facts. The available evidence does not establish a uniform edition-level interpretation of DBpedia records. We therefore report matching and fusion results without claiming that every output group is a verified real-world edition.
+
+The normalized-key overlap script reports pairwise overlaps of 6,562 for Amazon--Goodreads, 2,129 for Amazon--DBpedia, and 4,634 for Goodreads--DBpedia. It reports 1,464 keys in all three sources, 10,397 in at least two, and 94,823 in the union. These are key-based estimates, not verified book or edition counts. A manual check found 60 matches in a sample of 60 candidate pairs; this sample does not establish population-wide precision.
+
+The project asks whether the three sources can be translated into a shared representation, whether record pairs can be resolved with the available metadata, and how conflicting values can be fused once groups are fixed. The normalization comparisons provide bounded evidence on these questions: the IR comparison changes candidate generation and matching, whereas the DF comparison holds correspondence groups fixed and tests attribute selection.
+
+These questions are addressed at different levels of the pipeline. Translation tests whether source fields can be represented in a common structure; it does not establish that two records identify the same entity. Identity Resolution (IR) proposes links between source records, while Data Fusion (DF) selects values only after links have formed groups. Accordingly, the project reports normalized-key overlap estimates and evaluated matching results, but does not treat either as a verified census of books. The practical objective is an inspectable integration prototype with explicit uncertainty, rather than an assertion that every source record has been resolved correctly.
+
+
+\section{Phase 1: Schema Mapping and Data Translation}
+\subsection{Source Profiles and Mapping Scope}
+The inputs differ in their intended use as well as their structure. Goodreads contributes a list-derived book catalogue with descriptive and user-facing fields. Amazon contributes product metadata from Amazon Reviews'23; the project's 40,000-record subset is selected by rating count, so it should not be interpreted as a random sample of Amazon books. DBpedia contributes structured book resources derived from a knowledge graph. The three counts describe the files used by the current project snapshot, not a common population sampled under the same procedure. Differences in coverage, identifier semantics, and source-specific field conventions therefore remain relevant after translation.
+
+
+\subsection{Mappings and Transformations}
+Three MapForce projects map the source datasets into translated XML records. Reusable user-defined functions split list values, parse dates, extract page counts, and convert safe numeric values. These mappings document the translation layer, which is distinct from the later PyDI fusion procedure \cite{altovaMapForce}.
+
+\begin{table}[ht]
+\caption{Selected translation UDFs in the MapForce mappings.}
+\label{tab:udfs}
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X@{}}
+\toprule
+Function & Role \\
+\midrule
+\texttt{Clean\_Authors}, \texttt{Clean\_List} & Split author, genre, and award values into repeated XML elements and remove empty tokens. \\
+\texttt{Parse\_Date} & Parse supported source date forms into XML date values. \\
+\texttt{Page\_Count} & Extract numeric page counts from text values. \\
+\texttt{Safe\_Number} & Convert valid numeric values and omit invalid or empty values. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The mappings translate each dataset separately. List-like values are represented as repeated elements where supported; invalid numeric values are omitted rather than coerced. Dates vary in precision, so filling a missing month or day with a default would overstate the source evidence. The later fusion comparison instead uses a year-level representation.
+
+The current schema file, \texttt{target\_neu(1).xsd}, defines a \texttt{book} with a required \texttt{id} attribute and required child elements by default. It includes scalar title, publisher, date, page count, language, format, edition, rating, ratings count, price, series, and ISBN fields, plus nested author, genre, and award elements. The schema uses \texttt{xs:date}, \texttt{xs:short} for page count and ratings count, and \texttt{xs:decimal} for rating and price \cite{w3cXmlSchema}. This declaration does not establish that the fused CSV conforms. Experiment CSVs omit ISBN and series, contain missing values, store lists as CSV text, and include provenance columns that the XSD does not represent (Sect.~\ref{sec:output}).
+
+Source dates have differing precision, including full dates, month/year values, and years only. Completing a year-only date with January 1 creates false precision; the shared DF treatment instead reduces recognized dates to a year representation. Neither representation is directly interchangeable with the XSD's \texttt{xs:date} without an explicit precision policy. MapForce translation is therefore described separately from the final fused-output contract.
+
+
+\subsection{Schema and Entity Limitations}
+The target schema contains edition-oriented fields such as format, edition, page count, and ISBN. However, an ISBN is not a universal work identifier, and DBpedia's resource granularity is not uniform enough to assert that all its records represent first editions. The integration should preserve source IDs and provenance so that uncertain links and source-specific observations remain inspectable. The current flat output does not encode a work--edition hierarchy.
+
+\section{Phase 2: Identity Resolution}
+\subsection{Labels, Blocking, and Matching}
+IR generates candidate pairs separately for each dataset pair, scores them, and applies one-to-one matching followed by cluster consistency checks. Blocking uses title and first-author information to reduce the Cartesian candidate space; similarity features include title, author, publisher, year, page count, format, and language. The implementation uses Jaro--Winkler, Levenshtein, and Jaccard comparisons, and a Random Forest classifier \cite{jaro1989,winkler1990,levenshtein1966,breiman2001}. Record-linkage methods distinguish candidate generation from pair classification because blocking controls both computational cost and which pairs can be matched \cite{christen2012,fellegiSunter1969}.
+
+Blocking combines title variants and first-author-surname keys; it is not exhaustive. Candidate recall measures whether labeled positives survive blocking, while reduction ratio measures the share of the Cartesian pair space avoided.
+
+ISBN is not a matching feature. Existing labels are partly weakly supervised using shared ISBN values, with rule-derived negatives and manual review. The historical report records a manual review of 1,428 sampled pairs and removal of 249 questionable pairs; however, row-level external catalog citations and lookup dates are not consistently available in the surviving label files. These labels should therefore be described as project reference labels, not as fully traceable independent truth.
+
+For the new experiment, pair labels were split by connected record components, keeping linked IDs in a single partition and using the same assignments in both arms. Per pair, train/development/test counts were 791/169/178 for Amazon--DBpedia and 847/178/183 for Goodreads--DBpedia. This reduces leakage from repeated records, but one split of small sampled labels remains uncertain; manual review files lack external catalogue URLs and lookup dates.
+
+The historical rule-based comparison used weighted similarity rules and nonlinear gates. Its selected linear rule weights were tuned by pair on validation data; the nonlinear variants applied title/author gates and optional checks of edition-related fields. The earlier report's IR results are a separate historical snapshot: linear-rule F1 was 0.765, 0.688, and 0.535 for Goodreads--Amazon, Goodreads--DBpedia, and Amazon--DBpedia; nonlinear-rule F1 was 0.774, 0.669, and 0.547. The earlier learning-based global one-to-one results after cleanup reported F1 values 0.844, 0.725, and 0.742, respectively. Those figures belong to the older 13,340-correspondence snapshot and are not the November 27 normalization experiment.
+
+\subsection{New Normalization Comparison}
+The November 27 experiment is a new comparison, not an exact reproduction of historical V2. Both arms used the same 16 features, Random Forest with 100 trees, random state 42, threshold 0.5, and greedy global one-to-one matching \cite{breiman2001}. Treatment used the shared helpers captured at run time, not the later aggressive publisher helper. Held-out labels were sampled pair labels, and the split kept connected record components together. Aggregate train/test label counts had been inspected before the final configuration was frozen; individual test labels and scores were not used for configuration selection.
+
+The 16 features, in order, are: (1) character Jaro--Winkler on \texttt{title\_clean}; (2) character Levenshtein on \texttt{title\_clean}; (3) word Jaccard on \texttt{title}; and (4) character Jaro--Winkler on \texttt{title\_after\_colon}. Features (5)--(8) are character Jaro--Winkler on \texttt{first\_author}, best-match word Jaccard on \texttt{authors\_author}, word Jaccard on \texttt{publisher\_clean}, and word Jaccard on \texttt{publisher\_norm}. Features (9)--(12) are absolute year difference (maximum 10), relative page-count difference (maximum 0.5), character Jaro--Winkler on \texttt{format\_clean}, and character Jaro--Winkler on \texttt{language\_clean}. Features (13)--(16) are both-present indicators for year, page count, publisher, and format, in that order.
+
+Scores are thresholded at 0.5 and assigned through global one-to-one matching, followed by cluster consistency checks. This operational constraint prevents multiple links from one source record to the paired source, but duplicate records, editions, or work-level DBpedia resources may require a richer relation. Correspondence totals are outputs of this policy, not verified entity counts.
+
+Baseline title cleaning removes trailing parenthetical text and selected colon suffixes; its dates retain source form, and its publisher key uses the legacy token policy. Treatment uses shared title cleanup, year extraction, and publisher normalization as captured in the run manifest. The title helper also applies DBpedia secondary-title extraction.
+
+Candidate generation was recomputed independently per arm as a union of first-author-surname and title-based blocks (title/title, title/title-after-colon, and title-after-colon/title). Thus the comparison includes normalization's effect on candidate generation; it is not a fixed-candidate comparison.
+
+\begin{table}[ht]
+\caption{November 27 Identity Resolution development and held-out sampled-pair results. Pair metrics use the listed labeled pairs; candidate recall and full-graph prediction counts have different denominators.}
+\label{tab:ir}
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}l c c c X@{}}
+\toprule
+Split, pair and arm & P/R/F1 & Candidate recall & RR & \multicolumn{1}{c}{TP/FP/FN/TN} \\
+\midrule
+Dev GR--DB baseline & .773/.773/.773 & .977 & .999655 & 34/10/10/124 \\
+Dev GR--DB treatment & .667/.682/.674 & .955 & .999656 & 30/15/14/119 \\
+Dev AM--DB baseline & .828/.471/.600 & .961 & .999487 & 24/5/27/113 \\
+Dev AM--DB treatment & .833/.490/.617 & .961 & .999488 & 25/5/26/113 \\
+Test GR--DB baseline & .880/.647/.746 & .971 & .999655 & 44/6/24/109 \\
+Test GR--DB treatment & .868/.676/.760 & .971 & .999656 & 46/7/22/108 \\
+Test AM--DB baseline & .868/.660/.750 & 1.000 & .999487 & 33/5/17/123 \\
+Test AM--DB treatment & .868/.660/.750 & .960 & .999488 & 33/5/17/123 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+On development pairs, Goodreads--DBpedia F1 decreased by 0.0986 and Amazon--DBpedia F1 increased by 0.0173. On held-out sampled pairs, Goodreads--DBpedia F1 increased by 0.0146. Amazon--DBpedia F1 remained 0.750, while candidate recall fell from 1.00 to 0.96. The opposing Goodreads--DBpedia development and test directions caution against treating the small-sample difference as a stable gain.
+
+The arms changed 11 labeled test predictions. For Goodreads--DBpedia, The Daybreakers / The Daybreakers (novel) changed from non-match to match, while The Thirteenth Tale changed from match to non-match despite its positive label. For Amazon--DBpedia, Zoo / Zoo (Patterson novel) changed to a predicted match, while A Mother's Reckoning changed to a predicted non-match when the source title included an additional subtitle. These examples show mixed effects; labels are not independently verified for every pair.
+
+Candidate recall measures the share of labeled positive pairs retained by blocking. Reduction ratio measures the avoided portion of the full Cartesian pair space. Pairwise precision, recall, and F1 use the sampled labeled pairs, while the predicted one-to-one correspondence counts (7,367/7,978 for Goodreads--DBpedia and 2,333/2,484 for Amazon--DBpedia) describe matches over the full candidate graphs; these are not evaluation denominators. The candidate graphs contained 1,074,609/1,071,227 Goodreads--DBpedia pairs and 1,217,067/1,212,964 Amazon--DBpedia pairs (baseline/treatment). The test sets contain 183 Goodreads--DBpedia pairs and 178 Amazon--DBpedia pairs; development sets contain 178 and 169 pairs. The relatively small, weakly supervised samples do not support population-wide accuracy claims.
+
+Goodreads--DBpedia gains two true positives and has two fewer false negatives, with one additional false positive; sampled F1 rises by 0.0146. Amazon--DBpedia has unchanged TP, FP, FN, and TN counts, although treatment candidate recall is lower. Normalization changes candidate generation as well as pair scores, and the observed title examples show mixed effects. Unlabeled predictions cannot be treated as confirmed matches; a larger, externally traceable sample is needed to estimate general performance.
+
+\section{Phase 3: Data Fusion}
+\subsection{Frozen Groups and Conflict Resolution}
+DF combines records using fixed correspondence files \cite{bleiholderNaumann2008,pydi}. The November 27 experiment freezes 13,076 correspondences against the current XML snapshots. The pairs comprise 3,763 Goodreads--Amazon, 7,085 Goodreads--DBpedia, and 2,228 Amazon--DBpedia links. Its manifest validates the IDs and records 139,147 connected groups, with no duplicate correspondence pairs or repeated-source group. Because correspondences are fixed in both arms, this experiment assesses value selection and representation, not IR changes.
+
+The 48-entity evaluation XML is split into 24 development and 24 held-out test entities. Development data select a strategy per attribute from the same grid in both arms; test values do not select strategies. Both arms selected the same final strategies: shortest string for title; higher source trust for authors (Goodreads, Amazon, DBpedia) and publisher (Amazon, Goodreads, DBpedia); voting for publication date; and minimum for page count. Other available attributes use the recorded configuration: trust-based selection for format, language, price, genres, edition, and awards, and median for rating and ratings count. The current source excludes \texttt{series}; older cached output may still contain it.
+
+The strategy grid compares attribute-level conflict-resolution functions without changing entity groups. It includes string selection, voting, source-trust preference, and numeric aggregation. Trust order is attribute dependent and an experiment-specific development choice, not a universal ranking of source reliability. Source IDs and provenance remain available to trace fused values.
+
+Conflict-free does not mean complete: a group with one observed value may still lack the attribute, while a deterministic choice does not resolve whether an identity link is correct. The five-attribute custom evaluator scores supplied truth values only; it does not measure IR accuracy or completeness across every output field. Page count has 23 test values because one entity lacks a label.
+
+\begin{table}[ht]
+\caption{Custom Data Fusion held-out value accuracy for both normalization arms.}
+\label{tab:dfmetrics}
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}l c X c@{}}
+\toprule
+Attribute & $N$ & Correct (strict / tolerant) & Accuracy (strict / tolerant) \\
+\midrule
+Title & 24 & 23/24 / 23/24 & .958 / .958 \\
+Authors & 24 & 21/24 / 22/24 & .875 / .917 \\
+Publisher & 24 & 14/24 / 18/24 & .583 / .750 \\
+Publication date & 24 & 24/24 / 24/24 & 1.000 / 1.000 \\
+Page count & 23 & 10/23 / 14/23 & .435 / .609 \\
+\midrule
+Overall & 119 & 92/119 / 101/119 & .773 / .849 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Baseline and treatment therefore have identical custom held-out accuracy. The separate PyDI evaluator reports 109 correct evaluations out of 167 (0.6527) for each arm; it uses a different evaluation count and must not be combined with the custom 119-value metric. In development, both arms scored 94/119 strict (0.7899) and 104/119 tolerant (0.8740). This development score was used for strategy selection, so the held-out score is the appropriate test result.
+
+
+The treatment output differs from baseline in 1,541 title values. Another 122,992 publication-date representations changed, largely because full source dates became year-only values. There are 124,533 substantive output differences overall, while publisher, page-count, and author values did not change. For example, the group with IDs \texttt{amazon\_id\_8580}, \texttt{dbpedia\_id\_41850}, and \texttt{goodreads\_id\_82} changed from The Color Purple to The Dreamers. This is an output difference, not independent evidence that either title is correct. Twenty-four literal test predictions also differ despite identical aggregate scores; title cases warrant review before claiming a quality improvement.
+
+The treatment publisher helper at run time had SHA-256 prefix \texttt{524dbb}; the current aggressive shared publisher helper has a different hash (\texttt{eda9f6}). Consequently, the November 27 experiment does not validate the current publisher policy. The runner's publisher-vote implementation also does not discard empty normalized keys, unlike the current notebook helper. Publisher voting was a candidate in the development grid but was not selected as the final publisher strategy in either arm; this remains a development-grid caveat.
+
+
+\subsection{Post-experiment Implementation Status}
+Subsequent code integration should not be read as an additional experiment. The current repository retains the 59,270-record DBpedia snapshot because existing numeric DBpedia IDs in the correspondence and reference-label artifacts align with that snapshot; the compatibility audit documents that an interim 56,811-record filtered snapshot shifted IDs. The frozen November 27 preflight checked correspondence identifiers against the pinned translated XML, and the experiment manifests record source and label hashes. These checks support reuse of the pinned snapshot, not a claim that every reference label is externally verified.
+
+Both current notebooks import the shared title and publication-year helpers from \texttt{book\_normalization.py}; Identity Resolution and Data Fusion also import the shared publisher helper from \texttt{publisher\_normalization.py}. Data Fusion retains raw title and date values alongside normalized values. Its current source excludes \texttt{series} from the fusion scope, while explicitly assigning strategies to other available fields such as genres, edition, and awards. ISBN remains excluded from matching and is not used to filter the evaluation candidate pool; optional ISBN lookup fields remain available as manual-review aids. The shared helper and notebook integrations passed the recorded 10-test standard test suite. These post-run source updates have not been evaluated by rerunning either experiment, and the current publisher helper hash (\texttt{eda9f6}) differs from the run-time treatment hash (\texttt{524dbb}).
+
+\subsection{Reproducibility}
+The experiment reports, configurations, and manifests are available in the project\'s \href{../../data/output/normalization_before_after/reproduced_20261127/identity_resolution/}{Identity Resolution run directory} and \href{../../data/output/normalization_before_after/reproduced_20261127/data_fusion/}{Data Fusion run directory}. The manifests record input and source hashes, split IDs, runtime versions, output hashes, and completion status. The recorded runtime was Python 3.12.16 with PyDI 0.2.1, NumPy 2.1.3, pandas 2.3.3, scikit-learn 1.9.1, and SciPy 1.16.3. The current standard test suite passed 10 tests. These manifests describe run-time sources; consult them rather than assuming the current helper files match experiment code.
+
+\subsection{Evaluation Provenance and Output Contract}\label{sec:output}
+The 48-entity truth set is used as supplied. The report draft describes WorldCat lookups, but the surviving evaluation file does not provide item-level source URLs and lookup dates for every truth value. Twelve retained entities differ from an earlier 59-entity version, and 11 entities were removed during evaluation-set revision. A second candidate batch has 30 candidate IDs and 28 filled-label IDs with no overlap; the supplied 48-entity XML remains the frozen experiment input, but the batch mismatch prevents tracing those candidate labels as a consistent review batch.
+
+The current root \texttt{fused\_books.csv} contains 139,147 rows with unique non-null \texttt{id} and \texttt{\_id} values, but it includes \texttt{series} and is not evidence of generation from the current notebook source. The isolated November 27 arm CSVs also contain 139,147 rows, exclude series and ISBN, and carry provenance fields such as source IDs/datasets, confidence, and fusion metadata.
+
+Field coverage in the tracked root CSV is uneven: 5,145 author values, 26,687 genre values, 16,155 publication dates, 15,659 publishers, 34,327 page counts, and 128,533 award values are missing or empty. The evaluation resolves value conflicts only for the five scored attributes; the remaining fields have configured strategies but no gold-value accuracy claim in this experiment.
+
+No final fused XML has been generated and validated. The CSV cannot be faithfully serialized against the current XSD without decisions: ISBN is required by the XSD but absent from the fused output; series is required by that XSD but excluded from current fusion; required values and nested-list minima conflict with missing data; list-valued CSV strings need structural serialization; \texttt{ratings\_count} exceeds the signed \texttt{xs:short} range for 9,042 values and is fractional for 2,034; year-only values cannot be made into \texttt{xs:date} without inventing day precision; and the XSD has no representation for fusion provenance. CSV is the provisional primary output, subject to confirmation of the course deliverable.
+
+\section{Limitations and Discussion}
+The sources describe products, catalogue records, and knowledge-graph resources with differing identity granularity. A correspondence cluster is a system output, not proof that all records represent one edition. ISBN was used for label construction and review assistance, not matching; agreement does not establish identity, and disagreement can reflect editions, formats, or markets. DBpedia granularity remains uncertain.
+
+The IR comparison uses sampled labels with incomplete external citations. Its component-disjoint split reduces record leakage, but aggregate label counts were viewed before the model lock and the sample is not a probability sample. The single split and one-to-one constraint remain modeling choices. The DF comparison evaluates 24 entities and 119 custom attribute values; the separate 167-value PyDI score has a different denominator. Small development data make selected strategies uncertain, and fixed correspondences can carry upstream identity errors into fusion. Changed titles have not been independently adjudicated.
+
+The output contract is provisional: the fused CSV contains missing values and provenance, while the current XSD requires absent fields and cannot express all provenance or date precision. No final XML has been validated. The 30-candidate/28-label mismatch and incomplete truth citations limit traceability. Future work should establish source-cited evaluation labels, decide whether the canonical entity is a work, edition, or linked work--edition pair, evaluate current normalization under a frozen split, and confirm whether the required deliverable is CSV or validated XML.
+
+\section{Conclusion}
+The project implemented an integration prototype spanning MapForce translation, Identity Resolution, and provenance-aware Data Fusion. In the sampled IR test, Goodreads--DBpedia F1 rose from 0.746 to 0.760; Amazon--DBpedia F1 remained 0.750 while treatment candidate recall fell from 1.00 to 0.96. In the fixed-correspondence DF comparison, both arms scored 92/119 strict and 101/119 tolerant, despite title and date representation changes.
+
+The experiments do not establish an overall improvement or evaluate the current aggressive publisher policy. Small sampled labels, incomplete truth provenance, uncertain DBpedia granularity, possible inherited identity errors, and an unresolved CSV/XSD contract limit the conclusions. The submission should retain these qualifications, state the required output format, and treat the CSV as provisional until any required XML contract is agreed and validated.
+
+\bibliographystyle{splncs04}
+\bibliography{final_integration_draft}
+
+\section*{AI Declaration -- Group 6: Book Data Integration}
+\noindent\textit{Web Data Integration, University of Mannheim, HWS 2026}
+\textit{Members: Lucia Bolduan, Safa Shaghely, Selma Nezihoglu, Minji Oh, Kejsi Limaci, Shiqi Xu}
+
+\paragraph{Lucia Bolduan.} Claude (Claude Opus 5.5), via claude.ai. The member-specific purpose and usefulness entry was marked pending/not provided in the supplied declaration; no AI use is inferred here.
+
+\paragraph{Safa Shaghely.} Claude (Claude Opus 5.5), via claude.ai, was used to debug notebook errors, including a key mismatch and a long-running cell; draft Python profiling scripts for dates, page counts, prices, brackets, and series information; review MapForce mappings and user-defined functions; edit English wording in the Schema Mapping report section; and correct slide design elements. The scripts and outputs were checked against raw-data samples, and mapping suggestions were checked manually in MapForce. The author reports that the report content was their own and the tool was used for language correction. Usefulness was described as high for debugging and profiling, and medium for mapping review, language editing, and slide design.
+
+\paragraph{Selma Nezihoglu.} ChatGPT, via chatgpt.com, supported debugging and error interpretation, review and interpretation of saved Identity Resolution and Data Fusion outputs, consistency checks across code, results, and report statements, academic-English editing, report organization and drafting support, LaTeX formatting, and final quality-control checklist development. The tool supported review, debugging, language editing, and report organization; it did not independently conduct experiments or establish the project's findings. The author reviewed and approved the technical work, decisions, code, experiments, conclusions, and final wording.
+
+\paragraph{Minji Oh.} Claude (Claude Opus 5.5), via Claude Code, was used to understand teammates' code, reason through implementation conflicts, and turn implementation ideas into code. Usefulness was described as high because it saved time in understanding code, checking the author's reasoning, and developing code whose behavior could be checked.
+
+\paragraph{Kejsi Limaci.} The member-specific tool, purpose, and usefulness fields were marked pending/not provided in the supplied declaration; no AI use is inferred here.
+
+\paragraph{Shiqi Xu.} Claude (Claude Opus 5.5), via claude.ai, supported data-collection scripts for the Amazon subset, DBpedia SPARQL download, and ISBN overlap estimate; preparation of Identity Resolution labels using ISBN-based rules following the lecture; review of 1,428 sampled pairs with a documented reason for each verdict; and rephrasing of the Identity Resolution report section. The author reports running the scripts locally and checking their outputs and counts, and reviewing the label decisions and excluded pairs. The declaration states that Claude checked the sampled pairs and that the author reviewed the decisions; this describes the reported workflow and is not independent verification of the labels. Usefulness was described as high for scripts and label preparation, and medium for report rephrasing.
+
+\medskip
+\noindent\textbf{Team statement.} “All AI-generated code, text and numbers were reviewed by the team and checked against our data, mappings and notebook results before use.”
+
+\paragraph{Selma Nezihoglu -- Final report integration and quality assurance.} Selma coordinated and integrated the report, drafted the Introduction and Conclusion, edited and formatted the full text, ran final code and repository checks, reviewed existing Identity Resolution and Data Fusion results for consistency with implementation, metrics, and report statements, and coordinated open decisions. This was review of saved results, not experiment execution or authorship of others' technical implementations.
+
+\clearpage
+\section*{Division of Labor -- Group 6: Book Data Integration}
+\noindent\textit{Web Data Integration, University of Mannheim, HWS 2026}
+
+\par\medskip
+\begingroup\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{0.94}
+\noindent
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.46\textwidth}>{\raggedright\arraybackslash}p{0.31\textwidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Task & Responsible & Contributors \\
+\midrule
+Project proposal / abstract & Everyone & -- \\
+Dataset selection & Everyone & -- \\
+DBpedia SPARQL code and download & Safa Shaghely & -- \\
+Amazon subset & Shiqi Xu & Lucia Bolduan \\
+Goodreads dataset & Lucia Bolduan & Kejsi Limaci \\
+Target schema (XSD) & Safa Shaghely & Lucia Bolduan \\
+MapForce mappings (Goodreads, Amazon, DBpedia) & Safa Shaghely & -- \\
+User-defined functions (authors, ISBN, etc.) & Safa Shaghely & -- \\
+Data profiling: date, number, and series formats & Safa Shaghely & -- \\
+Gold-standard creation & Shiqi Xu & -- \\
+Blocking & Shiqi Xu & -- \\
+Matching features, including publisher normalization & Shiqi Xu & Kejsi Limaci, Minji Oh \\
+Machine-learning models & Shiqi Xu & -- \\
+Rule-based matching & Kejsi Limaci & -- \\
+Identity Resolution evaluation & Shiqi Xu & Kejsi Limaci \\
+Cluster cleanup & Shiqi Xu & -- \\
+Input profiling and record-group analysis & Lucia Bolduan & -- \\
+Evaluation set, including WorldCat checks & Lucia Bolduan & -- \\
+Normalization module & Minji Oh & -- \\
+Pre-fusion cleaning & Minji Oh & -- \\
+Conflict-resolution functions & Minji Oh & Lucia Bolduan \\
+Fusion strategy and evaluation & Minji Oh & Lucia Bolduan \\
+Error analysis and provenance comparison & Minji Oh & Lucia Bolduan \\
+Schema Mapping report section & Safa Shaghely & -- \\
+Identity Resolution report section & Shiqi Xu, Kejsi Limaci & -- \\
+Data Fusion report section & Lucia Bolduan, Minji Oh & -- \\
+Introduction and datasets & Not specified in the supplied allocation & -- \\
+Code review and implementation quality assurance; cross-phase consistency checks across implementation, outputs, metrics, and report & Selma Nezihoglu & -- \\
+Identity Resolution before/after evaluation review and comparative analysis & Selma Nezihoglu & -- \\
+Data Fusion before/after evaluation review and comparative analysis & Selma Nezihoglu & -- \\
+Introduction and Conclusion drafting; overall report coordination, editorial integration, and LaTeX formatting & Selma Nezihoglu & -- \\
+Final repository and submission checks & Selma Nezihoglu & -- \\
+Code and repository management & Minji Oh & Everyone \\
+\bottomrule
+\end{tabularx}
+\endgroup
+
+\end{document}

@@ -36,24 +36,21 @@ def strip_accents(s):
 
 
 def pub_tokens(v):
-    """Normalised word set of a publisher name (empty set for missing values).
-    Lower case without accents, parenthetical notes removed, '&' = 'and', apostrophes dropped, initials joined,
-    abbreviations expanded, generic words removed. If only generic words are left, they are kept ("The Book Group")."""
+    """Normalized publisher words; empty for missing values, with Minji's stop-word fallback."""
     if not isinstance(v, str) or v.strip().casefold() in _NULLS:
         return set()
     s = strip_accents(v).replace("’", "'")
-    s = re.sub(r"\(.*?\)", " ", s).replace("&", " and ")         # "(Australia)", "(US)" ... are dropped
-    # Apostrophes are dropped ("putnam's" -> "putnams", "int'l" -> "intl"): the data writes "St Martins" / "St. Martin's",
-    # "Childrens" / "Children's" far more often than "Putnam" / "Putnam's" (6 vs 1 matched groups).
+    s = re.sub(r"\(.*?\)", " ", s).replace("&", " and ")  # parenthetical notes are removed
+    # Apostrophes are deleted: "putnam's" -> "putnams", "int'l" -> "intl".
     s = s.replace("'", "").replace(".", " ")
     s = re.sub(r"\s+", " ", re.sub(r"[^\w ]|_", " ", s)).strip()
-    s = re.sub(r"\b([a-z])\s(?=[a-z]\b)", r"\1", s)             # "g p putnam" -> "gp putnam"
+    s = re.sub(r"\b([a-z])\s(?=[a-z]\b)", r"\1", s)  # "g p putnam" -> "gp putnam"
     toks = {PUB_ABBR.get(w, w) for w in s.split()}
     return (toks - PUB_STOP) or toks
 
 
 def normalize_publisher(s):
-    """Normalised publisher as a string: the sorted words of pub_tokens ('' for missing values)."""
+    """Normalized publisher as sorted tokens (empty string for missing values)."""
     return " ".join(sorted(pub_tokens(s)))
 
 
@@ -64,6 +61,6 @@ def pub_jaccard(a, b):
 
 
 def word_jaccard(x, y):
-    """Word Jaccard of two normalised strings (0.0 if one is empty)."""
+    """Word Jaccard of two normalized strings (0.0 if one is empty)."""
     a, b = set(x.split()), set(y.split())
     return len(a & b) / len(a | b) if a and b else 0.0
