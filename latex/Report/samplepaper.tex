@@ -391,24 +391,53 @@ clusters of size two and 1,433 of size three.
 
 % ---------------------------------------------------------------- Kejsi
 \subsection{Results and Error Analysis}\label{sec:irresults}
+Table~\ref{tab:irresults} compares the four matchers on the test set under the
+same setup. The final matcher is selected per pair on the validation set; ML
+achieves the highest validation F1 for all three pairs and also performs best
+on the test set.
+
+For Goodreads--Amazon, the linear rule improves on the baseline (F1 0.641
+$\to$ 0.765), as publisher, page count and format separate editions that title,
+author and year cannot. The gate of the non-linear rule removes further false
+positives (precision 0.890 $\to$ 0.915) without losing recall. ML reaches the
+highest precision and recall (F1 0.851); the remaining false positives of the
+rules are mostly editions with a near-identical title and author.
+
+For Goodreads--DBpedia, the baseline finds most matches (recall 0.843) but
+accepts many wrong pairs (precision 0.421). The rules raise precision only to
+about 0.60, because DBpedia often lacks format and page count and describes the
+first edition of a work, whereas Goodreads describes one specific edition, so
+other editions of the same work still pass. The gate of the non-linear rule
+even removes true matches (recall 0.796 $\to$ 0.759). ML reaches a precision of
+0.762 (F1 0.737).
+
+For Amazon--DBpedia, the rules barely improve on the baseline on the test set
+(F1 0.538, 0.535, 0.547), although the linear rule was clearly better on the
+validation set (0.600 vs.\ 0.523), possibly because the validation set is
+small. All rules keep a low recall ($\approx$0.43), whereas ML raises it to
+0.674 and reaches an F1 of 0.750, its largest gain over the rules.
 
 \begin{table}[htbp]
 \centering
-\caption{Test results (F1; precision/recall for the final configuration).}
+\caption{Test results}
 \label{tab:irresults}
-\footnotesize\setlength{\tabcolsep}{4pt}
-\begin{tabular}{lrrrrc}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{l ccc ccc ccc ccc}
 \toprule
- & \multicolumn{2}{c}{\textbf{Rules}} & \multicolumn{3}{c}{\textbf{ML}} \\
-\cmidrule(lr){2-3}\cmidrule(lr){4-6}
-\textbf{Pair} & linear & non-lin. & no 1:1 & 1:1 & 1:1 + cleanup: P / R / \textbf{F1} \\
+ & \multicolumn{3}{c}{\textbf{Baseline}} & \multicolumn{3}{c}{\textbf{Linear rule}}
+ & \multicolumn{3}{c}{\textbf{Non-linear rule}} & \multicolumn{3}{c}{\textbf{ML}} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}\cmidrule(lr){11-13}
+\textbf{Pair} & P & R & F1 & P & R & F1 & P & R & F1 & P & R & F1 \\
 \midrule
-Goodreads--Amazon  & 0.765 & 0.774 & 0.851 & 0.851 & 0.961 / 0.753 / \textbf{0.844} \\
-Goodreads--DBpedia & 0.688 & 0.669 & 0.760 & 0.737 & 0.758 / 0.694 / \textbf{0.725} \\
-Amazon--DBpedia    & 0.535 & 0.547 & 0.804 & 0.750 & 0.843 / 0.663 / \textbf{0.742} \\
+Goodreads--Amazon  & 0.847 & 0.515 & 0.641 & 0.890 & 0.670 & 0.765 & 0.915 & 0.670 & 0.774 & 0.961 & 0.763 & \textbf{0.851} \\
+Goodreads--DBpedia & 0.421 & 0.843 & 0.562 & 0.606 & 0.796 & 0.688 & 0.599 & 0.759 & 0.669 & 0.762 & 0.713 & \textbf{0.737} \\
+Amazon--DBpedia    & 0.696 & 0.438 & 0.538 & 0.717 & 0.427 & 0.535 & 0.760 & 0.427 & 0.547 & 0.845 & 0.674 & \textbf{0.750} \\
 \bottomrule
 \end{tabular}
 \end{table}
+
+
 
 % TODO Kejsi (about three quarters of a page):
 % - compare rules vs. ML (Table ref{tab:irresults}); why the DBpedia pairs are hardest
