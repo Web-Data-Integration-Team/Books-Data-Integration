@@ -52,14 +52,12 @@ work, which share title and author.
 
 
 \section{Introduction and Data}
-We integrate book information from three independently maintained sources
-that describe overlapping books with different attribute names, formats and
-levels of detail. One record of the integrated dataset describes one
-\textbf{edition}: a specific publication of a work by a publisher, in a format,
-at a date, with its own page count and ISBN. Goodreads and Amazon list
-editions directly; a DBpedia resource describes a work, but its infobox values
-are those of the first edition, so it is treated as the first edition of its
-work.
+We integrate book data from three independently maintained sources with
+different attribute names, formats and levels of detail. One integrated
+record describes one \textbf{edition}: a specific publication of a work by a
+publisher, in a format, at a date, with its own page count and ISBN. Goodreads
+and Amazon list editions directly; a DBpedia resource describes a work through
+its first edition and is treated as such.
 
 The sources (Table~\ref{tab:datasets}) are the Goodreads ``Best Books Ever''
 list\footnote{\url{https://doi.org/10.5281/zenodo.4265096}} (CSV, 52,478
@@ -85,7 +83,6 @@ Amazon & CSV & 40,000 & 14 & title, authors, format, publisher, edition (MV), pu
 \bottomrule
 \end{tabularx}
 \end{table}
-
 
 Table~\ref{tab:schema} shows the integrated schema with 14 attributes. The
 representations differ: Amazon titles carry series or edition details in
@@ -127,17 +124,13 @@ awards            & list (award)  & GR awards \\
 
 \FloatBarrier
 
-
-
 \section{Phase 1: Schema Mapping and Data Translation}
 
 \subsection{Target Schema}
 The integrated schema is defined as an XML Schema (\texttt{target.xsd}). Its
-root element \texttt{books} contains one \texttt{book} element per book
-edition, each with a required \texttt{id} attribute prefixed with the name of
-its source (e.g.\ \texttt{goodreads\_id\_1}). The IDs keep each record
-traceable and serve as keys for the correspondences produced during identity
-resolution.
+root element \texttt{books} contains one \texttt{book} element per edition with
+a required, source-prefixed \texttt{id} (e.g.\ \texttt{goodreads\_id\_1}),
+which keeps each record traceable and serves as key for the correspondences.
 
 Of the 14 attributes (Table~\ref{tab:schema}), only \texttt{title} is
 mandatory, because no source covers all attributes; a stricter schema would
@@ -154,29 +147,20 @@ with our proposal, \texttt{format} and \texttt{edition} were added because they
 distinguish editions of the same work, and the full date is kept instead of
 only the year.
 
-The \texttt{series} attribute remains in the target schema but is filled
-only from Goodreads, the only source with a dedicated field (23,469
-records, 44.7\%). In Amazon, 38.4\% of the titles contain brackets; about
-11\% of all titles name a numbered series, as in ``(Alex Cross, 4)'', while
-many others describe the edition, such as ``Spanish Edition'' or
-``Random House Large Print''. In DBpedia, 21.3\% of the titles contain
-brackets, almost exclusively Wikipedia disambiguations such as ``(novel)''
-(6,446) or ``(book)'' (1,857). Since DBpedia contains no series information
-and Amazon encodes it only partly and inconsistently in the title, we do not
-use the series for identity resolution or data fusion.
+The \texttt{series} attribute is filled only from Goodreads, the only source
+with a dedicated field (23,469 records, 44.7\%). In Amazon, 38.4\% of the
+titles contain brackets, but only about 11\% name a numbered series (``(Alex
+Cross, 4)''); others describe the edition (``Spanish Edition''). DBpedia
+brackets (21.3\%) are almost only disambiguations such as ``(novel)'' (6,446).
+The series is therefore not used for identity resolution or fusion.
 
 \subsection{Mappings and User-Defined Functions}
-We implemented one Altova MapForce mapping per source. Goodreads and Amazon
-are read as CSV files, DBpedia as the XML file produced by our SPARQL script.
-Goodreads provides the richest attribute set (series, awards, ratings, price)
-but stores several values in single strings; Amazon provides format and
-edition as separate fields; DBpedia contributes title, authors, publisher,
-date, pages, language and genres. IDs are generated with \texttt{auto-number}
-and \texttt{concat}; since they depend on the record order, the output must
-not be regenerated without re-running identity resolution.
-
-Recurring cleaning steps are implemented as reusable user-defined functions
-(UDFs, Table~\ref{tab:udf}).
+We implemented one Altova MapForce mapping per source, reading Goodreads and
+Amazon as CSV and DBpedia as the XML produced by our SPARQL script. IDs are
+generated with \texttt{auto-number} and \texttt{concat} and therefore depend
+on the record order, so the output must not be regenerated without re-running
+identity resolution. Recurring cleaning steps are implemented as reusable
+user-defined functions (UDFs, Table~\ref{tab:udf}).
 
 \begin{table}[htbp]
 \centering
@@ -203,7 +187,6 @@ contributors; identity resolution removes them for the first author, and data
 fusion drops contributors and removes the brackets.
 
 \subsection{Date Formats}
-The sources differ strongly in date precision (Table~\ref{tab:dates}).
 
 \begin{table}[htbp]
 \centering
@@ -223,13 +206,13 @@ Empty                     &  1.7\% &  9.2\% &  4.9\% \\
 \end{table}
 
 Goodreads uses four formats (04/27/10, 04/27/2010, April 27th 2010, 2003),
-Amazon dates such as January 1, 2019. In DBpedia, 58\% of the values contain
-only a year, because many Wikipedia infoboxes give no exact day.
-\texttt{Parse\_Date} identifies the format with regular expressions and
-converts it in a cascade of \texttt{if-else} components: two-digit years above
-26 become 19xx, otherwise 20xx; ordinal suffixes are removed before parsing;
-bare years are completed to 1~January. Values matching no pattern are left
-empty. Amazon dates and DBpedia ISO dates are converted directly with
+Amazon dates such as January 1, 2019 (Table~\ref{tab:dates}). In DBpedia, 58\%
+of the values contain only a year, because many Wikipedia infoboxes give no
+exact day. \texttt{Parse\_Date} identifies the format with regular expressions
+and converts it in a cascade of \texttt{if-else} components: two-digit years
+above 26 become 19xx, otherwise 20xx; ordinal suffixes are removed before
+parsing; bare years are completed to 1~January. Values matching no pattern are
+left empty. Amazon dates and DBpedia ISO dates are converted directly with
 \texttt{parse-date}.
 
 As a result, 90.4\% of the Goodreads, 95.1\% of the Amazon and 80.2\% of the
@@ -257,14 +240,14 @@ malformed Goodreads prices such as 1.189.88 (12 records) and empty values
 for DBpedia it only acts as a safeguard. Ratings and all Amazon numbers are
 valid and mapped directly.
 
-
 Two minor issues remain in the Amazon output: empty genre lists (2,958
 records, 7.4\%) produce an empty \texttt{genre} element, and 21 author lists
 are not split, because \texttt{Clean\_List} expects a space after the comma.
 All four issues were found only in the final validation, after identity
 resolution and fusion had been built on the output. Fixing them would have
 required re-running all later steps, and our MapForce trial licence had
-expired; since few records are affected, we report them as limitations.  All numbers in this section were computed in the notebook
+expired; since few records are affected, we report them as limitations. All
+numbers in this section were computed in the notebook
 \texttt{Phase1\_Data\_Checks.ipynb}, which profiles the raw files and compares
 each output file record by record with its source.
 
