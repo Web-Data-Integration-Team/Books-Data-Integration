@@ -1,0 +1,120 @@
+eval_id,attribute,expected,predicted,strict_correct,tolerant_correct
+amazon_id_12559,title,The Key to Rebecca,The Key to Rebecca,True,True
+amazon_id_32034,title,Easy Love,Easy Love,True,True
+amazon_id_12319,title,Exit West,Exit West,True,True
+dbpedia_id_36560,title,Sum: Forty Tales from the Afterlives,Sum: Forty Tales from the Afterlives,True,True
+amazon_id_21101,title,The House in the Pines,The House in the Pines,True,True
+dbpedia_id_48916,title,The Popularity Papers,The Popularity Papers,True,True
+dbpedia_id_43574,title,The Glitch in Sleep,The Glitch in Sleep,True,True
+amazon_id_12884,title,The Revenant,The Revenant,True,True
+amazon_id_33612,title,The Brief Wondrous Life of Oscar Wao,The Brief Wondrous Life of Oscar Wao,True,True
+amazon_id_39987,title,If We Were Villains,If We Were Villains,True,True
+dbpedia_id_57895,title,Who Could That Be at This Hour?,Who Could That Be at This Hour?,True,True
+dbpedia_id_47159,title,Corpus Delicti,The Method,False,False
+amazon_id_4065,title,The Perks of Being a Wallflower,The Perks of Being a Wallflower,True,True
+amazon_id_7012,title,The Black Book,The Black Book,True,True
+amazon_id_31645,title,Angels Fall,Angels Fall,True,True
+amazon_id_32719,title,Survive the Night,Survive the Night,True,True
+dbpedia_id_34457,title,Ship Breaker,Ship Breaker,True,True
+amazon_id_3589,title,Echo Burning,Echo Burning,True,True
+amazon_id_19576,title,We Have Always Lived in the Castle,We Have Always Lived in the Castle,True,True
+amazon_id_1766,title,The Alice Network,The Alice Network,True,True
+dbpedia_id_34128,title,Sex and the City,Sex and the City,True,True
+amazon_id_22677,title,The Bride,The Bride,True,True
+dbpedia_id_15564,title,Freedom,Freedom,True,True
+dbpedia_id_29362,title,Outlaw,Outlaw,True,True
+amazon_id_12559,authors_author,['Ken Follett'],['Ken Follett'],True,True
+amazon_id_32034,authors_author,['Kristen Proby'],['Kristen Pro'],False,False
+amazon_id_12319,authors_author,['Mohsin Hamid'],['Mohsin Hamid'],True,True
+dbpedia_id_36560,authors_author,['David Eagleman'],['David Eagleman'],True,True
+amazon_id_21101,authors_author,['Ana Reyes'],['Ana Reyes'],True,True
+dbpedia_id_48916,authors_author,['Amy Ignatow'],['Amy Ignatow'],True,True
+dbpedia_id_43574,authors_author,"['John Hulme', 'Michael Wexler']","['John Hulme', 'Michael Wexler']",True,True
+amazon_id_12884,authors_author,['Michael Punke'],['Michael Punke'],True,True
+amazon_id_33612,authors_author,['Junot Díaz'],['Junot Díaz'],True,True
+amazon_id_39987,authors_author,['M. L. Rio'],['M.L. Rio'],False,True
+dbpedia_id_57895,authors_author,['Lemony Snicket'],['Lemony Snicket'],True,True
+dbpedia_id_47159,authors_author,['Juli Zeh'],['Juli Zeh'],True,True
+amazon_id_4065,authors_author,['Stephen Chbosky'],['Stephen Chbosky'],True,True
+amazon_id_7012,authors_author,"['James Patterson', 'David Ellis']",['James Patterson'],False,False
+amazon_id_31645,authors_author,['Nora Roberts'],['Nora Roberts'],True,True
+amazon_id_32719,authors_author,['Riley Sager'],['Riley Sager'],True,True
+dbpedia_id_34457,authors_author,['Paolo Bacigalupi'],['Paolo Bacigalupi'],True,True
+amazon_id_3589,authors_author,['Lee Child'],['Lee Child'],True,True
+amazon_id_19576,authors_author,['Shirley Jackson'],['Shirley Jackson'],True,True
+amazon_id_1766,authors_author,['Kate Quinn'],['Kate Quinn'],True,True
+dbpedia_id_34128,authors_author,['Candace Bushnell'],['Candace Bushnell'],True,True
+amazon_id_22677,authors_author,['Julie Garwood'],['Julie Garwood'],True,True
+dbpedia_id_15564,authors_author,['Jonathan Franzen'],['Jonathan Franzen'],True,True
+dbpedia_id_29362,authors_author,['Angus Donald'],['Angus Donald'],True,True
+amazon_id_12559,publisher,Penguin Books,Penguin Books,True,True
+amazon_id_32034,publisher,Ampersand Enterprises,Ampersand Enterprises,True,True
+amazon_id_12319,publisher,Riverhead Books,Riverhead Books,True,True
+dbpedia_id_36560,publisher,Pantheon Books,Pantheon,False,True
+amazon_id_21101,publisher,Dutton,Dutton,True,True
+dbpedia_id_48916,publisher,Amulet Books,Harry N. Abrams,False,False
+dbpedia_id_43574,publisher,Bloomsbury Children's Books,Bloomsbury USA Childrens,False,False
+amazon_id_12884,publisher,Picador,Picador,True,True
+amazon_id_33612,publisher,Riverhead Books,Riverhead Books,True,True
+amazon_id_39987,publisher,Flatiron Books,Flatiron Books,True,True
+dbpedia_id_57895,publisher,Little Brown,Little Brown,True,True
+dbpedia_id_47159,publisher,Schöffling & Co,Schöffling,False,True
+amazon_id_4065,publisher,Pocket Books,MTV Books,False,False
+amazon_id_7012,publisher,"Little, Brown and Company","Little, Brown and Company",True,True
+amazon_id_31645,publisher,G.P. Putnam's Sons,G. P. Putnam's Sons,False,True
+amazon_id_32719,publisher,Dutton,Dutton,True,True
+dbpedia_id_34457,publisher,"Little, Brown and Company","Little, Brown Books for Young Readers",False,False
+amazon_id_3589,publisher,Jove,Jove,True,True
+amazon_id_19576,publisher,Penguin Books,Penguin Classics,False,False
+amazon_id_1766,publisher,William Morrow,William Morrow Paperbacks,False,False
+dbpedia_id_34128,publisher,Grand Central Publishing,Grand Central Publishing,True,True
+amazon_id_22677,publisher,Atria Books,Atria,False,True
+dbpedia_id_15564,publisher,"Farrar, Straus and Giroux","Farrar, Straus and Giroux",True,True
+dbpedia_id_29362,publisher,Sphere,Sphere,True,True
+amazon_id_12559,publication_date,2003,2003,True,True
+amazon_id_32034,publication_date,2015,2015,True,True
+amazon_id_12319,publication_date,2017,2017,True,True
+dbpedia_id_36560,publication_date,2009,2009,True,True
+amazon_id_21101,publication_date,2023,2023,True,True
+dbpedia_id_48916,publication_date,2010,2010,True,True
+dbpedia_id_43574,publication_date,2007,2007,True,True
+amazon_id_12884,publication_date,2015,2015,True,True
+amazon_id_33612,publication_date,2007,2007,True,True
+amazon_id_39987,publication_date,2017,2017,True,True
+dbpedia_id_57895,publication_date,2012,2012,True,True
+dbpedia_id_47159,publication_date,2009,2009,True,True
+amazon_id_4065,publication_date,1999,1999,True,True
+amazon_id_7012,publication_date,2017,2017,True,True
+amazon_id_31645,publication_date,2006,2006,True,True
+amazon_id_32719,publication_date,2021,2021,True,True
+dbpedia_id_34457,publication_date,2010,2010,True,True
+amazon_id_3589,publication_date,2002,2002,True,True
+amazon_id_19576,publication_date,2006,2006,True,True
+amazon_id_1766,publication_date,2017,2017,True,True
+dbpedia_id_34128,publication_date,2006,2006,True,True
+amazon_id_22677,publication_date,2002,2002,True,True
+dbpedia_id_15564,publication_date,2010,2010,True,True
+dbpedia_id_29362,publication_date,2009,2009,True,True
+amazon_id_12559,page_count,320.0,352.0,False,False
+amazon_id_32034,page_count,261.0,246.0,False,False
+amazon_id_12319,page_count,231.0,231.0,True,True
+dbpedia_id_36560,page_count,107.0,107.0,True,True
+amazon_id_21101,page_count,321.0,336.0,False,False
+dbpedia_id_48916,page_count,204.0,208.0,False,True
+dbpedia_id_43574,page_count,277.0,274.0,False,True
+amazon_id_12884,page_count,262.0,262.0,True,True
+amazon_id_33612,page_count,339.0,335.0,False,True
+amazon_id_39987,page_count,358.0,368.0,False,False
+dbpedia_id_57895,page_count,258.0,258.0,True,True
+dbpedia_id_47159,page_count,263.0,263.0,True,True
+amazon_id_4065,page_count,213.0,213.0,True,True
+amazon_id_7012,page_count,431.0,448.0,False,False
+amazon_id_31645,page_count,439.0,391.0,False,False
+amazon_id_32719,page_count,324.0,336.0,False,False
+dbpedia_id_34457,page_count,326.0,326.0,True,True
+amazon_id_3589,page_count,420.0,432.0,False,False
+amazon_id_19576,page_count,146.0,146.0,True,True
+amazon_id_1766,page_count,503.0,503.0,True,True
+amazon_id_22677,page_count,346.0,352.0,False,True
+dbpedia_id_15564,page_count,562.0,562.0,True,True
+dbpedia_id_29362,page_count,373.0,365.0,False,False

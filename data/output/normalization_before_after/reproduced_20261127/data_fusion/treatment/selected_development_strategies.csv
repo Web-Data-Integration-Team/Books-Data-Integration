@@ -1,0 +1,6 @@
+attribute,function,trust_order,dev_tolerant_correct,dev_denominator,dev_tolerant_accuracy
+title,shortest_string,-,21,24,0.875
+authors_author,prefer_higher_trust,goodreads > amazon > dbpedia,23,24,0.9583333333333334
+publisher,prefer_higher_trust,amazon > goodreads > dbpedia,19,24,0.7916666666666666
+publication_date,voting,-,23,24,0.9583333333333334
+page_count,minimum,-,18,23,0.782608695652174

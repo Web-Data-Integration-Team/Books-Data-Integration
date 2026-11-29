@@ -1,0 +1,378 @@
+{
+  "status": "completed",
+  "normalization_mode": "treatment",
+  "completed_utc": "2026-11-27T10:43:05.226654+00:00",
+  "runtime_seconds": 410.688503742218,
+  "config_path": "data/output/normalization_before_after/reproduced_20261127/data_fusion/manifests/treatment.json",
+  "config_sha256": "f94c85e9f0b655601a75471d7a2f0e0a16cc135c1c97101c0abebbe48d7b4b9b",
+  "frozen_manifest_sha256": "bb534162f72ca8bdfe5f8d87bbad53b9720186d47c61783d183269c4c09f96fd",
+  "source_hashes": {
+    "active_data_fusion_notebook": "2ff43b921ca44e9176b601c4748b3a90b0c9ce6098e5c31203c595431294a231",
+    "treatment_book_normalization": "88e50a29325500ab0ffc074447fc8a172fe7263c0d25f279c45af6e6a25891d3",
+    "treatment_publisher_normalization": "524dbb9861947b8b55ffc39c1f24b9699b71554b3a390c4a757d9d6ffed02349",
+    "baseline_notebook_commit": "fde6f252b56068ab963f9f9d2c68ca62e73eabdf",
+    "baseline_notebook_sha256": "dd09dd49784e79b989c3b2656bbeeba6a87821ab4d2b99bd8fdb43a14f2e1226",
+    "experiment_runner": "be977af4bf20fe31fdd9cb741fc440cdb527c6dc784d76c4e96b02ae2be8c2fb"
+  },
+  "input_hashes": {
+    "data/goodreads.xml": "fdda1499efd27f84ffff5c433f103023dd1e8816a99986331e58a6dc971a8ea4",
+    "data/amazon.xml": "3d5fc49001e29e24206f21b9c411fb58c593f14fc33729eb2ebbf942c10339cf",
+    "data/dbpedia.xml": "7b9b9f96185d647133af9b82896cb77373214cd4838a8acae95f8368eefe7c96",
+    "data/correspondences/goodreads_amazon.csv": "59a0f12b6999a480d07ffb86c422048747e746f9c7e27c9a1d0ce6adbd0a229f",
+    "data/correspondences/goodreads_dbpedia.csv": "798574b50d261ac2ad877049c2656ba7aae98654c0b083fa376ba52d8c6cbf81",
+    "data/correspondences/amazon_dbpedia.csv": "94b71c012a1c6e2bc173e6775d092bbfd56f1bad776a7cd979a1fc4cc430c481",
+    "gold_standard/fusion/fusion_evaluation_set.xml": "35e3380d70446e4a7c5730b65b7c2fe8689915720d5e634360ee4dc326aad21c"
+  },
+  "correspondence_rows": 13076,
+  "dev_ids": [
+    "dbpedia_id_19007",
+    "amazon_id_7026",
+    "amazon_id_8391",
+    "amazon_id_29139",
+    "amazon_id_408",
+    "amazon_id_28794",
+    "dbpedia_id_26827",
+    "dbpedia_id_3499",
+    "amazon_id_30944",
+    "amazon_id_12997",
+    "dbpedia_id_31382",
+    "amazon_id_15673",
+    "dbpedia_id_46982",
+    "dbpedia_id_14779",
+    "amazon_id_29506",
+    "dbpedia_id_28903",
+    "dbpedia_id_18680",
+    "dbpedia_id_42774",
+    "amazon_id_38872",
+    "dbpedia_id_2714",
+    "dbpedia_id_55405",
+    "dbpedia_id_27788",
+    "dbpedia_id_33572",
+    "dbpedia_id_14486"
+  ],
+  "test_ids": [
+    "amazon_id_4065",
+    "amazon_id_7012",
+    "dbpedia_id_57895",
+    "dbpedia_id_47159",
+    "amazon_id_12319",
+    "amazon_id_39987",
+    "amazon_id_33612",
+    "dbpedia_id_43574",
+    "amazon_id_31645",
+    "dbpedia_id_34457",
+    "dbpedia_id_48916",
+    "amazon_id_12884",
+    "dbpedia_id_15564",
+    "dbpedia_id_34128",
+    "amazon_id_1766",
+    "dbpedia_id_29362",
+    "amazon_id_19576",
+    "amazon_id_22677",
+    "amazon_id_32034",
+    "amazon_id_32719",
+    "amazon_id_3589",
+    "amazon_id_12559",
+    "amazon_id_21101",
+    "dbpedia_id_36560"
+  ],
+  "selected_development_strategies": [
+    {
+      "attribute": "title",
+      "function": "shortest_string",
+      "trust_order": "-",
+      "dev_tolerant_correct": 21,
+      "dev_denominator": 24,
+      "dev_tolerant_accuracy": 0.875
+    },
+    {
+      "attribute": "authors_author",
+      "function": "prefer_higher_trust",
+      "trust_order": "goodreads > amazon > dbpedia",
+      "dev_tolerant_correct": 23,
+      "dev_denominator": 24,
+      "dev_tolerant_accuracy": 0.9583333333333334
+    },
+    {
+      "attribute": "publisher",
+      "function": "prefer_higher_trust",
+      "trust_order": "amazon > goodreads > dbpedia",
+      "dev_tolerant_correct": 19,
+      "dev_denominator": 24,
+      "dev_tolerant_accuracy": 0.7916666666666666
+    },
+    {
+      "attribute": "publication_date",
+      "function": "voting",
+      "trust_order": "-",
+      "dev_tolerant_correct": 23,
+      "dev_denominator": 24,
+      "dev_tolerant_accuracy": 0.9583333333333334
+    },
+    {
+      "attribute": "page_count",
+      "function": "minimum",
+      "trust_order": "-",
+      "dev_tolerant_correct": 18,
+      "dev_denominator": 23,
+      "dev_tolerant_accuracy": 0.782608695652174
+    }
+  ],
+  "final_strategy": [
+    {
+      "attribute": "title",
+      "function": "shortest_string",
+      "trust_order": "-",
+      "selection": "development grid"
+    },
+    {
+      "attribute": "publisher",
+      "function": "prefer_higher_trust",
+      "trust_order": "amazon > goodreads > dbpedia",
+      "selection": "development grid"
+    },
+    {
+      "attribute": "publication_date",
+      "function": "voting",
+      "trust_order": "-",
+      "selection": "development grid"
+    },
+    {
+      "attribute": "format",
+      "function": "prefer_higher_trust",
+      "trust_order": "amazon > goodreads > dbpedia",
+      "selection": "fixed source rule"
+    },
+    {
+      "attribute": "language",
+      "function": "prefer_higher_trust",
+      "trust_order": "amazon > goodreads > dbpedia",
+      "selection": "fixed source rule"
+    },
+    {
+      "attribute": "authors_author",
+      "function": "prefer_higher_trust",
+      "trust_order": "goodreads > amazon > dbpedia",
+      "selection": "development grid"
+    },
+    {
+      "attribute": "page_count",
+      "function": "minimum",
+      "trust_order": "-",
+      "selection": "development grid"
+    },
+    {
+      "attribute": "rating",
+      "function": "median",
+      "trust_order": "-",
+      "selection": "fixed source rule"
+    },
+    {
+      "attribute": "ratings_count",
+      "function": "median",
+      "trust_order": "-",
+      "selection": "fixed source rule"
+    },
+    {
+      "attribute": "price",
+      "function": "prefer_higher_trust",
+      "trust_order": "amazon > goodreads > dbpedia",
+      "selection": "fixed source rule"
+    },
+    {
+      "attribute": "genres_genre",
+      "function": "prefer_higher_trust",
+      "trust_order": "goodreads > amazon > dbpedia",
+      "selection": "fixed, no gold truth"
+    },
+    {
+      "attribute": "edition",
+      "function": "prefer_higher_trust",
+      "trust_order": "amazon > goodreads > dbpedia",
+      "selection": "fixed, no gold truth"
+    },
+    {
+      "attribute": "awards_award",
+      "function": "prefer_higher_trust",
+      "trust_order": "goodreads > amazon > dbpedia",
+      "selection": "fixed, no gold truth"
+    }
+  ],
+  "custom_development_metrics": [
+    {
+      "attribute": "title",
+      "denominator": 24,
+      "strict_correct": 21,
+      "strict_accuracy": 0.875,
+      "tolerant_correct": 21,
+      "tolerant_accuracy": 0.875,
+      "strict_errors": 3,
+      "tolerant_errors": 3
+    },
+    {
+      "attribute": "authors_author",
+      "denominator": 24,
+      "strict_correct": 23,
+      "strict_accuracy": 0.9583333333333334,
+      "tolerant_correct": 23,
+      "tolerant_accuracy": 0.9583333333333334,
+      "strict_errors": 1,
+      "tolerant_errors": 1
+    },
+    {
+      "attribute": "publisher",
+      "denominator": 24,
+      "strict_correct": 14,
+      "strict_accuracy": 0.5833333333333334,
+      "tolerant_correct": 19,
+      "tolerant_accuracy": 0.7916666666666666,
+      "strict_errors": 10,
+      "tolerant_errors": 5
+    },
+    {
+      "attribute": "publication_date",
+      "denominator": 24,
+      "strict_correct": 23,
+      "strict_accuracy": 0.9583333333333334,
+      "tolerant_correct": 23,
+      "tolerant_accuracy": 0.9583333333333334,
+      "strict_errors": 1,
+      "tolerant_errors": 1
+    },
+    {
+      "attribute": "page_count",
+      "denominator": 23,
+      "strict_correct": 13,
+      "strict_accuracy": 0.5652173913043478,
+      "tolerant_correct": 18,
+      "tolerant_accuracy": 0.782608695652174,
+      "strict_errors": 10,
+      "tolerant_errors": 5
+    },
+    {
+      "attribute": "OVERALL",
+      "denominator": 119,
+      "strict_correct": 94,
+      "strict_accuracy": 0.7899159663865546,
+      "tolerant_correct": 104,
+      "tolerant_accuracy": 0.8739495798319328,
+      "strict_errors": 25,
+      "tolerant_errors": 15
+    }
+  ],
+  "custom_test_metrics": [
+    {
+      "attribute": "title",
+      "denominator": 24,
+      "strict_correct": 23,
+      "strict_accuracy": 0.9583333333333334,
+      "tolerant_correct": 23,
+      "tolerant_accuracy": 0.9583333333333334,
+      "strict_errors": 1,
+      "tolerant_errors": 1
+    },
+    {
+      "attribute": "authors_author",
+      "denominator": 24,
+      "strict_correct": 21,
+      "strict_accuracy": 0.875,
+      "tolerant_correct": 22,
+      "tolerant_accuracy": 0.9166666666666666,
+      "strict_errors": 3,
+      "tolerant_errors": 2
+    },
+    {
+      "attribute": "publisher",
+      "denominator": 24,
+      "strict_correct": 14,
+      "strict_accuracy": 0.5833333333333334,
+      "tolerant_correct": 18,
+      "tolerant_accuracy": 0.75,
+      "strict_errors": 10,
+      "tolerant_errors": 6
+    },
+    {
+      "attribute": "publication_date",
+      "denominator": 24,
+      "strict_correct": 24,
+      "strict_accuracy": 1.0,
+      "tolerant_correct": 24,
+      "tolerant_accuracy": 1.0,
+      "strict_errors": 0,
+      "tolerant_errors": 0
+    },
+    {
+      "attribute": "page_count",
+      "denominator": 23,
+      "strict_correct": 10,
+      "strict_accuracy": 0.43478260869565216,
+      "tolerant_correct": 14,
+      "tolerant_accuracy": 0.6086956521739131,
+      "strict_errors": 13,
+      "tolerant_errors": 9
+    },
+    {
+      "attribute": "OVERALL",
+      "denominator": 119,
+      "strict_correct": 92,
+      "strict_accuracy": 0.773109243697479,
+      "tolerant_correct": 101,
+      "tolerant_accuracy": 0.8487394957983193,
+      "strict_errors": 27,
+      "tolerant_errors": 18
+    }
+  ],
+  "pydi_test_metrics": {
+    "overall_accuracy": 0.6526946107784432,
+    "macro_accuracy": 0.6524327122153208,
+    "num_evaluated_records": 24,
+    "num_evaluated_attributes": 7,
+    "total_evaluations": 167,
+    "total_correct": 109,
+    "title_accuracy": 0.9583333333333334,
+    "title_count": 24,
+    "publisher_accuracy": 0.75,
+    "publisher_count": 24,
+    "authors_author_accuracy": 0.875,
+    "authors_author_count": 24,
+    "publication_date_raw_accuracy": 0.0,
+    "publication_date_raw_count": 24,
+    "page_count_accuracy": 0.6086956521739131,
+    "page_count_count": 23,
+    "title_raw_accuracy": 0.375,
+    "title_raw_count": 24,
+    "publication_date_accuracy": 1.0,
+    "publication_date_count": 24
+  },
+  "structural_validation": {
+    "fused_rows": 139147,
+    "id_column_present": true,
+    "null_ids": 0,
+    "duplicate_fused_ids": 0,
+    "source_reference_count": 151748,
+    "unique_source_references": 151748,
+    "missing_source_references": 0,
+    "unknown_source_references": 0,
+    "duplicate_source_references": 0,
+    "coverage_complete_exactly_once": true,
+    "evaluation_entities_present": 48
+  },
+  "outputs_sha256": {
+    "predictions_development.csv": "80438f4ec30bd8d3e0911fae549f63a1a02d413c0cea50b110f0835f113991b5",
+    "custom_metrics_test.csv": "a8f581e19e575513b9be7e5140b62609ffbe3f750a617b6289912582ac26465b",
+    "pydi_metrics_test.json": "ffded923e467bea409d04884b3e67aca88ef5f5b3f347cd9e80e38d786e82c9e",
+    "structural_validation.json": "dba8db739bd0bf6bb1c5dd6e7e76c5aa89557467eb749485efc8eb471309f6cb",
+    "run.log": "a114da6536caa3da5e8951055c42217da313c6da59cd35a3152bace2eaf61d14",
+    "custom_metrics_development.csv": "8b56d493b3ae49e387de1981320b6746d32f94502e5e7f191348c36fc7243b96",
+    "tolerant_errors_development.csv": "3f1cac70d480ecd2b0e841f29328009b9d521f00f08932e8ece082c15f8c5c37",
+    "evaluation_debug.jsonl": "59990005a3ecf966c4bf85693966edc319cfb6fc4f0672028b0b6a18ba2e68d9",
+    "final_fusion_strategy.csv": "ac6b1f9b2dbe8ca28cf43c241905fed301ccbad8e1eb4aa85124df19b938afcc",
+    "structural_validation_details.json": "d7740fba47979dffacbb5c80eb3ae0ad4f27730754e6a32a12097e3d1356c42e",
+    "fused_books.csv": "1822705459377fe4bbc74bbf3aad80284d978adb1975fa3da483bc99c0fedc04",
+    "tolerant_errors_test.csv": "3d3c80bbcd95e15988ac83bd0cf22c5f9c38761cca081f174956387f728c3fc9",
+    "strategy_grid_dev.csv": "7e51aa81f53e0ea506e0a05ecaa2d0078e77fe98fb3798165c14686a46d6e31e",
+    "predictions_test.csv": "db6f0dacea6b92d1a1f5860f812356e78fb7d457a37aa4f8b26b31ac83f28e22",
+    "fusion_debug.jsonl": "db12a591762a8285f1693ea7d03038aaa153044f68df7da1afd30816f8cffa2a",
+    "selected_development_strategies.csv": "127965742a04204368f9a8bc32e6df4937617a24464bc51249c536582f93ff6e"
+  }
+}

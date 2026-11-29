@@ -1,0 +1,12 @@
+pair,id1,id2,gold_label,baseline_predicted,treatment_predicted,baseline_title1,baseline_title2
+goodreads_dbpedia,goodreads_id_11872,dbpedia_id_41228,True,False,True,The Daybreakers,The Daybreakers (novel)
+goodreads_dbpedia,goodreads_id_296,dbpedia_id_52153,True,True,False,The Thirteenth Tale,The Thirteenth Tale
+goodreads_dbpedia,goodreads_id_30046,dbpedia_id_4695,False,True,False,Asking For It,Asking For It (novel)
+goodreads_dbpedia,goodreads_id_30774,dbpedia_id_49100,True,False,True,Valentine Princess,"The Princess Diaries, Volume VII and 3/4: Valentine Princess"
+goodreads_dbpedia,goodreads_id_34741,dbpedia_id_24470,False,False,True,Make Love! the Bruce Campbell Way,Make Love! The Bruce Campbell Way
+goodreads_dbpedia,goodreads_id_37541,dbpedia_id_36500,True,False,True,Subtle Is the Lord: The Science and the Life of Albert Einstein,Subtle is the Lord
+goodreads_dbpedia,goodreads_id_41315,dbpedia_id_4128,True,True,False,"Anime: from Akira to Princess Mononoke, Experiencing Contemporary Japanese Animation",Anime from Akira to Princess Mononoke
+goodreads_dbpedia,goodreads_id_46027,dbpedia_id_56509,True,False,True,Ventus,Ventus (novel)
+goodreads_dbpedia,goodreads_id_5058,dbpedia_id_18781,False,False,True,How to Be a Woman,How to Be a Woman
+amazon_dbpedia,amazon_id_19097,dbpedia_id_59192,True,False,True,Zoo,Zoo (Patterson novel)
+amazon_dbpedia,amazon_id_39589,dbpedia_id_1433,True,True,False,A Mother's Reckoning: Living in the Aftermath of Tragedy,A Mother's Reckoning

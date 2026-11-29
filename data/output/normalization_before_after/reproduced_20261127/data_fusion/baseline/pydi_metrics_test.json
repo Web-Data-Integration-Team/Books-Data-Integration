@@ -1,0 +1,22 @@
+{
+  "overall_accuracy": 0.6526946107784432,
+  "macro_accuracy": 0.6524327122153208,
+  "num_evaluated_records": 24,
+  "num_evaluated_attributes": 7,
+  "total_evaluations": 167,
+  "total_correct": 109,
+  "publisher_accuracy": 0.75,
+  "publisher_count": 24,
+  "publication_date_accuracy": 1.0,
+  "publication_date_count": 24,
+  "title_raw_accuracy": 0.375,
+  "title_raw_count": 24,
+  "title_accuracy": 0.9583333333333334,
+  "title_count": 24,
+  "page_count_accuracy": 0.6086956521739131,
+  "page_count_count": 23,
+  "authors_author_accuracy": 0.875,
+  "authors_author_count": 24,
+  "publication_date_raw_accuracy": 0.0,
+  "publication_date_raw_count": 24
+}

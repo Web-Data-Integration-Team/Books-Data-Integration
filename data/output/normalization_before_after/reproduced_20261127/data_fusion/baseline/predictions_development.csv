@@ -1,0 +1,120 @@
+eval_id,attribute,expected,predicted,strict_correct,tolerant_correct
+amazon_id_29506,title,Night Passage,Night Passage,True,True
+dbpedia_id_46982,title,The Master and His Emissary,The Master and His Emissary,True,True
+dbpedia_id_28903,title,One True King,One True King,True,True
+amazon_id_38872,title,The Caller,Caller,False,False
+amazon_id_29139,title,A Faint Cold Fear,A Faint Cold Fear,True,True
+dbpedia_id_33572,title,Schuyler's Monster,Schuyler's Monster,True,True
+amazon_id_12997,title,Bound by Honor,Bound by Honor,True,True
+dbpedia_id_26827,title,My Life with the Walter Boys,My Life with the Walter Boys,True,True
+dbpedia_id_14779,title,Fireshadow,Fireshadow,True,True
+amazon_id_15673,title,The Millionaire Next Door,The Millionaire Next Door,True,True
+dbpedia_id_55405,title,Trinity,Trinity: A Graphic History of the First Atomic Bomb,False,False
+dbpedia_id_31382,title,Pygmy,Pygmy,True,True
+amazon_id_408,title,A Gentleman in Moscow,A Gentleman in Moscow,True,True
+dbpedia_id_19007,title,Hush,Hush: An Irish Princess' Tale,False,False
+dbpedia_id_14486,title,Feed,Feed,True,True
+amazon_id_28794,title,Vanish,Vanish,True,True
+dbpedia_id_3499,title,American Icon: Alan Mulally and the Fight to Save Ford Motor Company,American Icon: Alan Mulally and the Fight to Save Ford Motor Company,True,True
+dbpedia_id_18680,title,How I Braved Anu Aunty & Co-Founded A Million Dollar Company,How I Braved Anu Aunty & Co-Founded A Million Dollar Company,True,True
+amazon_id_8391,title,Steve Jobs,Steve Jobs,True,True
+dbpedia_id_2714,title,Against All Enemies,Against All Enemies,True,True
+dbpedia_id_27788,title,No Future,No Future,True,True
+amazon_id_7026,title,The Gray Man,The Gray Man,True,True
+amazon_id_30944,title,Promise of Blood,Promise of Blood,True,True
+dbpedia_id_42774,title,The Fifth Sacred Thing,The Fifth Sacred Thing,True,True
+amazon_id_29506,authors_author,['Robert B. Parker'],['Robert B. Parker'],True,True
+dbpedia_id_46982,authors_author,['Iain McGilchrist'],['Iain McGilchrist'],True,True
+dbpedia_id_28903,authors_author,['Soman Chainani'],['Soman Chainani'],True,True
+amazon_id_38872,authors_author,['Chris Carter'],['Chris Carter'],True,True
+amazon_id_29139,authors_author,['Karin Slaughter'],['Karin Slaughter'],True,True
+dbpedia_id_33572,authors_author,['Robert Rummel-Hudson'],['Robert Rummel-Hudson'],True,True
+amazon_id_12997,authors_author,['Cora Reilly'],['Cora Reilly'],True,True
+dbpedia_id_26827,authors_author,['Ali Novak'],"['Ali Novak', 'Fallzswimmer']",False,False
+dbpedia_id_14779,authors_author,['Anthony Eaton'],['Anthony Eaton'],True,True
+amazon_id_15673,authors_author,"['Thomas J. Stanley', 'William D. Danko']","['Thomas J. Stanley', 'William D. Danko']",True,True
+dbpedia_id_55405,authors_author,['Jonathan Fetter-Vorm'],['Jonathan Fetter-Vorm'],True,True
+dbpedia_id_31382,authors_author,['Chuck Palahniuk'],['Chuck Palahniuk'],True,True
+amazon_id_408,authors_author,['Amor Towles'],['Amor Towles'],True,True
+dbpedia_id_19007,authors_author,['Donna Jo Napoli'],['Donna Jo Napoli'],True,True
+dbpedia_id_14486,authors_author,['Mira Grant'],['Mira Grant'],True,True
+amazon_id_28794,authors_author,['Tess Gerritsen'],['Tess Gerritsen'],True,True
+dbpedia_id_3499,authors_author,['Bryce G. Hoffman'],['Bryce G. Hoffman'],True,True
+dbpedia_id_18680,authors_author,['Varun Agarwal'],['Varun Agarwal'],True,True
+amazon_id_8391,authors_author,['Walter Isaacson'],['Walter Isaacson'],True,True
+dbpedia_id_2714,authors_author,['Richard A. Clarke'],['Richard A. Clarke'],True,True
+dbpedia_id_27788,authors_author,['Paul Cornell'],['Paul Cornell'],True,True
+amazon_id_7026,authors_author,['Mark Greaney'],['Mark Greaney'],True,True
+amazon_id_30944,authors_author,['Brian McClellan'],['Brian McClellan'],True,True
+dbpedia_id_42774,authors_author,['Starhawk'],['Starhawk'],True,True
+amazon_id_29506,publisher,G.P. Putnam's Sons,G. P. Putnam's Sons,False,True
+dbpedia_id_46982,publisher,Yale University Press,Yale University Press,True,True
+dbpedia_id_28903,publisher,HarperCollins,HarperCollinsChildren’sBooks,False,False
+amazon_id_38872,publisher,Simon & Schuster,Simon & Schuster Ltd,False,True
+amazon_id_29139,publisher,HarperTorch,HarperTorch,True,True
+dbpedia_id_33572,publisher,St. Martin's Press,St. Martin's Press,True,True
+amazon_id_12997,publisher,Independently Published,Independently published,True,True
+dbpedia_id_26827,publisher,Sourcebooks Fire,Sourcebooks Fire,True,True
+dbpedia_id_14779,publisher,University of Queensland Press,University of Queensland Pr (Australia),False,False
+amazon_id_15673,publisher,Pocket Books,Gallery Books,False,False
+dbpedia_id_55405,publisher,Hill & Wang,Hill and Wang,False,True
+dbpedia_id_31382,publisher,Doubleday,Doubleday,True,True
+amazon_id_408,publisher,Viking,Viking,True,True
+dbpedia_id_19007,publisher,Atheneum,Atheneum Books for Young Readers,False,False
+dbpedia_id_14486,publisher,Orbit,Orbit,True,True
+amazon_id_28794,publisher,Ballantine Books,Ballantine Books,True,True
+dbpedia_id_3499,publisher,Crown Business,Crown Business,True,True
+dbpedia_id_18680,publisher,Rupa Publications India,Rupa Publications India Pvt Ltd,False,True
+amazon_id_8391,publisher,Simon & Schuster,Simon & Schuster,True,True
+dbpedia_id_2714,publisher,Free Press,Free Press,True,True
+dbpedia_id_27788,publisher,Virgin Publishing,Virgin Publishing,True,True
+amazon_id_7026,publisher,Jove Books,Berkley,False,False
+amazon_id_30944,publisher,Orbit,Orbit,True,True
+dbpedia_id_42774,publisher,Bantam Books,Bantam,False,True
+amazon_id_29506,publication_date,1997,1997-09-22,True,True
+dbpedia_id_46982,publication_date,2009,2009-12-15,True,True
+dbpedia_id_28903,publication_date,2020,2020-06-02,True,True
+amazon_id_38872,publication_date,2017,2017-02-23,True,True
+amazon_id_29139,publication_date,2004,2004-07-27,True,True
+dbpedia_id_33572,publication_date,2008,2008-02-19,True,True
+amazon_id_12997,publication_date,2018,2018-10-24,True,True
+dbpedia_id_26827,publication_date,2014,2014-03-01,True,True
+dbpedia_id_14779,publication_date,2004,2004-12-31,True,True
+amazon_id_15673,publication_date,1998,1998-10-01,True,True
+dbpedia_id_55405,publication_date,2012,2012-06-05,True,True
+dbpedia_id_31382,publication_date,2009,2009-05-05,True,True
+amazon_id_408,publication_date,2016,2016-09-06,True,True
+dbpedia_id_19007,publication_date,2007,2007-10-23,True,True
+dbpedia_id_14486,publication_date,2010,2010-05-01,True,True
+amazon_id_28794,publication_date,2006,2006-08-29,True,True
+dbpedia_id_3499,publication_date,2012,2012-03-13,True,True
+dbpedia_id_18680,publication_date,2012,2012-01-01,True,True
+amazon_id_8391,publication_date,2011,2011-10-24,True,True
+dbpedia_id_2714,publication_date,2004,2004-03-26,True,True
+dbpedia_id_27788,publication_date,1994,,False,False
+amazon_id_7026,publication_date,2009,2009-09-29,True,True
+amazon_id_30944,publication_date,2013,2013-04-16,True,True
+dbpedia_id_42774,publication_date,1994,1994-06-01,True,True
+amazon_id_29506,page_count,322.0,322.0,True,True
+dbpedia_id_46982,page_count,608.0,608.0,True,True
+dbpedia_id_28903,page_count,616.0,400.0,False,False
+amazon_id_38872,page_count,470.0,471.0,False,True
+amazon_id_29139,page_count,437.0,422.0,False,False
+dbpedia_id_33572,page_count,273.0,273.0,True,True
+dbpedia_id_26827,page_count,358.0,358.0,True,True
+dbpedia_id_14779,page_count,337.0,335.0,False,True
+amazon_id_15673,page_count,258.0,258.0,True,True
+dbpedia_id_55405,page_count,154.0,154.0,True,True
+dbpedia_id_31382,page_count,241.0,255.0,False,False
+amazon_id_408,page_count,462.0,462.0,True,True
+dbpedia_id_19007,page_count,308.0,308.0,True,True
+dbpedia_id_14486,page_count,599.0,599.0,True,True
+amazon_id_28794,page_count,401.0,401.0,True,True
+dbpedia_id_3499,page_count,422.0,432.0,False,False
+dbpedia_id_18680,page_count,249.0,249.0,True,True
+amazon_id_8391,page_count,639.0,627.0,False,True
+dbpedia_id_2714,page_count,316.0,336.0,False,False
+dbpedia_id_27788,page_count,272.0,272.0,True,True
+amazon_id_7026,page_count,456.0,464.0,False,True
+amazon_id_30944,page_count,548.0,545.0,False,True
+dbpedia_id_42774,page_count,486.0,486.0,True,True

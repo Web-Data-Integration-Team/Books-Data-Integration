@@ -1,0 +1,22 @@
+{
+  "F1": 0.7457627118644068,
+  "FN": 24,
+  "FP": 6,
+  "TN": 109,
+  "TP": 44,
+  "arm": "baseline",
+  "candidate_pairs": 1074609,
+  "candidate_recall": 0.9705882352941176,
+  "candidate_true_positives": 66,
+  "evaluation_semantics": "PyDI sampled-pair evaluator; false positives are predictions explicitly labeled FALSE; unlabeled predictions are reported separately.",
+  "labeled_pairs": 183,
+  "negative_labels": 115,
+  "pair": "goodreads_dbpedia",
+  "positive_labels": 68,
+  "precision": 0.88,
+  "predicted_one_to_one_correspondences": 7367,
+  "recall": 0.6470588235294118,
+  "reduction_ratio": 0.9996545077808177,
+  "threshold": 0.5,
+  "total_possible_pairs": 3110371060
+}

@@ -1,0 +1,14 @@
+attribute,function,trust_order,selection
+title,shortest_string,-,development grid
+publisher,prefer_higher_trust,amazon > goodreads > dbpedia,development grid
+publication_date,voting,-,development grid
+format,prefer_higher_trust,amazon > goodreads > dbpedia,fixed source rule
+language,prefer_higher_trust,amazon > goodreads > dbpedia,fixed source rule
+authors_author,prefer_higher_trust,goodreads > amazon > dbpedia,development grid
+page_count,minimum,-,development grid
+rating,median,-,fixed source rule
+ratings_count,median,-,fixed source rule
+price,prefer_higher_trust,amazon > goodreads > dbpedia,fixed source rule
+genres_genre,prefer_higher_trust,goodreads > amazon > dbpedia,"fixed, no gold truth"
+edition,prefer_higher_trust,amazon > goodreads > dbpedia,"fixed, no gold truth"
+awards_award,prefer_higher_trust,goodreads > amazon > dbpedia,"fixed, no gold truth"

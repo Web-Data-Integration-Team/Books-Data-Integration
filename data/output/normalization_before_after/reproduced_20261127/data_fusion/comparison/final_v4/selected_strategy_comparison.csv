@@ -1,0 +1,14 @@
+attribute,baseline_function,baseline_trust_order,treatment_function,treatment_trust_order,same_selected_strategy
+title,shortest_string,-,shortest_string,-,True
+publisher,prefer_higher_trust,amazon > goodreads > dbpedia,prefer_higher_trust,amazon > goodreads > dbpedia,True
+publication_date,voting,-,voting,-,True
+format,prefer_higher_trust,amazon > goodreads > dbpedia,prefer_higher_trust,amazon > goodreads > dbpedia,True
+language,prefer_higher_trust,amazon > goodreads > dbpedia,prefer_higher_trust,amazon > goodreads > dbpedia,True
+authors_author,prefer_higher_trust,goodreads > amazon > dbpedia,prefer_higher_trust,goodreads > amazon > dbpedia,True
+page_count,minimum,-,minimum,-,True
+rating,median,-,median,-,True
+ratings_count,median,-,median,-,True
+price,prefer_higher_trust,amazon > goodreads > dbpedia,prefer_higher_trust,amazon > goodreads > dbpedia,True
+genres_genre,prefer_higher_trust,goodreads > amazon > dbpedia,prefer_higher_trust,goodreads > amazon > dbpedia,True
+edition,prefer_higher_trust,amazon > goodreads > dbpedia,prefer_higher_trust,amazon > goodreads > dbpedia,True
+awards_award,prefer_higher_trust,goodreads > amazon > dbpedia,prefer_higher_trust,goodreads > amazon > dbpedia,True

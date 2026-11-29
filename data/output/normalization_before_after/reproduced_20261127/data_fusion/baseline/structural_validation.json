@@ -1,0 +1,13 @@
+{
+  "fused_rows": 139147,
+  "id_column_present": true,
+  "null_ids": 0,
+  "duplicate_fused_ids": 0,
+  "source_reference_count": 151748,
+  "unique_source_references": 151748,
+  "missing_source_references": 0,
+  "unknown_source_references": 0,
+  "duplicate_source_references": 0,
+  "coverage_complete_exactly_once": true,
+  "evaluation_entities_present": 48
+}
