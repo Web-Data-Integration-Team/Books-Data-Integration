@@ -623,17 +623,20 @@ this adds 79,652 entities (+134.4\,\%). The density increased from 0.492 to
 0.832 (strict: 0.748) on the evaluation set.
 
 Learning-based identity resolution outperformed rule-based matching (test F1:
-0.851 for Goodreads--Amazon, 0.737 and 0.750 for the DBpedia pairs), partly
-because DBpedia often describes works through their first edition. Attribute-
-specific fusion functions addressed conflicts in the 91.2\,\% of merged
-groups that contained at least one conflict.
+0.851 for Goodreads--Amazon, 0.737 and 0.750 for the DBpedia pairs). The
+DBpedia pairs are harder because DBpedia often describes works through their
+first edition and lacks format and page count. Attribute-specific fusion
+functions addressed conflicts in the 91.2\,\% of merged groups that contained
+at least one conflict.
 
 The main challenge was identifying editions, as different editions share
 titles and authors, while edition-level attributes are often missing or
 imprecise. Limitations include incomplete dates, noisy ISBN labels and a
-small fusion evaluation set. Future work could improve DBpedia matching
-using its \texttt{year} property, include more corner cases in the training
-data and expand the evaluation set.
+small fusion evaluation set. Future work could recover missing DBpedia dates
+from its \texttt{year} property, which would also give the matchers a year
+for 4,933 more records, add more corner cases to the training data and
+expand the evaluation set.
+
 % \bibliographystyle{splncs04}
 % \bibliography{references}
 \end{document}
