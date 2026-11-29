@@ -2,32 +2,32 @@
 \authcount {6}
 \contentsline {author}{Lucia Bolduan \and Safa Shaghely \and Selma Nezihoglu \and Minji Oh \and Kejsi Limaci \and Shiqi Xu }{1}{chapter.1}%
 \contentsline {section}{\numberline {1}Introduction and Data}{1}{section.1}%
-\contentsline {section}{\numberline {2}Phase 1: Schema Mapping and Data Translation}{2}{section.2}%
-\contentsline {subsection}{\numberline {2.1}Target Schema}{2}{subsection.2.1}%
+\contentsline {section}{\numberline {2}Phase 1: Schema Mapping and Data Translation}{3}{section.2}%
+\contentsline {subsection}{\numberline {2.1}Target Schema}{3}{subsection.2.1}%
 \contentsline {subsection}{\numberline {2.2}Mappings and User-Defined Functions}{3}{subsection.2.2}%
-\contentsline {subsection}{\numberline {2.3}Date Formats}{3}{subsection.2.3}%
+\contentsline {subsection}{\numberline {2.3}Date Formats}{4}{subsection.2.3}%
 \contentsline {subsection}{\numberline {2.4}Numeric Values and Remaining Problems}{4}{subsection.2.4}%
-\contentsline {section}{\numberline {3}Phase 2: Identity Resolution}{4}{section.3}%
-\contentsline {subsection}{\numberline {3.1}Gold Standard}{4}{subsection.3.1}%
-\contentsline {subsection}{\numberline {3.2}Blocking}{5}{subsection.3.2}%
-\contentsline {subsection}{\numberline {3.3}Rule-Based Matching}{5}{subsection.3.3}%
+\contentsline {section}{\numberline {3}Phase 2: Identity Resolution}{5}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Gold Standard}{5}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}Blocking}{6}{subsection.3.2}%
+\contentsline {subsection}{\numberline {3.3}Rule-Based Matching}{6}{subsection.3.3}%
 \contentsline {paragraph}{Baseline.}{6}{section*.3}%
 \contentsline {paragraph}{Linearly Weighted Matching Rule.}{6}{section*.4}%
 \contentsline {paragraph}{Non-Linear Matching Rule.}{6}{section*.5}%
 \contentsline {subsection}{\numberline {3.4}Learning-Based Matching}{7}{subsection.3.4}%
 \contentsline {subsection}{\numberline {3.5}Global Matching and Cluster Consistency}{7}{subsection.3.5}%
 \contentsline {subsection}{\numberline {3.6}Results and Error Analysis}{8}{subsection.3.6}%
-\contentsline {section}{\numberline {4}Phase 3: Data Fusion}{8}{section.4}%
+\contentsline {section}{\numberline {4}Phase 3: Data Fusion}{9}{section.4}%
 \contentsline {subsection}{\numberline {4.1}Dataset Provenance, Density, and Conflict Analysis}{9}{subsection.4.1}%
 \contentsline {paragraph}{Provenance Metadata.}{9}{section*.6}%
 \contentsline {paragraph}{Density.}{9}{section*.7}%
 \contentsline {paragraph}{Consistency.}{9}{section*.8}%
-\contentsline {subsection}{\numberline {4.2}Evaluation Set}{10}{subsection.4.2}%
-\contentsline {paragraph}{Construction.}{10}{section*.9}%
+\contentsline {subsection}{\numberline {4.2}Evaluation Set}{9}{subsection.4.2}%
+\contentsline {paragraph}{Construction.}{9}{section*.9}%
 \contentsline {paragraph}{Limitations.}{10}{section*.10}%
-\contentsline {subsection}{\numberline {4.3}Conflict Resolution Functions and Experimental Results}{11}{subsection.4.3}%
-\contentsline {paragraph}{Tested Strategies and Custom Resolution Function.}{11}{section*.11}%
+\contentsline {subsection}{\numberline {4.3}Conflict Resolution Functions and Experimental Results}{10}{subsection.4.3}%
+\contentsline {paragraph}{Tested Strategies and Custom Resolution Function.}{10}{section*.11}%
 \contentsline {paragraph}{Attributes without Ground Truth.}{11}{section*.12}%
 \contentsline {paragraph}{Accuracy Comparison across Strategies.}{11}{section*.13}%
-\contentsline {subsection}{\numberline {4.4}Error Analysis}{12}{subsection.4.4}%
+\contentsline {subsection}{\numberline {4.4}Error Analysis}{11}{subsection.4.4}%
 \contentsline {section}{\numberline {5}Conclusion}{12}{section.5}%

@@ -9,7 +9,15 @@
 \usepackage{ragged2e}
 \usepackage{amsmath}
 \usepackage[hidelinks]{hyperref}
-\usepackage{placeins}
+% placeins is not part of every TeX install (e.g. BasicTeX). Use it when
+% available; otherwise fall back to a minimal \FloatBarrier that flushes
+% any still-pending floats before continuing.
+\makeatletter
+\IfFileExists{placeins.sty}{\usepackage{placeins}}{%
+  \providecommand\FloatBarrier{\par\begingroup\let\@elt\relax
+    \edef\@tempa{\@deferlist\@dbldeferlist}%
+    \ifx\@tempa\@empty\else\clearpage\fi\endgroup}}
+\makeatother
 
 \makeatletter
 \def\l@title#1#2{}
@@ -31,612 +39,591 @@
 \maketitle
 
 \begin{abstract}
-We integrate book data from Goodreads (52,478 records), DBpedia (59,270) and
-Amazon (40,000) at the level of the book \emph{edition}. The three sources are
-mapped with Altova MapForce into a common XML schema with 14 attributes.
-Identity resolution with PyDI combines blocking, rule-based and learning-based
-matchers and a global one-to-one assignment; the best matchers reach a test F1
-of 0.851 (Goodreads--Amazon), 0.737 (Goodreads--DBpedia) and 0.750
-(Amazon--DBpedia). The resulting 13,340 correspondences form 11,393 groups,
-which are fused into 138,922 records with attribute-specific conflict
-resolution functions. Fusion raises the density from 0.492 (DBpedia) to 0.776
-and reaches a tolerant accuracy of 0.832 on a manually verified test set. The
-main challenge throughout is telling apart different editions of the same
-work, which share title and author.
-\end{abstract}
-\newpage
-\setcounter{tocdepth}{2}
-\tableofcontents
-\newpage
-\setcounter{page}{1}
-
-
-\section{Introduction and Data}
-We integrate book data from three independently maintained sources with
-different attribute names, formats and levels of detail. One integrated
-record describes one \textbf{edition}: a specific publication of a work by a
-publisher, in a format, at a date, with its own page count and ISBN. Goodreads
-and Amazon list editions directly; a DBpedia resource describes a work through
-its first edition and is treated as such.
-
-The sources (Table~\ref{tab:datasets}) are the Goodreads ``Best Books Ever''
-list\footnote{\url{https://doi.org/10.5281/zenodo.4265096}} (CSV, 52,478
-records), all DBpedia resources of type \texttt{dbo:Book} from the public
-SPARQL endpoint\footnote{\url{https://dbpedia.org/sparql}} (XML, 59,270), and
-the 40,000 most-rated editions with an ISBN from the Amazon Reviews 2023
-metadata\footnote{\url{https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023}}
-(CSV), chosen by popularity to match the Goodreads list.
-
-\begin{table}[h!]
-\centering
-\caption{Input datasets (sources in the footnotes). MV = more than 30\% missing values.}
-\label{tab:datasets}
-\footnotesize
-\setlength{\tabcolsep}{3pt}
-\begin{tabularx}{\textwidth}{@{}l l r r >{\RaggedRight\arraybackslash}X@{}}
-\toprule
-\textbf{Dataset} & \textbf{Format} & \textbf{\#Ent.} & \textbf{\#Attr.} & \textbf{Attributes} \\
-\midrule
-Goodreads & CSV & 52,478 & 25 & title, series (MV), author, rating, language, isbn, genres, bookFormat, edition (MV), pages, publisher, publishDate, awards (MV), numRatings, price, description, characters (MV), \dots \\
-DBpedia & XML & 59,270 & 9 & title, authors, publisher, release\_date, year, pages (MV), language, genres (MV), isbns (MV) \\
-Amazon & CSV & 40,000 & 14 & title, authors, format, publisher, edition (MV), publication\_date, language, pages, genres, average\_rating, ratings\_count, price, isbn13, isbn10 \\
-\bottomrule
-\end{tabularx}
-\end{table}
-
-Table~\ref{tab:schema} shows the integrated schema with 14 attributes. The
-representations differ: Amazon titles carry series or edition details in
-brackets, Goodreads stores contributors with their roles in one string, and
-DBpedia dates range from bare years to full dates. Using the ISBN-13 only as an
-evaluation key, 6,087 editions occur in at least two datasets. For 63\% of the
-works that Goodreads and DBpedia share, the two sources list different
-editions, so title and author alone cannot tell editions apart; date,
-publisher, format and page count are needed.
-
-\begin{table}[htbp]
-\centering
-\caption{Integrated schema: attributes, XSD types and source fields
-(GR = Goodreads, DB = DBpedia, AM = Amazon).}
-\label{tab:schema}
-\footnotesize
-\setlength{\tabcolsep}{4pt}
-\begin{tabularx}{\textwidth}{@{}l l >{\RaggedRight\arraybackslash}X@{}}
-\toprule
-\textbf{Attribute} & \textbf{Type} & \textbf{Source fields} \\
-\midrule
-title             & string        & GR title, DB title, AM title \\
-authors           & list (author) & GR author, DB authors, AM authors \\
-genres            & list (genre)  & GR genres, DB genres, AM genres \\
-publication\_date & xs:date       & GR publishDate, DB release\_date, AM publication\_date \\
-publisher         & string        & GR publisher, DB publisher, AM publisher \\
-page\_count       & xs:integer    & GR pages, DB pages, AM pages \\
-language          & string        & GR language, DB language, AM language \\
-format            & string        & GR bookFormat, AM format \\
-edition           & string        & GR edition, AM edition \\
-rating            & xs:decimal    & GR rating, AM average\_rating \\
-ratings\_count    & xs:integer    & GR numRatings, AM ratings\_count \\
-price             & xs:decimal    & GR price, AM price \\
-series            & string        & GR series \\
-awards            & list (award)  & GR awards \\
-\bottomrule
-\end{tabularx}
-\end{table}
-
-\FloatBarrier
-
-\section{Phase 1: Schema Mapping and Data Translation}
-
-\subsection{Target Schema}
-The integrated schema is defined as an XML Schema (\texttt{target.xsd}). Its
-root element \texttt{books} contains one \texttt{book} element per edition with
-a required, source-prefixed \texttt{id} (e.g.\ \texttt{goodreads\_id\_1}),
-which keeps each record traceable and serves as key for the correspondences.
-
-Of the 14 attributes (Table~\ref{tab:schema}), only \texttt{title} is
-mandatory, because no source covers all attributes; a stricter schema would
-reject valid records or force artificial default values that would distort
-data fusion. Missing values are therefore omitted. The ISBN is not part of the
-schema because it is not used for matching; the gold standard
-(Sect.~\ref{sec:gs}) takes it directly from the source files.
-
-Numbers and dates have explicit XSD types (Table~\ref{tab:schema}), so that
-later steps can compare values without additional parsing. \texttt{authors},
-\texttt{genres} and \texttt{awards} are nested lists with one child element per
-value, which enables list-based comparators and union-based fusion. Compared
-with our proposal, \texttt{format} and \texttt{edition} were added because they
-distinguish editions of the same work, and the full date is kept instead of
-only the year.
-
-The \texttt{series} attribute is filled only from Goodreads, the only source
-with a dedicated field (23,469 records, 44.7\%). In Amazon, 38.4\% of the
-titles contain brackets, but only about 11\% name a numbered series (``(Alex
-Cross, 4)''); others describe the edition (``Spanish Edition''). DBpedia
-brackets (21.3\%) are almost only disambiguations such as ``(novel)'' (6,446).
-The series is therefore not used for identity resolution or fusion.
-
-\subsection{Mappings and User-Defined Functions}
-We implemented one Altova MapForce mapping per source, reading Goodreads and
-Amazon as CSV and DBpedia as the XML produced by our SPARQL script. IDs are
-generated with \texttt{auto-number} and \texttt{concat} and therefore depend
-on the record order, so the output must not be regenerated without re-running
-identity resolution. Recurring cleaning steps are implemented as reusable
-user-defined functions (UDFs, Table~\ref{tab:udf}).
-
-\begin{table}[htbp]
-\centering
-\caption{User-defined functions in the MapForce mappings.}
-\label{tab:udf}
-\footnotesize
-\begin{tabularx}{\textwidth}{@{}l l >{\RaggedRight\arraybackslash}X@{}}
-\toprule
-\textbf{Function} & \textbf{Used for} & \textbf{Purpose} \\
-\midrule
-\texttt{Clean\_List} & GR genres, awards; AM authors & splits list strings and drops empty entries \\
-\texttt{Parse\_Date} & GR dates; DBp non-ISO dates & detects four date formats and converts them to \texttt{xs:date} \\
-\texttt{Page\_Count} & GR, DBp pages & extracts the number from values such as ``1 page'' \\
-\texttt{Safe\_Number} & GR price & converts only valid numbers; other values stay empty \\
-\bottomrule
-\end{tabularx}
-\end{table}
-
-Goodreads authors are split with the built-in functions \texttt{tokenize} and
-\texttt{normalize-space}. Roles such as ``(Goodreads Author)'' or
-``(Translator)'' are kept deliberately (Goodreads: 29,011 records, 55.3\%;
-DBpedia: 3,862, 6.5\%), because they distinguish authors from other
-contributors; identity resolution removes them for the first author, and data
-fusion drops contributors and removes the brackets.
-
-\subsection{Date Formats}
-
-\begin{table}[htbp]
-\centering
-\caption{Precision of the publication date per source.}
-\label{tab:dates}
-\footnotesize
-\begin{tabular}{lrrr}
-\toprule
- & \textbf{Goodreads} & \textbf{DBpedia} & \textbf{Amazon} \\
-\midrule
-Full date                 & 84.1\% & 22.3\% & 95.1\% \\
-Year only                 &  8.3\% & 58.0\% &  0.0\% \\
-Other (e.g.\ month--year) &  5.9\% & 10.5\% &  0.0\% \\
-Empty                     &  1.7\% &  9.2\% &  4.9\% \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-Goodreads uses four formats (04/27/10, 04/27/2010, April 27th 2010, 2003),
-Amazon dates such as January 1, 2019 (Table~\ref{tab:dates}). In DBpedia, 58\%
-of the values contain only a year, because many Wikipedia infoboxes give no
-exact day. \texttt{Parse\_Date} identifies the format with regular expressions
-and converts it in a cascade of \texttt{if-else} components: two-digit years
-above 26 become 19xx, otherwise 20xx; ordinal suffixes are removed before
-parsing; bare years are completed to 1~January. Values matching no pattern are
-left empty. Amazon dates and DBpedia ISO dates are converted directly with
-\texttt{parse-date}.
-
-As a result, 90.4\% of the Goodreads, 95.1\% of the Amazon and 80.2\% of the
-DBpedia records carry a date. Two further gaps were found only when we
-validated the output against the sources: the Goodreads CSV read by the
-mapping had been re-saved in Excel, which rewrote 381 ambiguous US dates (now
-missing) and 7 titles (e.g.\ ``November 9'' became ``Nov-09''), and a fallback
-to the DBpedia \texttt{year} property would have recovered 4,933 further dates
-(88.6\%).
-
-Completing years to 1~January makes dates look more precise than they are: in
-DBpedia, 34,355 of the 34,676 dates on 1~January are added by us, in Goodreads
-4,362 of 5,581. This does not affect identity resolution, which compares only
-the year. In Amazon, 7,022 records (17.6\%) fall on 1~January without any
-completion, which suggests that the source itself uses this default for
-unknown days.
-
-\subsection{Numeric Values and Remaining Problems}
-A single invalid value in a numeric field makes MapForce abort the
-transformation. Numeric fields are therefore read as strings, and fields with
-invalid values are converted through UDFs. \texttt{Safe\_Number} omits
-malformed Goodreads prices such as 1.189.88 (12 records) and empty values
-(14,365), leaving 38,101 prices. \texttt{Page\_Count} converts values such as
-``1 page'' (23 records), so that 50,131 Goodreads records carry a page count;
-for DBpedia it only acts as a safeguard. Ratings and all Amazon numbers are
-valid and mapped directly.
-
-Two minor issues remain in the Amazon output: empty genre lists (2,958
-records, 7.4\%) produce an empty \texttt{genre} element, and 21 author lists
-are not split, because \texttt{Clean\_List} expects a space after the comma.
-All four issues were found only in the final validation, after identity
-resolution and fusion had been built on the output. Fixing them would have
-required re-running all later steps, and our MapForce trial licence had
-expired; since few records are affected, we report them as limitations. All
-numbers in this section were computed in the notebook
-\texttt{Phase1\_Data\_Checks.ipynb}, which profiles the raw files and compares
-each output file record by record with its source.
-
-
-
-% =====================================================================
-\section{Phase 2: Identity Resolution}\label{sec:identityres}
-% Authors: Shiqi Xu (Gold Standard, Blocking, Learning-Based Matching, Global Matching),
-% Kejsi Limaci (Rule-Based Matching, Results and Error Analysis)
-% All numbers refer to commit 4daa279 (identity_resolution.ipynb). Do not re-run
-% the matching after this commit, otherwise the numbers and the fusion evaluation
-% set no longer match.
-
-We match each of the three dataset pairs separately with PyDI. The pipeline
-consists of a gold standard (Sect.~\ref{sec:gs}), blocking
-(Sect.~\ref{sec:blocking}), rule-based and learning-based matchers
-(Sect.~\ref{sec:rules}, \ref{sec:ml}), global one-to-one matching with a
-consistency check across the three pairs (Sect.~\ref{sec:global}) and an
-evaluation on held-out test pairs (Sect.~\ref{sec:irresults}).
-
-% ---------------------------------------------------------------- Shiqi
-\subsection{Gold Standard}\label{sec:gs}
-Since none of the sources links its records to the others, we derive the labels
-from the ISBN, which is not used by any matcher (weak supervision). Two records
-are labelled as a match if they share an ISBN-13. Following the lecture, the
-gold standard contains matches and non-matches of different difficulty
-(Table~\ref{tab:gs}): \emph{random matches}; \emph{corner-case matches}, whose
-titles differ strongly (word Jaccard $<0.5$, e.g.\ a subtitle or a series name
-in only one source); \emph{corner-case non-matches}, i.e.\ different editions of
-the same work (same normalised title and author, different ISBN); and
-\emph{random non-matches}. The random non-matches are drawn from pairs by the
-same author instead of from all pairs, because completely random pairs are
-trivially different and would make the evaluation too optimistic (selection
-bias).
-
-\begin{table}[htbp]
-\centering
-\caption{Gold standard per dataset pair (after the manual check).}
-\label{tab:gs}
-\footnotesize
-\begin{tabular}{lrrrrrr}
-\toprule
- & \multicolumn{2}{c}{\textbf{Matches}} & \multicolumn{2}{c}{\textbf{Non-matches}} & & \\
-\cmidrule(lr){2-3}\cmidrule(lr){4-5}
-\textbf{Pair} & random & corner & corner & random & \textbf{Train} & \textbf{Test} \\
-\midrule
-Goodreads--Amazon  & 300 & 65  & 375 & 450 & 833 & 357 \\
-Goodreads--DBpedia & 245 & 142 & 371 & 450 & 845 & 363 \\
-Amazon--DBpedia    & 258 & 59  & 371 & 450 & 796 & 342 \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-An ISBN is not a perfect label, so we checked 1,428 sampled pairs. Of 1,112
-ISBN-based matches, 239 (21\%) did not describe the same edition, while only 8
-of 316 non-matches were wrong. The main reason is DBpedia: its infobox describes
-the first edition, but the ISBN often belongs to a later edition, so a shared
-ISBN does not mean that the two records describe the same edition (108 of the
-249 removed pairs). Other errors were different books with a shared ISBN (e.g.\
-a box set and a single volume) and translations. The 249 wrong pairs are listed
-in \texttt{excluded\_pairs.csv} and removed. Each gold standard is split
-70/30 into training and test set; 25\% of the training pairs serve as
-validation set for all choices (model, hyperparameters, threshold), so the test
-set is used only once.
-
-\subsection{Blocking}\label{sec:blocking}
-Without blocking, each pair would require up to $3.1\cdot10^9$ comparisons.
-We combine three exact-key blockers: the surname of the first author, the
-cleaned title, and the cleaned title before a colon, matched against the full
-title of the other source (``Mockingjay: The Final Book'' vs.\
-``Mockingjay''). A pair becomes a candidate if it shares at least one key.
-Table~\ref{tab:blocking} shows that the title alone loses up to half of the
-matches, because titles differ in subtitles, series names and DBpedia
-disambiguations, while the union keeps 96--99\% of them with a reduction ratio
-above 99.9\%. The remaining loss consists mostly of author names written
-differently (initials, transliterations) together with a changed title. These
-matches count as false negatives in all results below.
-
-\begin{table}[htbp]
-\centering
-\caption{Blocking: pair completeness (PC) and number of candidates.}
-\label{tab:blocking}
-\footnotesize
-\begin{tabular}{lrrr}
-\toprule
-\textbf{Pair} & \textbf{PC title} & \textbf{PC union} & \textbf{Candidates (union)} \\
-\midrule
-Goodreads--Amazon  & 72.4\% & 99.3\% & 1,315,284 \\
-Goodreads--DBpedia & 53.4\% & 97.8\% & 1,071,227 \\
-Amazon--DBpedia    & 65.4\% & 96.1\% & 1,212,964 \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-
-\subsection{Rule-Based Matching}\label{sec:rules}
-% ---------------------------------------------------------------- Kejsi
-% TODO Kejsi (about half a page):
-% - baseline rule (which comparators, threshold chosen on validation)
-% - tuned linear weighted rule: weight grid, threshold, publisher_norm decision
-% - non-linear rule: gate idea and variants
-% - one sentence why rules struggle on the DBpedia pairs (test F1 in Table ref{tab:irresults})
-
-A linearly weighted rule declares a pair a match if the weighted sum of attribute
-similarities reaches a threshold $\beta$.
-
-\paragraph{Baseline.}
-The baseline uses hand-set weights: the Jaro-Winkler similarities of the cleaned
-title (0.5) and of the first author (0.3), and a year similarity that decreases
-linearly with the absolute difference up to 10 years (0.2), with $\beta$ tuned on
-the validation set. Most of its false positives are other editions of the same
-work: same title and author, but a different publisher or missing edition
-attributes.
-
-\paragraph{Linearly Weighted Matching Rule.}
-We add publisher, page count and format, and compute the score as the weighted
-average over the attributes present in both records, so that a missing value
-(frequent in DBpedia) does not count as dissimilar. Publishers are compared on
-normalised names (e.g.\ ``Little, Brown and Company'' $\to$ ``little brown'').
-The weights are learned on the training set, by a grid search over integer
-weights ($0..k$, $k \in \{3,4,5\}$) that maximises F1, or by least squares. The
-procedure and $\beta \in \{0.5,\dots,0.9\}$ are selected per pair on the
-validation set after greedy one-to-one matching (Table~\ref{tab:linrule}).
-
-\begin{table}[htbp]
-\centering
-\caption{Selected rules per pair. Linear rule: weight range of the grid
-search, learned weights and threshold $\beta$. Non-linear rule: selected
-variant, gate thresholds for title and author, missing-data threshold (MD) and
-$\beta$ on the linear-rule score.}
-\label{tab:linrule}
-\footnotesize
-\setlength{\tabcolsep}{2pt}
-\begin{tabular}{l ccccccc c l ccc c}
-\toprule
- & \multicolumn{8}{c}{\textbf{Linear rule}} & \multicolumn{5}{c}{\textbf{Non-linear rule}} \\
-\cmidrule(lr){2-9}\cmidrule(lr){10-14}
-\textbf{Pair} & Grid & Title & Auth. & Publ. & Year & Pages & Form. & $\beta$
- & Variant & Title & Auth. & MD & $\beta$ \\
-\midrule
-GR--AM & 0--4 & 1 & 1 & 1 & 1 & 4 & 2 & 0.8 & gate + MD & 0.8 & 0.9 & 0.98 & 0.65 \\
-GR--DB & 0--3 & 2 & 1 & 2 & 3 & 3 & 0 & 0.7 & gate only & 0.7 & 0.8 & --   & 0.70 \\
-AM--DB & 0--3 & 3 & 1 & 2 & 2 & 1 & 0 & 0.5 & gate only & 0.7 & 0.8 & --   & 0.70 \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\paragraph{Non-Linear Matching Rule.}
-An error analysis of the linear rule on the validation set shows that most of
-its false positives are still other editions of the same work with a
-near-identical title and author. Either an edition attribute differs, which the
-other similarities outweigh in the weighted average, or several edition
-attributes are missing, so that the score rests almost only on title, author and
-year. We therefore test a cascade of conditions:
-(1)~the \emph{gate} rejects the pair unless title and author both reach a
-minimum similarity; (2)~the \emph{exclusion} rejects the pair if format, page
-count, publisher or year clearly differ, checked only for attributes present in
-both records; (3)~the \emph{missing-data} condition requires an almost identical
-title and author if at least two of publisher, page count and format are
-missing; (4)~a pair that passes all conditions is a match. The thresholds are
-learned per pair on the training set, and variants that switch conditions off
-are compared. Accepted pairs keep their linear-rule score for greedy one-to-one
-matching; variant and threshold are selected on the validation set
-(Table~\ref{tab:linrule}), where the simpler variants performed best.
-
-% ---------------------------------------------------------------- Shiqi
-\subsection{Learning-Based Matching}\label{sec:ml}
-Each candidate pair is described by 16 similarity features: Jaro-Winkler and
-Levenshtein on the cleaned title, word Jaccard on the full title, Jaro-Winkler
-on the title before the colon and on the first author and Jaccard on the author lists,
-Jaccard on the cleaned and on the normalised publisher, the absolute year
-difference (up to 10 years) and the relative page-count difference (up to
-50\%), and Jaro-Winkler on format and language. Since a missing value and a
-dissimilar value both yield a low similarity, four indicator features state
-whether year, page count, publisher and format are present in both records.
-We trained Logistic Regression, Random Forest and Gradient Boosting, tuned their
-hyperparameters by grid search with 5-fold stratified cross-validation on the
-training set (F1) and selected the model with the highest F1 on the validation
-set: Gradient Boosting for Goodreads--Amazon (validation F1 0.90) and Random
-Forest for the two DBpedia pairs (0.78 and 0.77). The tree ensembles outperform
-Logistic Regression mainly because the features interact: a high title
-similarity indicates a match only if year and page count also agree, otherwise
-it describes another edition of the same work.
-
-\subsection{Global Matching and Cluster Consistency}\label{sec:global}
-The lecture recommends local matching for duplicate detection within one source
-and global matching for sources without duplicates. Our sources are nearly
-duplicate-free at edition level: only 0.2\% of the Goodreads, 2.8\% of the
-Amazon and 0.8\% of the DBpedia records share an ISBN with another record of
-the same source. We therefore apply greedy one-to-one matching to the match
-probabilities; only the threshold (0.5--0.9) is tuned on the validation set.
-
-The gold standard cannot show how many wrong correspondences are produced
-outside the labelled pairs. As a plausibility check, we estimate the number of
-true matches from the shared ISBNs divided by the share of records with an ISBN
-in both sources (2,642, 6,590 and 2,854). Without the one-to-one constraint the
-matchers return 11,251, 17,465 and 5,801 correspondences, four times the
-estimate for Goodreads--Amazon, although the test F1 is similar or even higher
-for the DBpedia pairs (Table~\ref{tab:irresults}). With the constraint the
-numbers (4,146, 7,369 and 2,362) are much closer to the estimate.
-
-One-to-one matching holds within each pair, but chaining the three pairs still
-produced clusters with up to ten records (4.5\% of the clusters have four or
-more), i.e.\ two records of the same source were connected through a third
-record. Since each source lists an edition at most once, such a cluster contains
-at least one wrong correspondence. We therefore process all correspondences of
-the three pairs in descending order of their score and keep a correspondence
-only if it does not put two records of the same source into one cluster. This
-removes 3--6\% of the correspondences and costs about one point F1
-(Table~\ref{tab:irresults}), but guarantees that data fusion never merges two
-editions of the same source. The final 13,340 correspondences form 9,960
-clusters of size two and 1,433 of size three.
-
-% ---------------------------------------------------------------- Kejsi
-\subsection{Results and Error Analysis}\label{sec:irresults}
-Table~\ref{tab:irresults} compares the four matchers on the test set under the
-same setup. The final matcher is selected per pair on the validation set; ML
-achieves the highest validation F1 for all three pairs and also performs best
-on the test set.
-
-For Goodreads--Amazon, the linear rule improves on the baseline (F1 0.641
-$\to$ 0.765), as publisher, page count and format separate editions that title,
-author and year cannot. The gate of the non-linear rule removes further false
-positives (precision 0.890 $\to$ 0.915) without losing recall. ML reaches the
-highest precision and recall (F1 0.851); the remaining false positives of the
-rules are mostly editions with a near-identical title and author.
-
-For Goodreads--DBpedia, the baseline finds most matches (recall 0.843) but
-accepts many wrong pairs (precision 0.421). The rules raise precision only to
-about 0.60, because DBpedia often lacks format and page count and describes the
-first edition of a work, whereas Goodreads describes one specific edition, so
-other editions of the same work still pass. The gate of the non-linear rule
-even removes true matches (recall 0.796 $\to$ 0.759). ML reaches a precision of
-0.762 (F1 0.737).
-
-For Amazon--DBpedia, the rules barely improve on the baseline on the test set
-(F1 0.538, 0.535, 0.547), although the linear rule was clearly better on the
-validation set (0.600 vs.\ 0.523), possibly because the validation set is
-small. All rules keep a low recall ($\approx$0.43), whereas ML raises it to
-0.674 and reaches an F1 of 0.750, its largest gain over the rules.
-
-\begin{table}[htbp]
-\centering
-\caption{Test results}
-\label{tab:irresults}
-\footnotesize
-\setlength{\tabcolsep}{3pt}
-\begin{tabular}{l ccc ccc ccc ccc}
-\toprule
- & \multicolumn{3}{c}{\textbf{Baseline}} & \multicolumn{3}{c}{\textbf{Linear rule}}
- & \multicolumn{3}{c}{\textbf{Non-linear rule}} & \multicolumn{3}{c}{\textbf{ML}} \\
-\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}\cmidrule(lr){11-13}
-\textbf{Pair} & P & R & F1 & P & R & F1 & P & R & F1 & P & R & F1 \\
-\midrule
-Goodreads--Amazon  & 0.847 & 0.515 & 0.641 & 0.890 & 0.670 & 0.765 & 0.915 & 0.670 & 0.774 & 0.961 & 0.763 & \textbf{0.851} \\
-Goodreads--DBpedia & 0.421 & 0.843 & 0.562 & 0.606 & 0.796 & 0.688 & 0.599 & 0.759 & 0.669 & 0.762 & 0.713 & \textbf{0.737} \\
-Amazon--DBpedia    & 0.696 & 0.438 & 0.538 & 0.717 & 0.427 & 0.535 & 0.760 & 0.427 & 0.547 & 0.845 & 0.674 & \textbf{0.750} \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-
-
-% TODO Kejsi (about three quarters of a page):
-% - compare rules vs. ML (Table ref{tab:irresults}); why the DBpedia pairs are hardest
-% - typical errors with one example each, e.g.
-%     * DBpedia first edition vs. later edition (label noise, see Sect. ref{sec:gs})
-%     * same title, different book/author (e.g. "Fallen" by K. George vs. K. Slaughter)
-%     * volumes of a series / omnibus editions
-%     * missing or damaged values (e.g. dates lost in the Goodreads source)
-% - recall loss: blocking (Table ref{tab:blocking}) + one-to-one + cleanup
-% - future work: e.g. more corner cases in training, edition-aware DBpedia handling
-
-% =====================================================================
-\section{Phase 3: Data Fusion}
-In the final phase, the book records from the three datasets are integrated in PyDI by resolving conflicts, filling missing values across matched records, and retaining unmatched singletons. All 13{,}340 pairwise correspondences from identity resolution (Sect.~\ref{sec:identityres}) are combined transitively into 11{,}393 groups (9{,}960 pairs and 1{,}433 triples) (at most one record per dataset, so no filtering was needed). Titles and author lists were normalized beforehand.
-
-\subsection{Dataset Provenance, Density, and Conflict Analysis}
-\paragraph{Provenance Metadata.} Two provenance metadata elements are attached to every dataset: a \texttt{PRIOR\_TRUST} score for data quality and \texttt{DATASET\_DATE} for timeliness. Since prior knowledge of the reliability of the datasets was not available, all sources initially received a trust score of 1.0. Source reliability was then evaluated separately for each attribute using the share of correct values among available values in the development set (Table~\ref{tab:final}), which motivates attribute-specific source orders for the trust-based conflict resolution functions instead of one global ranking. For attributes without ground truth, source preferences were based on domain knowledge. Based on the collection dates on the dataset websites, 2023 was assigned to Amazon and 2026 to DBpedia. For Goodreads the publication year of the dataset (2020) was used since its collection date was unknown. The dates are only used by \texttt{most\_recent} (Sect.~\ref{sec:confres}), as most book attributes remain rather static after publication.
-
-\paragraph{Density.} Table~\ref{tab:dens} shows the density of the input and merged datasets (last row displays the unweighted mean). DBpedia is much sparser than Goodreads and Amazon, as it lacks \texttt{format}, \texttt{rating}, \texttt{ratings\_count}, and \texttt{price}. Compared with the largest input dataset (DBpedia, 59{,}270 records), the density increased from 0.492 to 0.776 (+0.284), with the biggest gains in the attributes DBpedia lacks (slot filling), and the fused dataset contains 79{,}652 (+134.4\,\%) more entities (138{,}922). Unmatched records, in particular the 50{,}724 DBpedia-only ones, keep the density below Goodreads and Amazon; for the merged groups alone it reaches 0.982.
-
-\begin{table}[!htb]
-\centering\footnotesize
-\caption{Density of input and fused datasets (share of non-null values) and consistency of the 11{,}393 merged groups (share without conflicts).}
-\label{tab:dens}
-\begin{tabular}{lrrrrrr}
-\toprule
- & \multicolumn{4}{c}{Density} & \multicolumn{2}{c}{Consistency}\\
-\cmidrule(lr){2-5}\cmidrule(lr){6-7}
-Attribute & Goodreads & Amazon & DBpedia & Fused & Identical & Tolerant\\
-\midrule
-title & 1.000 & 1.000 & 1.000 & 1.000 & 0.449 & 0.464\\
-publisher & 0.930 & 0.953 & 0.795 & 0.887 & 0.432 & 0.606\\
-publication\_date & 0.904 & 0.951 & 0.802 & 0.883 & 0.808 & 0.808\\
-format & 0.972 & 0.916 & 0.000 & 0.601 & 0.895 & 0.895\\
-language & 0.927 & 0.990 & 0.796 & 0.894 & 0.945 & 0.945\\
-authors\_author & 1.000 & 1.000 & 0.909 & 0.963 & 0.784 & 0.823\\
-page\_count & 0.955 & 0.705 & 0.616 & 0.752 & 0.412 & 0.547\\
-rating & 1.000 & 1.000 & 0.000 & 0.635 & 0.625 & 0.625\\
-ratings\_count & 1.000 & 1.000 & 0.000 & 0.635 & 0.624 & 0.624\\
-price & 0.726 & 0.882 & 0.000 & 0.506 & 0.734 & 0.734\\
-\midrule
-Mean & 0.941 & 0.940 & 0.492 & 0.776 & 0.671 & 0.707\\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\paragraph{Consistency.} Consistency was measured in two variants (Table~\ref{tab:dens}). Identical consistency requires exact value matches, while for the tolerant measure, textual values were considered equal at a word-level Jaccard similarity of $\geq 0.8$ after normalization, page counts with a tolerance of 2\,\% and publication dates only by year. Publisher names were stripped of generic terms and legal forms, while \texttt{rating}, \texttt{ratings\_count}, and \texttt{price} still required exact equality. \texttt{format}, \texttt{language}, \texttt{publication\_date}, and \texttt{authors\_author} are already highly consistent, whereas \texttt{page\_count}, \texttt{title}, and \texttt{publisher} show data conflicts and potential for conflict resolution. \texttt{publisher} conflicts largely disappear under the tolerant measure (different notations), while both measures coincide for \texttt{publication\_date}, as dates were reduced to the year before fusion. Overall, 91.2\,\% of the 11{,}393 merged groups contained at least one conflict across the ten attributes (2.93 on average), so conflict resolution is relevant for nearly all merged groups.
-
-\subsection{Evaluation Set}\label{sec:eval}
-\paragraph{Construction.} The final evaluation set contains 48 entities (238 values) for the attributes \texttt{title}, \texttt{authors\_author}, \texttt{publisher}, \texttt{publication\_date}, and \texttt{page\_count}. Initially, 90 candidate groups (60 + 30) were randomly sampled from the identity resolution output available at that time, requiring at least two conflicting attributes. After removing 11 (affected by the identity resolution re-run or without a matching WorldCat edition), only 48 of the remaining 79 could be verified with at least four attributes (\texttt{page\_count} was available for only 46). Ground-truth values were manually retrieved from \href{https://www.worldcat.org}{WorldCat} via ISBN. We chose WorldCat because, as an independent (external) global catalog of library materials, it provides broad international coverage and reliable edition-level metadata (compared to user-edited platforms). Where an ISBN referred to multiple editions, the edition matching the year and publisher of the evaluation set candidate was selected. The 48 entities were split evenly into a development set for function selection and parameter tuning, and a test set for final evaluation (24 entities, 119 values each).
-
-\paragraph{Limitations.} Selecting the edition based on year and publisher may bias these attributes towards our input data. Since exact publication days were not available on WorldCat, publication dates were compared by year only. Furthermore, the evaluation set includes only groups with at least two conflicting attributes, potentially underrepresenting identity resolution errors and making the evaluation more challenging than for an average group. Across all 238 ground-truth values, 19 values (8.0\,\%) do not appear in any record of their respective group, establishing a theoretical upper bound of 92.0\,\% accuracy for extractive fusion rules under tolerant matching.
-
-\subsection{Conflict Resolution Functions and Experimental Results}\label{sec:confres}
-\paragraph{Tested Strategies and Custom Resolution Function.} For each of the five evaluated attributes, 4--6 conflict resolution functions covering string, list, numeric, temporal, and provenance-aware paradigms were compared (22 in total, Table~\ref{tab:grid}), taken from the PyDI fusion module (\texttt{PyDI.fusion}). Since source reliability varies across attributes (Table~\ref{tab:final}), \texttt{prefer\_higher\_trust}, which takes the value of the most trusted source, was tested with all six possible source orders; where several orders tie on the small development set, the first one tried is kept. Additionally, a custom function, \texttt{publisher\_vote}, was implemented because PyDI's standard \texttt{voting} treats spelling variants such as ``Viking'' and ``Viking Press'' as different values; it votes over normalized publisher names, resolves ties by source trust, and returns the most frequent spelling.
-
-\paragraph{Attributes without Ground Truth.} For attributes without ground truth, strategies were selected based on their characteristics: \texttt{median} for \texttt{rating} and \texttt{ratings\_count}, and trust-based selection (Amazon $>$ Goodreads $>$ DBpedia) for \texttt{price}, \texttt{language}, and \texttt{format}. For \texttt{genres\_genre}, Goodreads first was preferred over \texttt{union} because the source vocabularies hardly overlap (26.1\,\% of matched groups share a genre); Amazon was prioritised for \texttt{edition} (more complete), \texttt{awards\_award} comes from Goodreads.
-
-\begin{table}[!htb]
-\centering\scriptsize
-\setlength{\tabcolsep}{3pt}
-\caption{Tolerant dev accuracy of the conflict resolution functions (24 entities, 23 values for \texttt{page\_count}). Empty: not tried; trust = \texttt{prefer\_higher\_trust} (best of 6 orders); * = own function; bold = selected.}
-\label{tab:grid}
-\resizebox{\textwidth}{!}{%
-\begin{tabular}{l*{14}{c}l}
-\toprule
-Attribute & \rotatebox{70}{longest} & \rotatebox{70}{shortest} & \rotatebox{70}{voting} & \rotatebox{70}{union} & \rotatebox{70}{intersect.} & \rotatebox{70}{intersect.-k} & \rotatebox{70}{earliest} & \rotatebox{70}{most recent} & \rotatebox{70}{median} & \rotatebox{70}{average} & \rotatebox{70}{maximum} & \rotatebox{70}{minimum} & \rotatebox{70}{trust} & \rotatebox{70}{publ.\_vote*} & Selected\\
-\midrule
-title & 0.750 & \textbf{0.875} & 0.750 & & & & & & & & & & 0.875 & & shortest\\
-authors & & & & 0.917 & 0.917 & 0.917 & & & & & & & \textbf{0.958} & & trust (G $>$ A $>$ D)\\
-publisher & 0.792 & & 0.833 & & & & & & & & & & \textbf{0.875} & 0.875 & trust (G $>$ D $>$ A)\\
-pub.\ date & & & \textbf{0.958} & & & & 0.917 & 0.958 & & & & & 0.958 & & voting\\
-page count & & & 0.652 & & & & & & 0.652 & 0.696 & 0.522 & \textbf{0.783} & 0.739 & & minimum\\
-\bottomrule
-\end{tabular}}
-\end{table}
-
-\paragraph{Accuracy Comparison across Strategies.} Functions were compared on the development set (24 entities, Table~\ref{tab:grid}) using tolerant accuracy; the best function per attribute was selected (simpler functions preferred in case of ties) and evaluated on the held-out test set (Table~\ref{tab:final}). On the test set, tolerant accuracy increased from 0.824 to 0.832, while strict accuracy improved from 0.681 to 0.748.\texttt{publisher\_vote} reached the same tolerant development accuracy as \texttt{prefer\_higher\_trust}, but lower strict accuracy (0.458 vs.\ 0.583), so the simpler function was selected. Provenance-based functions did not outperform value-only alternatives on the test set (differences of 0--0.08, at most two entities); the lower \texttt{publisher} accuracy suggests the source order may not generalise well.
-
-\begin{table}[!htb]
-\centering\footnotesize
-\caption{Source reliability on dev (share of correct values per source, tolerant; bold = most reliable) and tolerant accuracy of baseline (longest string, union, median) and final strategy. Trust orders: first of the best orders in Table~\ref{tab:grid}. G/A/D = Goodreads/Amazon/DBpedia.}
-\label{tab:final}
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{lccclcccc}
-\toprule
- & \multicolumn{3}{c}{Reliability} & & \multicolumn{2}{c}{Dev} & \multicolumn{2}{c}{Test}\\
-\cmidrule(lr){2-4}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
-Attribute & G & A & D & Selected function & Base. & Final & Base. & Final\\
-\midrule
-title & 0.71 & \textbf{0.90} & 0.89 & shortest string & 0.750 & 0.875 & 0.875 & 0.958\\
-authors & \textbf{0.95} & 0.90 & \textbf{0.95} & trust (G $>$ A $>$ D) & 0.917 & 0.958 & 0.958 & 0.917\\
-publisher & \textbf{0.85} & 0.80 & 0.84 & trust (G $>$ D $>$ A) & 0.792 & 0.875 & 0.667 & 0.625\\
-pub.\ date & \textbf{1.00} & \textbf{1.00} & 0.94 & voting & 0.917 & 0.958 & 0.958 & 1.000\\
-page count & 0.70 & 0.25 & \textbf{0.81} & minimum & 0.652 & 0.783 & 0.652 & 0.652\\
-\midrule
-Overall & & & & & 0.807 & 0.891 & 0.824 & 0.832\\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\subsection{Error Analysis}
-Across the 238 evaluated values, 33 errors remained (tolerant accuracy 86.1\,\%; optimistic, as the dev part was used for selection -- the unbiased estimate is the test accuracy of 0.832; \texttt{page\_count} 13, \texttt{publisher} 12). In 17 cases, the correct value was absent from all input sources, making these errors impossible to resolve through extractive fusion alone; this particularly affected page counts (12 of 46 values, maximum accuracy 0.739), where different editions or counting conventions caused deviations beyond the 2\,\% tolerance, and publisher imprints represented by their parent publishers. In one further case, no source provides a value (\texttt{publication\_date}). Two cases were suspected identity-resolution errors: an ISBN consistency check could have prevented one, the other involved different language versions of a title. Together with the latter, these are the 19 values without a correct candidate (Sect.~\ref{sec:eval}). In the remaining 13 cases (\texttt{publisher} 8, \texttt{authors\_author} 3, \texttt{title} 1, \texttt{page\_count} 1), an incorrect value was selected although the correct one was available. Some could be addressed by improved normalization (publisher initials and imprints, title subtitles), but such rules may introduce new errors. Given the small evaluation set, individual cases have a considerable impact on accuracy.
-
-\section{Conclusion}
-We integrated 151,748 book records from Goodreads, DBpedia and Amazon into a
-common edition-level schema using MapForce and fused them into 138,922
-records. Compared with the largest input dataset (DBpedia, 59,270 records),
-this adds 79,652 entities (+134.4\,\%). The density increased from 0.492 to
-0.776 (+0.284). The final dataset achieved an overall tolerant accuracy of
-0.832 (strict: 0.748) on the evaluation set.
-
-Learning-based identity resolution outperformed rule-based matching (test F1:
-0.851 for Goodreads--Amazon, 0.737 and 0.750 for the DBpedia pairs). The
-DBpedia pairs are harder because DBpedia often describes works through their
-first edition and lacks format and page count. Attribute-specific fusion
-functions addressed conflicts in the 91.2\,\% of merged groups that contained
-at least one conflict.
-
-The main challenge was identifying editions, as different editions share
-titles and authors, while edition-level attributes are often missing or
-imprecise. Limitations include incomplete dates, noisy ISBN labels and a
-small fusion evaluation set. Future work could recover missing DBpedia dates
-from its \texttt{year} property, which would also give the matchers a year
-for 4,933 more records, add more corner cases to the training data and
-expand the evaluation set.
-
-% \bibliographystyle{splncs04}
-% \bibliography{references}
-\end{document}
+    We integrate book data from Goodreads (52,478 records), DBpedia (59,270) and
+    Amazon (40,000) at the level of the book \emph{edition}. The three sources are
+    mapped with Altova MapForce into a common XML schema with 14 attributes.
+    Identity resolution with PyDI combines blocking, rule-based and learning-based
+    matchers and a global one-to-one assignment; the best matchers reach a test F1
+    of 0.851 (Goodreads--Amazon), 0.737 (Goodreads--DBpedia) and 0.750
+    (Amazon--DBpedia). The resulting 13,340 correspondences form 11,393 groups,
+    which are fused into 138,922 records with attribute-specific conflict
+    resolution functions. Fusion raises the density from 0.492 (DBpedia) to 0.776
+    and reaches a tolerant accuracy of 0.832 on a manually verified test set. The
+    main challenge throughout is telling apart different editions of the same
+    work, which share title and author.
+    \end{abstract}
+    \newpage
+    \setcounter{tocdepth}{2}
+    \tableofcontents
+    \newpage
+    \setcounter{page}{1}
+    
+    
+    \section{Introduction and Data}
+    We integrate book data from three independently maintained sources with
+    different attribute names, formats and levels of detail. One integrated
+    record describes one \textbf{edition}: a specific publication of a work by a
+    publisher, in a format, at a date, with its own page count and ISBN. Goodreads
+    and Amazon list editions directly; a DBpedia resource describes a work through
+    its first edition and is treated as such.
+    
+    The sources (Table~\ref{tab:datasets}) are the Goodreads ``Best Books Ever''
+    list\footnote{\url{https://doi.org/10.5281/zenodo.4265096}} (CSV, 52,478
+    records), all DBpedia resources of type \texttt{dbo:Book} from the public
+    SPARQL endpoint\footnote{\url{https://dbpedia.org/sparql}} (XML, 59,270), and
+    the 40,000 most-rated editions with an ISBN from the Amazon Reviews 2023
+    metadata\footnote{\url{https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023}}
+    (CSV), chosen by popularity to match the Goodreads list.
+    
+    \begin{table}[h!]
+    \centering
+    \caption{Input datasets (sources in the footnotes). MV = more than 30\% missing values.}
+    \label{tab:datasets}
+    \footnotesize
+    \setlength{\tabcolsep}{3pt}
+    \begin{tabularx}{\textwidth}{@{}l l r r >{\RaggedRight\arraybackslash}X@{}}
+    \toprule
+    \textbf{Dataset} & \textbf{Format} & \textbf{\#Ent.} & \textbf{\#Attr.} & \textbf{Attributes} \\
+    \midrule
+    Goodreads & CSV & 52,478 & 25 & title, series (MV), author, rating, language, isbn, genres, bookFormat, edition (MV), pages, publisher, publishDate, awards (MV), numRatings, price, description, characters (MV), \dots \\
+    DBpedia & XML & 59,270 & 9 & title, authors, publisher, release\_date, year, pages (MV), language, genres (MV), isbns (MV) \\
+    Amazon & CSV & 40,000 & 14 & title, authors, format, publisher, edition (MV), publication\_date, language, pages, genres, average\_rating, ratings\_count, price, isbn13, isbn10 \\
+    \bottomrule
+    \end{tabularx}
+    \end{table}
+    
+    Table~\ref{tab:schema} shows the integrated schema with 14 attributes. The
+    representations differ: Amazon titles carry series or edition details in
+    brackets, Goodreads stores contributors with their roles in one string, and
+    DBpedia dates range from bare years to full dates. Using the ISBN-13 only as an
+    evaluation key, 6,087 editions occur in at least two datasets. For 63\% of the
+    works that Goodreads and DBpedia share, the two sources list different
+    editions, so title and author alone cannot tell editions apart; date,
+    publisher, format and page count are needed.
+    
+    \begin{table}[htbp]
+    \centering
+    \caption{Integrated schema: attributes, XSD types and source fields
+    (GR = Goodreads, DB = DBpedia, AM = Amazon).}
+    \label{tab:schema}
+    \footnotesize
+    \setlength{\tabcolsep}{4pt}
+    \begin{tabularx}{\textwidth}{@{}l l >{\RaggedRight\arraybackslash}X@{}}
+    \toprule
+    \textbf{Attribute} & \textbf{Type} & \textbf{Source fields} \\
+    \midrule
+    title             & string        & GR title, DB title, AM title \\
+    authors           & list (author) & GR author, DB authors, AM authors \\
+    genres            & list (genre)  & GR genres, DB genres, AM genres \\
+    publication\_date & xs:date       & GR publishDate, DB release\_date, AM publication\_date \\
+    publisher         & string        & GR publisher, DB publisher, AM publisher \\
+    page\_count       & xs:integer    & GR pages, DB pages, AM pages \\
+    language          & string        & GR language, DB language, AM language \\
+    format            & string        & GR bookFormat, AM format \\
+    edition           & string        & GR edition, AM edition \\
+    rating            & xs:decimal    & GR rating, AM average\_rating \\
+    ratings\_count    & xs:integer    & GR numRatings, AM ratings\_count \\
+    price             & xs:decimal    & GR price, AM price \\
+    series            & string        & GR series \\
+    awards            & list (award)  & GR awards \\
+    \bottomrule
+    \end{tabularx}
+    \end{table}
+    
+    \FloatBarrier
+    
+    \section{Phase 1: Schema Mapping and Data Translation}
+    
+    \subsection{Target Schema}
+    The integrated schema is defined as an XML Schema (\texttt{target.xsd}). Its
+    root element \texttt{books} contains one \texttt{book} element per edition with
+    a required, source-prefixed \texttt{id} (e.g.\ \texttt{goodreads\_id\_1}),
+    which keeps each record traceable and serves as key for the correspondences.
+    
+    Of the 14 attributes (Table~\ref{tab:schema}), only \texttt{title} is
+    mandatory, because no source covers all attributes; a stricter schema would
+    reject valid records or force artificial default values that would distort
+    data fusion. Missing values are therefore omitted. The ISBN is not part of the
+    schema because it is not used for matching; the gold standard
+    (Sect.~\ref{sec:gs}) takes it directly from the source files.
+    
+    Numbers and dates have explicit XSD types (Table~\ref{tab:schema}), so that
+    later steps can compare values without additional parsing. \texttt{authors},
+    \texttt{genres} and \texttt{awards} are nested lists with one child element per
+    value, which enables list-based comparators and union-based fusion. Compared
+    with our proposal, \texttt{format} and \texttt{edition} were added because they
+    distinguish editions of the same work, and the full date is kept instead of
+    only the year.
+    
+    The \texttt{series} attribute is filled only from Goodreads, the only source
+    with a dedicated field (23,469 records, 44.7\%). In Amazon, 38.4\% of the
+    titles contain brackets, but only about 11\% name a numbered series (``(Alex
+    Cross, 4)''); others describe the edition (``Spanish Edition''). DBpedia
+    brackets (21.3\%) are almost only disambiguations such as ``(novel)'' (6,446).
+    The series is therefore not used for identity resolution or fusion.
+    
+    \subsection{Mappings and User-Defined Functions}
+    We implemented one Altova MapForce mapping per source, reading Goodreads and
+    Amazon as CSV and DBpedia as the XML produced by our SPARQL script. IDs are
+    generated with \texttt{auto-number} and \texttt{concat} and therefore depend
+    on the record order, so the output must not be regenerated without re-running
+    identity resolution. Recurring cleaning steps are implemented as reusable
+    user-defined functions (UDFs, Table~\ref{tab:udf}).
+    
+    \begin{table}[htbp]
+    \centering
+    \caption{User-defined functions in the MapForce mappings.}
+    \label{tab:udf}
+    \footnotesize
+    \begin{tabularx}{\textwidth}{@{}l l >{\RaggedRight\arraybackslash}X@{}}
+    \toprule
+    \textbf{Function} & \textbf{Used for} & \textbf{Purpose} \\
+    \midrule
+    \texttt{Clean\_List} & GR genres, awards; AM authors & splits list strings and drops empty entries \\
+    \texttt{Parse\_Date} & GR dates; DBp non-ISO dates & detects four date formats and converts them to \texttt{xs:date} \\
+    \texttt{Page\_Count} & GR, DBp pages & extracts the number from values such as ``1 page'' \\
+    \texttt{Safe\_Number} & GR price & converts only valid numbers; other values stay empty \\
+    \bottomrule
+    \end{tabularx}
+    \end{table}
+    
+    Goodreads authors are split with the built-in functions \texttt{tokenize} and
+    \texttt{normalize-space}. Roles such as ``(Goodreads Author)'' or
+    ``(Translator)'' are kept deliberately (Goodreads: 29,011 records, 55.3\%;
+    DBpedia: 3,862, 6.5\%), because they distinguish authors from other
+    contributors; identity resolution removes them for the first author, and data
+    fusion drops contributors and removes the brackets.
+    
+    \subsection{Date Formats}
+    
+    \begin{table}[htbp]
+    \centering
+    \caption{Precision of the publication date per source.}
+    \label{tab:dates}
+    \footnotesize
+    \begin{tabular}{lrrr}
+    \toprule
+     & \textbf{Goodreads} & \textbf{DBpedia} & \textbf{Amazon} \\
+    \midrule
+    Full date                 & 84.1\% & 22.3\% & 95.1\% \\
+    Year only                 &  8.3\% & 58.0\% &  0.0\% \\
+    Other (e.g.\ month--year) &  5.9\% & 10.5\% &  0.0\% \\
+    Empty                     &  1.7\% &  9.2\% &  4.9\% \\
+    \bottomrule
+    \end{tabular}
+    \end{table}
+    
+    Goodreads uses four formats (04/27/10, 04/27/2010, April 27th 2010, 2003),
+    Amazon dates such as January 1, 2019 (Table~\ref{tab:dates}). In DBpedia, 58\%
+    of the values contain only a year, because many Wikipedia infoboxes give no
+    exact day. \texttt{Parse\_Date} identifies the format with regular expressions
+    and converts it in a cascade of \texttt{if-else} components: two-digit years
+    above 26 become 19xx, otherwise 20xx; ordinal suffixes are removed before
+    parsing; bare years are completed to 1~January. Values matching no pattern are
+    left empty. Amazon dates and DBpedia ISO dates are converted directly with
+    \texttt{parse-date}.
+    
+    As a result, 90.4\% of the Goodreads, 95.1\% of the Amazon and 80.2\% of the
+    DBpedia records carry a date. Two further gaps were found only when we
+    validated the output against the sources: the Goodreads CSV read by the
+    mapping had been re-saved in Excel, which rewrote 381 ambiguous US dates (now
+    missing) and 7 titles (e.g.\ ``November 9'' became ``Nov-09''), and a fallback
+    to the DBpedia \texttt{year} property would have recovered 4,933 further dates
+    (88.6\%).
+    
+    Completing years to 1~January makes dates look more precise than they are
+    (DBpedia: 34,355 of 34,676 such dates are completed by us, Goodreads: 4,362 of
+    5,581), but identity resolution compares only the year. In Amazon, 7,022
+    records (17.6\%) fall on 1~January without completion, apparently a source
+    default for unknown days.
+    
+    \subsection{Numeric Values and Remaining Problems}
+    A single invalid value in a numeric field makes MapForce abort the
+    transformation. Numeric fields are therefore read as strings, and fields with
+    invalid values are converted through UDFs. \texttt{Safe\_Number} omits
+    malformed Goodreads prices such as 1.189.88 (12 records) and empty values
+    (14,365), leaving 38,101 prices. \texttt{Page\_Count} converts values such as
+    ``1 page'' (23 records), so that 50,131 Goodreads records carry a page count;
+    for DBpedia it only acts as a safeguard. Ratings and all Amazon numbers are
+    valid and mapped directly.
+    
+    Two minor issues remain in the Amazon output: empty genre lists (2,958
+    records, 7.4\%) produce an empty \texttt{genre} element, and 21 author lists
+    are not split, because \texttt{Clean\_List} expects a space after the comma.
+    All four issues were found only in the final validation, after identity
+    resolution and fusion had been built on the output; since few records are
+    affected and our MapForce trial licence had expired, we report them as
+    limitations. All numbers in this section were computed in
+    \texttt{Phase1\_Data\_Checks.ipynb}, which compares each output file record by
+    record with its source.
+    
+    
+    
+    % =====================================================================
+    \section{Phase 2: Identity Resolution}\label{sec:identityres}
+    % Authors: Shiqi Xu (Gold Standard, Blocking, Learning-Based Matching, Global Matching),
+    % Kejsi Limaci (Rule-Based Matching, Results and Error Analysis)
+    % All numbers refer to commit 4daa279 (identity_resolution.ipynb). Do not re-run
+    % the matching after this commit, otherwise the numbers and the fusion evaluation
+    % set no longer match.
+    
+    We match each of the three dataset pairs separately with PyDI, followed by a
+    global one-to-one matching and a consistency check across the three pairs.
+    
+    % ---------------------------------------------------------------- Shiqi
+    \subsection{Gold Standard}\label{sec:gs}
+    Since none of the sources links its records to the others, we derive the labels
+    from the ISBN, which is not used by any matcher (weak supervision). Two records
+    are labelled as a match if they share an ISBN-13. Following the lecture, the
+    gold standard contains matches and non-matches of different difficulty
+    (Table~\ref{tab:gs}): \emph{random matches}; \emph{corner-case matches}, whose
+    titles differ strongly (word Jaccard $<0.5$, e.g.\ a subtitle or a series name
+    in only one source); \emph{corner-case non-matches}, i.e.\ different editions of
+    the same work (same normalised title and author, different ISBN); and
+    \emph{random non-matches}. The random non-matches are drawn from pairs by the
+    same author instead of from all pairs, because completely random pairs are
+    trivially different and would make the evaluation too optimistic (selection
+    bias).
+    
+    \begin{table}[htbp]
+    \centering
+    \caption{Gold standard per dataset pair (after the manual check).}
+    \label{tab:gs}
+    \footnotesize
+    \begin{tabular}{lrrrrrr}
+    \toprule
+     & \multicolumn{2}{c}{\textbf{Matches}} & \multicolumn{2}{c}{\textbf{Non-matches}} & & \\
+    \cmidrule(lr){2-3}\cmidrule(lr){4-5}
+    \textbf{Pair} & random & corner & corner & random & \textbf{Train} & \textbf{Test} \\
+    \midrule
+    Goodreads--Amazon  & 300 & 65  & 375 & 450 & 833 & 357 \\
+    Goodreads--DBpedia & 245 & 142 & 371 & 450 & 845 & 363 \\
+    Amazon--DBpedia    & 258 & 59  & 371 & 450 & 796 & 342 \\
+    \bottomrule
+    \end{tabular}
+    \end{table}
+    
+    An ISBN is not a perfect label, so we checked 1,428 sampled pairs. Of 1,112
+    ISBN-based matches, 239 (21\%) did not describe the same edition, while only 8
+    of 316 non-matches were wrong. The main reason is DBpedia: its infobox describes
+    the first edition, but the ISBN often belongs to a later edition, so a shared
+    ISBN does not mean that the two records describe the same edition (108 of the
+    249 removed pairs). Other errors were different books with a shared ISBN (e.g.\
+    a box set and a single volume) and translations. The 249 wrong pairs are listed
+    in \texttt{excluded\_pairs.csv} and removed. Each gold standard is split
+    70/30 into training and test set; 25\% of the training pairs serve as
+    validation set for all choices (model, hyperparameters, threshold), so the test
+    set is used only once.
+    
+    \subsection{Blocking}\label{sec:blocking}
+    Without blocking, each pair would require up to $3.1\cdot10^9$ comparisons.
+    We combine three exact-key blockers: the surname of the first author, the
+    cleaned title, and the cleaned title before a colon, matched against the full
+    title of the other source (``Mockingjay: The Final Book'' vs.\
+    ``Mockingjay''). A pair becomes a candidate if it shares at least one key.
+    Table~\ref{tab:blocking} shows that the title alone loses up to half of the
+    matches, because titles differ in subtitles, series names and DBpedia
+    disambiguations, while the union keeps 96--99\% of them with a reduction ratio
+    above 99.9\%. The remaining loss consists mostly of author names written
+    differently (initials, transliterations) together with a changed title. These
+    matches count as false negatives in all results below.
+    
+    \begin{table}[htbp]
+    \centering
+    \caption{Blocking: pair completeness (PC) and number of candidates.}
+    \label{tab:blocking}
+    \footnotesize
+    \begin{tabular}{lrrr}
+    \toprule
+    \textbf{Pair} & \textbf{PC title} & \textbf{PC union} & \textbf{Candidates (union)} \\
+    \midrule
+    Goodreads--Amazon  & 72.4\% & 99.3\% & 1,315,284 \\
+    Goodreads--DBpedia & 53.4\% & 97.8\% & 1,071,227 \\
+    Amazon--DBpedia    & 65.4\% & 96.1\% & 1,212,964 \\
+    \bottomrule
+    \end{tabular}
+    \end{table}
+    
+    
+    \subsection{Rule-Based Matching}\label{sec:rules}
+    % ---------------------------------------------------------------- Kejsi
+    % TODO Kejsi (about half a page):
+    % - baseline rule (which comparators, threshold chosen on validation)
+    % - tuned linear weighted rule: weight grid, threshold, publisher_norm decision
+    % - non-linear rule: gate idea and variants
+    % - one sentence why rules struggle on the DBpedia pairs (test F1 in Table ref{tab:irresults})
+    
+    A linearly weighted rule declares a pair a match if the weighted sum of attribute
+    similarities reaches a threshold $\beta$.
+    
+    \paragraph{Baseline.}
+    The baseline uses hand-set weights: the Jaro-Winkler similarities of the cleaned
+    title (0.5) and of the first author (0.3), and a year similarity that decreases
+    linearly with the absolute difference up to 10 years (0.2), with $\beta$ tuned on
+    the validation set. Most of its false positives are other editions of the same
+    work: same title and author, but a different publisher or missing edition
+    attributes.
+    
+    \paragraph{Linearly Weighted Matching Rule.}
+    We add publisher, page count and format, and compute the score as the weighted
+    average over the attributes present in both records, so that a missing value
+    (frequent in DBpedia) does not count as dissimilar. Publishers are compared on
+    normalised names (e.g.\ ``Little, Brown and Company'' $\to$ ``little brown'').
+    The weights are learned on the training set, by a grid search over integer
+    weights ($0..k$, $k \in \{3,4,5\}$) that maximises F1, or by least squares. The
+    procedure and $\beta \in \{0.5,\dots,0.9\}$ are selected per pair on the
+    validation set after greedy one-to-one matching (Table~\ref{tab:linrule}).
+    
+    \begin{table}[htbp]
+    \centering
+    \caption{Selected rules per pair. Linear rule: weight range of the grid
+    search, learned weights and threshold $\beta$. Non-linear rule: selected
+    variant, gate thresholds for title and author, missing-data threshold (MD) and
+    $\beta$ on the linear-rule score.}
+    \label{tab:linrule}
+    \footnotesize
+    \setlength{\tabcolsep}{2pt}
+    \begin{tabular}{l ccccccc c l ccc c}
+    \toprule
+     & \multicolumn{8}{c}{\textbf{Linear rule}} & \multicolumn{5}{c}{\textbf{Non-linear rule}} \\
+    \cmidrule(lr){2-9}\cmidrule(lr){10-14}
+    \textbf{Pair} & Grid & Title & Auth. & Publ. & Year & Pages & Form. & $\beta$
+     & Variant & Title & Auth. & MD & $\beta$ \\
+    \midrule
+    GR--AM & 0--4 & 1 & 1 & 1 & 1 & 4 & 2 & 0.8 & gate + MD & 0.8 & 0.9 & 0.98 & 0.65 \\
+    GR--DB & 0--3 & 2 & 1 & 2 & 3 & 3 & 0 & 0.7 & gate only & 0.7 & 0.8 & --   & 0.70 \\
+    AM--DB & 0--3 & 3 & 1 & 2 & 2 & 1 & 0 & 0.5 & gate only & 0.7 & 0.8 & --   & 0.70 \\
+    \bottomrule
+    \end{tabular}
+    \end{table}
+    
+    \paragraph{Non-Linear Matching Rule.}
+    An error analysis of the linear rule on the validation set shows that most of
+    its false positives are still other editions of the same work with a
+    near-identical title and author. Either an edition attribute differs, which the
+    other similarities outweigh in the weighted average, or several edition
+    attributes are missing, so that the score rests almost only on title, author and
+    year. We therefore test a cascade of conditions:
+    (1)~the \emph{gate} rejects the pair unless title and author both reach a
+    minimum similarity; (2)~the \emph{exclusion} rejects the pair if format, page
+    count, publisher or year clearly differ, checked only for attributes present in
+    both records; (3)~the \emph{missing-data} condition requires an almost identical
+    title and author if at least two of publisher, page count and format are
+    missing; (4)~a pair that passes all conditions is a match. The thresholds are
+    learned per pair on the training set, and variants that switch conditions off
+    are compared. Accepted pairs keep their linear-rule score for greedy one-to-one
+    matching; variant and threshold are selected on the validation set
+    (Table~\ref{tab:linrule}), where the simpler variants performed best.
+    
+    % ---------------------------------------------------------------- Shiqi
+    \subsection{Learning-Based Matching}\label{sec:ml}
+    Each candidate pair is described by 16 similarity features: Jaro-Winkler and
+    Levenshtein on the cleaned title, word Jaccard on the full title, Jaro-Winkler
+    on the title before the colon and on the first author and Jaccard on the author lists,
+    Jaccard on the cleaned and on the normalised publisher, the absolute year
+    difference (up to 10 years) and the relative page-count difference (up to
+    50\%), and Jaro-Winkler on format and language. Since a missing value and a
+    dissimilar value both yield a low similarity, four indicator features state
+    whether year, page count, publisher and format are present in both records.
+    We trained Logistic Regression, Random Forest and Gradient Boosting, tuned their
+    hyperparameters by grid search with 5-fold stratified cross-validation on the
+    training set (F1) and selected the model with the highest F1 on the validation
+    set: Gradient Boosting for Goodreads--Amazon (validation F1 0.90) and Random
+    Forest for the two DBpedia pairs (0.78 and 0.77). The tree ensembles outperform
+    Logistic Regression mainly because the features interact: a high title
+    similarity indicates a match only if year and page count also agree, otherwise
+    it describes another edition of the same work.
+    
+    \subsection{Global Matching and Cluster Consistency}\label{sec:global}
+    Our sources are nearly duplicate-free at edition level (only 0.2\%, 2.8\% and
+    0.8\% of the Goodreads, Amazon and DBpedia records share an ISBN with another
+    record of the same source), so we apply global greedy one-to-one matching to
+    the match probabilities, with the threshold (0.5--0.9) tuned on the validation
+    set. As a plausibility check outside the labelled pairs, we estimate the number
+    of true matches from the shared ISBNs divided by the share of records with an
+    ISBN in both sources (2,642, 6,590 and 2,854). Without the one-to-one
+    constraint the matchers return 11,251, 17,465 and 5,801 correspondences (four
+    times the estimate for Goodreads--Amazon); with it, 4,146, 7,369 and 2,362.
+    
+    One-to-one matching holds within each pair, but chaining the three pairs still
+    produced clusters with up to ten records (4.5\% of the clusters have four or
+    more), i.e.\ two records of the same source were connected through a third
+    record. Since each source lists an edition at most once, such a cluster contains
+    at least one wrong correspondence. We therefore process all correspondences of
+    the three pairs in descending order of their score and keep a correspondence
+    only if it does not put two records of the same source into one cluster. This
+    removes 3--6\% of the correspondences and costs about one point F1
+    (Table~\ref{tab:irresults}), but guarantees that data fusion never merges two
+    editions of the same source. The final 13,340 correspondences form 9,960
+    clusters of size two and 1,433 of size three.
+    
+    % ---------------------------------------------------------------- Kejsi
+    \subsection{Results and Error Analysis}\label{sec:irresults}
+    Table~\ref{tab:irresults} compares the four matchers on the test set. ML
+    achieves the highest validation F1 for all three pairs and is selected; it also
+    performs best on the test set.
+    
+    For Goodreads--Amazon, the linear rule improves on the baseline (F1 0.641
+    $\to$ 0.765), as publisher, page count and format separate editions that title,
+    author and year cannot. The gate of the non-linear rule raises precision
+    (0.890 $\to$ 0.915) without losing recall; ML reaches F1 0.851.
+    
+    For Goodreads--DBpedia, the baseline finds most matches (recall 0.843) but
+    accepts many wrong pairs (precision 0.421). The rules raise precision only to
+    about 0.60, because DBpedia often lacks format and page count and describes the
+    first edition of a work, whereas Goodreads describes one specific edition, so
+    other editions of the same work still pass. The gate of the non-linear rule
+    even removes true matches (recall 0.796 $\to$ 0.759). ML reaches a precision of
+    0.762 (F1 0.737).
+    
+    For Amazon--DBpedia, the rules barely improve on the baseline on the test set
+    (F1 0.538, 0.535, 0.547), although the linear rule was clearly better on the
+    validation set (0.600 vs.\ 0.523), possibly because the validation set is
+    small. All rules keep a low recall ($\approx$0.43), whereas ML raises it to
+    0.674 and reaches an F1 of 0.750, its largest gain over the rules.
+    
+    \begin{table}[htbp]
+    \centering
+    \caption{Test results}
+    \label{tab:irresults}
+    \footnotesize
+    \setlength{\tabcolsep}{3pt}
+    \begin{tabular}{l ccc ccc ccc ccc}
+    \toprule
+     & \multicolumn{3}{c}{\textbf{Baseline}} & \multicolumn{3}{c}{\textbf{Linear rule}}
+     & \multicolumn{3}{c}{\textbf{Non-linear rule}} & \multicolumn{3}{c}{\textbf{ML}} \\
+    \cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}\cmidrule(lr){11-13}
+    \textbf{Pair} & P & R & F1 & P & R & F1 & P & R & F1 & P & R & F1 \\
+    \midrule
+    Goodreads--Amazon  & 0.847 & 0.515 & 0.641 & 0.890 & 0.670 & 0.765 & 0.915 & 0.670 & 0.774 & 0.961 & 0.763 & \textbf{0.851} \\
+    Goodreads--DBpedia & 0.421 & 0.843 & 0.562 & 0.606 & 0.796 & 0.688 & 0.599 & 0.759 & 0.669 & 0.762 & 0.713 & \textbf{0.737} \\
+    Amazon--DBpedia    & 0.696 & 0.438 & 0.538 & 0.717 & 0.427 & 0.535 & 0.760 & 0.427 & 0.547 & 0.845 & 0.674 & \textbf{0.750} \\
+    \bottomrule
+    \end{tabular}
+    \end{table}
+    
+    
+    
+    % TODO Kejsi (about three quarters of a page):
+    % - compare rules vs. ML (Table ref{tab:irresults}); why the DBpedia pairs are hardest
+    % - typical errors with one example each, e.g.
+    %     * DBpedia first edition vs. later edition (label noise, see Sect. ref{sec:gs})
+    %     * same title, different book/author (e.g. "Fallen" by K. George vs. K. Slaughter)
+    %     * volumes of a series / omnibus editions
+    %     * missing or damaged values (e.g. dates lost in the Goodreads source)
+    % - recall loss: blocking (Table ref{tab:blocking}) + one-to-one + cleanup
+    % - future work: e.g. more corner cases in training, edition-aware DBpedia handling
+    
+    % =====================================================================
+    \section{Phase 3: Data Fusion}
+    The records are fused in PyDI by resolving conflicts, filling missing values across matched records, and retaining unmatched singletons. The 13{,}340 correspondences (Sect.~\ref{sec:identityres}) form 11{,}393 groups (9{,}960 pairs, 1{,}433 triples) with at most one record per dataset. Titles and author lists were normalized beforehand.
+    
+    \subsection{Dataset Provenance, Density, and Conflict Analysis}
+    \paragraph{Provenance Metadata.} Two provenance metadata elements are attached to every dataset: a \texttt{PRIOR\_TRUST} score for data quality and \texttt{DATASET\_DATE} for timeliness. Without prior knowledge of reliability, all sources initially received a trust score of 1.0. Reliability was then evaluated per attribute as the share of correct values in the development set (Table~\ref{tab:final}), which motivates attribute-specific source orders instead of one global ranking; for attributes without ground truth, domain knowledge was used. Following the collection dates, 2023 was assigned to Amazon, 2026 to DBpedia and the dataset's publication year (2020) to Goodreads. The dates are only used by \texttt{most\_recent}, as most book attributes remain static after publication.
+    
+    \paragraph{Density.} Table~\ref{tab:dens} shows the density of the input and merged datasets (last row displays the unweighted mean). DBpedia is much sparser than Goodreads and Amazon, as it lacks \texttt{format}, \texttt{rating}, \texttt{ratings\_count}, and \texttt{price}. Compared with the largest input dataset (DBpedia, 59{,}270 records), the density increased from 0.492 to 0.776 (+0.284), with the biggest gains in the attributes DBpedia lacks (slot filling), and the fused dataset contains 79{,}652 (+134.4\,\%) more entities (138{,}922). Unmatched records, in particular the 50{,}724 DBpedia-only ones, keep the density below Goodreads and Amazon; for the merged groups alone it reaches 0.982.
+    
+    \begin{table}[!htb]
+    \centering\footnotesize
+    \caption{Density of input and fused datasets (share of non-null values) and consistency of the 11{,}393 merged groups (share without conflicts).}
+    \label{tab:dens}
+    \begin{tabular}{lrrrrrr}
+    \toprule
+     & \multicolumn{4}{c}{Density} & \multicolumn{2}{c}{Consistency}\\
+    \cmidrule(lr){2-5}\cmidrule(lr){6-7}
+    Attribute & Goodreads & Amazon & DBpedia & Fused & Identical & Tolerant\\
+    \midrule
+    title & 1.000 & 1.000 & 1.000 & 1.000 & 0.449 & 0.464\\
+    publisher & 0.930 & 0.953 & 0.795 & 0.887 & 0.432 & 0.606\\
+    publication\_date & 0.904 & 0.951 & 0.802 & 0.883 & 0.808 & 0.808\\
+    format & 0.972 & 0.916 & 0.000 & 0.601 & 0.895 & 0.895\\
+    language & 0.927 & 0.990 & 0.796 & 0.894 & 0.945 & 0.945\\
+    authors\_author & 1.000 & 1.000 & 0.909 & 0.963 & 0.784 & 0.823\\
+    page\_count & 0.955 & 0.705 & 0.616 & 0.752 & 0.412 & 0.547\\
+    rating & 1.000 & 1.000 & 0.000 & 0.635 & 0.625 & 0.625\\
+    ratings\_count & 1.000 & 1.000 & 0.000 & 0.635 & 0.624 & 0.624\\
+    price & 0.726 & 0.882 & 0.000 & 0.506 & 0.734 & 0.734\\
+    \midrule
+    Mean & 0.941 & 0.940 & 0.492 & 0.776 & 0.671 & 0.707\\
+    \bottomrule
+    \end{tabular}
+    \end{table}
+    
+    \paragraph{Consistency.} Consistency was measured in two variants (Table~\ref{tab:dens}). Identical consistency requires exact value matches, while for the tolerant measure, textual values were considered equal at a word-level Jaccard similarity of $\geq 0.8$ after normalization, page counts with a tolerance of 2\,\% and publication dates only by year. Publisher names were stripped of generic terms and legal forms, while \texttt{rating}, \texttt{ratings\_count}, and \texttt{price} still required exact equality. \texttt{format}, \texttt{language}, \texttt{publication\_date}, and \texttt{authors\_author} are already highly consistent, whereas \texttt{page\_count}, \texttt{title}, and \texttt{publisher} show conflicts; \texttt{publisher} conflicts largely disappear under the tolerant measure (different notations). Overall, 91.2\,\% of the merged groups contain at least one conflict (2.93 on average).
+    
+    \subsection{Evaluation Set}\label{sec:eval}
+    \paragraph{Construction.} The final evaluation set contains 48 entities (238 values) for the attributes \texttt{title}, \texttt{authors\_author}, \texttt{publisher}, \texttt{publication\_date}, and \texttt{page\_count}. Initially, 90 candidate groups (60 + 30) were randomly sampled from the identity resolution output available at that time, requiring at least two conflicting attributes. After removing 11 (affected by the identity resolution re-run or without a matching WorldCat edition), only 48 of the remaining 79 could be verified with at least four attributes (\texttt{page\_count} was available for only 46). Ground-truth values were manually retrieved via ISBN from \href{https://www.worldcat.org}{WorldCat}, an independent global library catalog with reliable edition-level metadata. Where an ISBN referred to multiple editions, the edition matching the year and publisher of the evaluation set candidate was selected. The 48 entities were split evenly into a development set for function selection and parameter tuning, and a test set for final evaluation (24 entities, 119 values each).
+    
+    \paragraph{Limitations.} Selecting the edition based on year and publisher may bias these attributes towards our input data. Since exact publication days were not available on WorldCat, publication dates were compared by year only. Furthermore, the evaluation set includes only groups with at least two conflicting attributes, potentially underrepresenting identity resolution errors and making the evaluation more challenging than for an average group. Across all 238 ground-truth values, 19 values (8.0\,\%) do not appear in any record of their respective group, establishing a theoretical upper bound of 92.0\,\% accuracy for extractive fusion rules under tolerant matching.
+    
+    \subsection{Conflict Resolution Functions and Experimental Results}\label{sec:confres}
+    \paragraph{Tested Strategies and Custom Resolution Function.} For each of the five evaluated attributes, 4--6 conflict resolution functions covering string, list, numeric, temporal, and provenance-aware paradigms were compared (22 in total, Table~\ref{tab:grid}), taken from the PyDI fusion module (\texttt{PyDI.fusion}). Since source reliability varies across attributes (Table~\ref{tab:final}), \texttt{prefer\_higher\_trust}, which takes the value of the most trusted source, was tested with all six possible source orders; where several orders tie on the small development set, the first one tried is kept. Additionally, a custom function, \texttt{publisher\_vote}, was implemented because PyDI's standard \texttt{voting} treats spelling variants such as ``Viking'' and ``Viking Press'' as different values; it votes over normalized publisher names, resolves ties by source trust, and returns the most frequent spelling.
+    
+    \paragraph{Attributes without Ground Truth.} For attributes without ground truth, strategies were selected based on their characteristics: \texttt{median} for \texttt{rating} and \texttt{ratings\_count}, and trust-based selection (Amazon $>$ Goodreads $>$ DBpedia) for \texttt{price}, \texttt{language}, and \texttt{format}. For \texttt{genres\_genre}, Goodreads first was preferred over \texttt{union} because the source vocabularies hardly overlap (26.1\,\% of matched groups share a genre); Amazon was prioritised for \texttt{edition} (more complete), \texttt{awards\_award} comes from Goodreads.
+    
+    \begin{table}[!htb]
+    \centering\scriptsize
+    \setlength{\tabcolsep}{3pt}
+    \caption{Tolerant dev accuracy of the conflict resolution functions (24 entities, 23 values for \texttt{page\_count}). Empty: not tried; trust = \texttt{prefer\_higher\_trust} (best of 6 orders); * = own function; bold = selected.}
+    \label{tab:grid}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{l*{14}{c}l}
+    \toprule
+    Attribute & \rotatebox{70}{longest} & \rotatebox{70}{shortest} & \rotatebox{70}{voting} & \rotatebox{70}{union} & \rotatebox{70}{intersect.} & \rotatebox{70}{intersect.-k} & \rotatebox{70}{earliest} & \rotatebox{70}{most recent} & \rotatebox{70}{median} & \rotatebox{70}{average} & \rotatebox{70}{maximum} & \rotatebox{70}{minimum} & \rotatebox{70}{trust} & \rotatebox{70}{publ.\_vote*} & Selected\\
+    \midrule
+    title & 0.750 & \textbf{0.875} & 0.750 & & & & & & & & & & 0.875 & & shortest\\
+    authors & & & & 0.917 & 0.917 & 0.917 & & & & & & & \textbf{0.958} & & trust (G $>$ A $>$ D)\\
+    publisher & 0.792 & & 0.833 & & & & & & & & & & \textbf{0.875} & 0.875 & trust (G $>$ D $>$ A)\\
+    pub.\ date & & & \textbf{0.958} & & & & 0.917 & 0.958 & & & & & 0.958 & & voting\\
+    page count & & & 0.652 & & & & & & 0.652 & 0.696 & 0.522 & \textbf{0.783} & 0.739 & & minimum\\
+    \bottomrule
+    \end{tabular}}
+    \end{table}
+    
+    \paragraph{Accuracy Comparison across Strategies.} Functions were compared on the development set (24 entities, Table~\ref{tab:grid}) using tolerant accuracy; the best function per attribute was selected (simpler functions preferred in case of ties) and evaluated on the held-out test set (Table~\ref{tab:final}). On the test set, tolerant accuracy increased from 0.824 to 0.832, while strict accuracy improved from 0.681 to 0.748. \texttt{publisher\_vote} reached the same tolerant development accuracy as \texttt{prefer\_higher\_trust}, but lower strict accuracy (0.458 vs.\ 0.583), so the simpler function was selected. Provenance-based functions did not outperform value-only alternatives on the test set (differences of 0--0.08, at most two entities); the lower \texttt{publisher} accuracy suggests the source order may not generalise well.
+    
+    \begin{table}[!htb]
+    \centering\footnotesize
+    \caption{Source reliability on dev (share of correct values per source, tolerant; bold = most reliable) and tolerant accuracy of baseline (longest string, union, median) and final strategy. Trust orders: first of the best orders in Table~\ref{tab:grid}. G/A/D = Goodreads/Amazon/DBpedia.}
+    \label{tab:final}
+    \setlength{\tabcolsep}{4pt}
+    \begin{tabular}{lccclcccc}
+    \toprule
+     & \multicolumn{3}{c}{Reliability} & & \multicolumn{2}{c}{Dev} & \multicolumn{2}{c}{Test}\\
+    \cmidrule(lr){2-4}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+    Attribute & G & A & D & Selected function & Base. & Final & Base. & Final\\
+    \midrule
+    title & 0.71 & \textbf{0.90} & 0.89 & shortest string & 0.750 & 0.875 & 0.875 & 0.958\\
+    authors & \textbf{0.95} & 0.90 & \textbf{0.95} & trust (G $>$ A $>$ D) & 0.917 & 0.958 & 0.958 & 0.917\\
+    publisher & \textbf{0.85} & 0.80 & 0.84 & trust (G $>$ D $>$ A) & 0.792 & 0.875 & 0.667 & 0.625\\
+    pub.\ date & \textbf{1.00} & \textbf{1.00} & 0.94 & voting & 0.917 & 0.958 & 0.958 & 1.000\\
+    page count & 0.70 & 0.25 & \textbf{0.81} & minimum & 0.652 & 0.783 & 0.652 & 0.652\\
+    \midrule
+    Overall & & & & & 0.807 & 0.891 & 0.824 & 0.832\\
+    \bottomrule
+    \end{tabular}
+    \end{table}
+    
+    \subsection{Error Analysis}
+    Across the 238 evaluated values, 33 errors remained (tolerant accuracy 86.1\,\%; optimistic, as the dev part was used for selection -- the unbiased estimate is the test accuracy of 0.832; \texttt{page\_count} 13, \texttt{publisher} 12). In 17 cases, the correct value was absent from all sources and cannot be produced by extractive fusion, in particular page counts (12 of 46 values, maximum accuracy 0.739) that differ by edition or counting convention, and publisher imprints represented by their parent publishers. In one further case no source provides a value, and two cases were suspected identity-resolution errors (one preventable by an ISBN consistency check, one involving language versions of a title); together with the latter, these are the 19 values without a correct candidate (Sect.~\ref{sec:eval}). In the remaining 13 cases (\texttt{publisher} 8, \texttt{authors\_author} 3, \texttt{title} 1, \texttt{page\_count} 1), a wrong value was selected although the correct one was available; better normalization (publisher imprints, subtitles) could fix some but may introduce new errors.
+    
+    \section{Conclusion}
+    We integrated 151,748 book records from Goodreads, DBpedia and Amazon into a
+    common edition-level schema using MapForce and fused them into 138,922
+    records (+134.4\,\% over DBpedia), raising the density from 0.492 to 0.776
+    with a tolerant test accuracy of 0.832 (strict: 0.748). Learning-based
+    identity resolution outperformed rule-based matching (test F1 0.851, 0.737,
+    0.750); the DBpedia pairs are harder because DBpedia describes works through
+    their first edition and lacks format and page count.
+    
+    The main challenge was identifying editions, as different editions share
+    titles and authors, while edition-level attributes are often missing or
+    imprecise. Limitations include incomplete dates, noisy ISBN labels and a
+    small fusion evaluation set. Future work could recover missing DBpedia dates
+    from its \texttt{year} property, which would also give the matchers a year
+    for 4,933 more records, add more corner cases to the training data and
+    expand the evaluation set.
+    
+    % \bibliographystyle{splncs04}
+    % \bibliography{references}
+    \end{document}
