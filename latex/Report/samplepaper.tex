@@ -8,7 +8,7 @@
 \usepackage{threeparttable}
 \usepackage{ragged2e}
 \usepackage{amsmath}
-\usepackage[hidelinks]{hyperref}
+\usepackage{hyperref}
 \usepackage{placeins}
 
 \makeatletter
@@ -535,197 +535,96 @@ Amazon--DBpedia    & 0.696 & 0.438 & 0.538 & 0.717 & 0.427 & 0.535 & 0.760 & 0.4
 
 % =====================================================================
 \section{Phase 3: Data Fusion}
-In the final phase, the book records from the three datasets are integrated in PyDI by resolving conflicts, filling missing values across matched records, and retaining unmatched singletons. All $13,340$ pairwise correspondences from identity resolution (Sect.~\ref{sec:identityres}) are combined transitively into $11,393$ groups ($9,960$ pairs and $1,433$ triples). %yielding $138,922$ fused records.
+In the final phase, the book records from the three datasets are integrated in PyDI by resolving conflicts, filling missing values across matched records, and retaining unmatched singletons. All 13{,}340 pairwise correspondences from identity resolution (Sect.~\ref{sec:identityres}) are combined transitively into 11{,}393 groups (9{,}960 pairs and 1{,}433 triples) (at most one record per dataset, so no filtering was needed). Titles and author lists were normalized beforehand.
 
 \subsection{Dataset Provenance, Density, and Conflict Analysis}
+\paragraph{Provenance Metadata.} Two provenance metadata elements are attached to every dataset: a \texttt{PRIOR\_TRUST} score for data quality and \texttt{DATASET\_DATE} for timeliness. Since prior knowledge of the reliability of the datasets was not available, all sources initially received a trust score of 1.0. Source reliability was then evaluated separately for each attribute using the share of correct values among available values in the development set (Table~\ref{tab:final}), which motivates attribute-specific source orders for the trust-based conflict resolution functions instead of one global ranking. For attributes without ground truth, source preferences were based on domain knowledge. Based on the collection dates on the dataset websites, 2023 was assigned to Amazon and 2026 to DBpedia. For Goodreads the publication year of the dataset (2020) was used since its collection date was unknown. The dates are only used by \texttt{most\_recent} (Sect.~\ref{sec:confres}), as most book attributes remain rather static after publication.
 
-\paragraph{Provenance Metadata.}
-Two provenance metadata elements are attached to every dataset: a \texttt{PRIOR\_TRUST} score for data quality and \texttt{DATASET\_DATE} for timeliness. Since prior knowledge of the reliability of the datasets was not available, all sources initially received a trust score of 1.0. %As each source is more suitable for different attributes, attribute-specific source rankings are derived from the development set and applied through preference-based rules and weighted voting, rather than defining subjective weights.%
-Source reliability was then evaluated separately for each attribute using the share of correct values among available values in the development set. These shares (Table~\ref{tab:source_ranking}) motivate attribute-specific source orders for the trust-based conflict resolution functions instead of one global ranking. For attributes without ground truth, source preferences were based on domain knowledge.
+\paragraph{Density.} Table~\ref{tab:dens} shows the density of the input and merged datasets (last row displays the unweighted mean). DBpedia is much sparser than Goodreads and Amazon, as it lacks \texttt{format}, \texttt{rating}, \texttt{ratings\_count}, and \texttt{price}. Compared with the largest input dataset (DBpedia, 59{,}270 records), the density increased from 0.492 to 0.776 (+0.284), with the biggest gains in the attributes DBpedia lacks (slot filling), and the fused dataset contains 79{,}652 (+134.4\,\%) more entities (138{,}922). Unmatched records, in particular the 50{,}724 DBpedia-only ones, keep the density below Goodreads and Amazon; for the merged groups alone it reaches 0.982.
 
-Based on the collection dates reported on the respective dataset websites, the year $2023$ was assigned to Amazon and $2026$ to DBpedia. Since for Goodreads the collection date was unknown, the publication year of the dataset ($2020$) was used instead. These dates are only used by the \texttt{most\_recent} conflict resolution function, as most book attributes remain rather static after publication.
-
-During fusion, original source identifiers and attribute values were retained to ensure traceability to the contributing records.
-
-\paragraph{Density.}
-% What was the density of your input and the merged datasets?
-Table~\ref{tab:density} shows the density of the input and merged datasets. The table value at the bottom reports the unweighted mean over the 10 fused attributes. Overall, the Goodreads and Amazon datasets are dense, whereas DBpedia is much sparser. Looking at the individual attributes, it becomes clear that this is due to lacking the attributes \texttt{format}, \texttt{rating}, \texttt{ratings\_count}, and \texttt{price}.
-
-Compared with the largest input dataset (DBpedia with $59,270$ records), the density increased from $0.492$ to $0.776$ ($+0.284$), with the biggest gains in the attributes that DBpedia lacks (due to slot filling).
-Yet the density of the fused dataset stays below that of Goodreads and Amazon, because it also contains the unmatched records, in particular the $50,724$ DBpedia-only records, which keep their low density. Considering only the merged groups, the density reaches $0.982$, showing that slot filling was effective.
-
-\begin{table}[h]
-\caption{Density of the input datasets and the fused dataset (share of non-null values per attribute). The fused dataset contains all 138,922 records, including unmatched ones.}
-\label{tab:density}
-\centering
-\small
-\setlength{\tabcolsep}{6pt}
-\begin{tabular}{lrrrr}
+\begin{table}[!htb]
+\centering\footnotesize
+\caption{Density of input and fused datasets (share of non-null values) and consistency of the 11{,}393 merged groups (share without conflicts).}
+\label{tab:dens}
+\begin{tabular}{lrrrrrr}
 \toprule
-Attribute & Goodreads & Amazon & DBpedia & Fused \\
+ & \multicolumn{4}{c}{Density} & \multicolumn{2}{c}{Consistency}\\
+\cmidrule(lr){2-5}\cmidrule(lr){6-7}
+Attribute & Goodreads & Amazon & DBpedia & Fused & Identical & Tolerant\\
 \midrule
-\texttt{title}            & 1.000 & 1.000 & 1.000 & 1.000 \\
-\texttt{publisher}        & 0.930 & 0.953 & 0.795 & 0.887 \\
-\texttt{publication\_date} & 0.904 & 0.951 & 0.802 & 0.883 \\
-\texttt{format}           & 0.972 & 0.916 & 0.000 & 0.601 \\
-\texttt{language}         & 0.927 & 0.990 & 0.796 & 0.894 \\
-\texttt{authors\_author}   & 1.000 & 1.000 & 0.909 & 0.963 \\
-\texttt{page\_count}       & 0.955 & 0.705 & 0.616 & 0.752 \\
-\texttt{rating}           & 1.000 & 1.000 & 0.000 & 0.635 \\
-\texttt{ratings\_count}    & 1.000 & 1.000 & 0.000 & 0.635 \\
-\texttt{price}            & 0.726 & 0.882 & 0.000 & 0.506 \\
+title & 1.000 & 1.000 & 1.000 & 1.000 & 0.449 & 0.464\\
+publisher & 0.930 & 0.953 & 0.795 & 0.887 & 0.432 & 0.604\\
+publication\_date & 0.904 & 0.951 & 0.802 & 0.883 & 0.461 & 0.808\\
+format & 0.972 & 0.916 & 0.000 & 0.601 & 0.895 & 0.895\\
+language & 0.927 & 0.990 & 0.796 & 0.894 & 0.945 & 0.945\\
+authors\_author & 1.000 & 1.000 & 0.909 & 0.963 & 0.784 & 0.823\\
+page\_count & 0.955 & 0.705 & 0.616 & 0.752 & 0.412 & 0.547\\
+rating & 1.000 & 1.000 & 0.000 & 0.635 & 0.625 & 0.625\\
+ratings\_count & 1.000 & 1.000 & 0.000 & 0.635 & 0.624 & 0.624\\
+price & 0.726 & 0.882 & 0.000 & 0.506 & 0.734 & 0.734\\
 \midrule
-\textbf{Table (mean)}     & \textbf{0.941} & \textbf{0.940} & \textbf{0.492} & \textbf{0.776} \\
+Mean & 0.941 & 0.940 & 0.492 & 0.776 & 0.636 & 0.707\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\paragraph{Consistency.}
-% How consistent were the datasets?
+\paragraph{Consistency.} Consistency was measured in two variants (Table~\ref{tab:dens}). Identical consistency requires exact value matches, while for the tolerant measure, textual values were considered equal at a word-level Jaccard similarity of $\geq 0.8$ after normalization, page counts with a tolerance of 2\,\% and publication dates only by year. Publisher names were stripped of generic terms and legal forms, while \texttt{rating}, \texttt{ratings\_count}, and \texttt{price} still required exact equality. \texttt{format}, \texttt{language}, \texttt{authors\_author}, and \texttt{price} are already highly consistent, whereas \texttt{page\_count}, \texttt{title}, and \texttt{publisher} show data conflicts and potential for conflict resolution. \texttt{publisher} and \texttt{publication\_date} conflicts largely disappear under the tolerant measure (different notations). Overall, 91.2\,\% of the 11{,}393 merged groups contained at least one conflict across the ten attributes (2.93 on average), so conflict resolution is relevant for nearly all merged groups.
 
-The consistency of the record groups was measured in two variants (identical vs. tolerant). While identical consistency requires exact value matches, the tolerant consistency measure was more lenient. Textual values were considered equal at a word-level Jaccard similarity of $\geq 0.8$, after normalization, page counts with a tolerance of $2\%$ and publication dates were compared by year. Publisher names were additionally stripped of generic terms and legal forms. Yet \texttt{rating}, \texttt{ratings\_count}, and \texttt{price} still required exact equality.
+\subsection{Evaluation Set}\label{sec:eval}
+\paragraph{Construction.} The final evaluation set contains 48 entities (238 values) for the attributes \texttt{title}, \texttt{authors\_author}, \texttt{publisher}, \texttt{publication\_date}, and \texttt{page\_count}. Initially, 90 candidate groups (60 + 30) were randomly sampled from the identity resolution output available at that time, requiring at least two conflicting attributes. After removing 11 (affected by the identity resolution re-run or without a matching WorldCat edition), only 48 of the remaining 79 could be verified with at least four attributes (\texttt{page\_count} was available for only 46). Ground-truth values were manually retrieved from \href{https://www.worldcat.org}{WorldCat} via ISBN. We chose WorldCat because, as an independent (external) global catalog of library materials, it provides broad international coverage and reliable edition-level metadata (compared to user-edited platforms). Where an ISBN referred to multiple editions, the edition matching the year and publisher of the evaluation set candidate was selected. The 48 entities were split evenly into a development set for function selection and parameter tuning, and a test set for final evaluation (24 entities, 119 values each).
 
-\begin{table}[h]
-\caption{Consistency of the record groups (share of merged groups without conflicting values per attribute).}
-\label{tab:consistency}
-\centering
-\small
-\setlength{\tabcolsep}{6pt}
-\begin{tabular}{lrr}
-\toprule
-Attribute & Identical & Tolerant \\
-\midrule
-\texttt{title}            & 0.449 & 0.464 \\
-\texttt{publisher}        & 0.432 & 0.604 \\
-\texttt{publication\_date} & 0.461 & 0.808 \\
-\texttt{format}           & 0.895 & 0.895 \\
-\texttt{language}         & 0.945 & 0.945 \\
-\texttt{authors\_author}   & 0.784 & 0.823 \\
-\texttt{page\_count}       & 0.412 & 0.547 \\
-\texttt{rating}           & 0.625 & 0.625 \\
-\texttt{ratings\_count}    & 0.624 & 0.624 \\
-\texttt{price}            & 0.734 & 0.734 \\
-\midrule
-\textbf{Table (mean)}     & \textbf{0.636} & \textbf{0.707} \\
-\bottomrule
-\end{tabular}
-\end{table}
+\paragraph{Limitations.} Selecting the edition based on year and publisher may bias these attributes towards our input data. Since exact publication days were not available on WorldCat, publication dates were compared by year only. Furthermore, the evaluation set includes only groups with at least two conflicting attributes, potentially underrepresenting identity resolution errors and making the evaluation more challenging than for an average group. Across all 238 ground-truth values, 19 values (8.0\,\%) do not appear in any record of their respective group, establishing a theoretical upper bound of 92.0\,\% accuracy for extractive fusion rules under tolerant matching.
 
-Both consistency measures are displayed in Table~\ref{tab:consistency}. The attributes \texttt{format}, \texttt{language}, \texttt{authors\_author}, and \texttt{price} already have high consistency. In contrast, \texttt{page\_count}, \texttt{title}, and \texttt{publisher} show lower consistency, indicating data conflicts and potential for conflict resolution. Many conflicts for \texttt{publisher} and \texttt{publication\_date} were due to different notations and disappear under the tolerant measure (normalized publisher names, year-based comparison of dates). Yet conflicts in \texttt{page\_count} and \texttt{title} largely remained, even for the tolerant measure.
+\subsection{Conflict Resolution Functions and Experimental Results}\label{sec:confres}
+\paragraph{Tested Strategies and Custom Resolution Function.} For each of the five evaluated attributes, 4--6 conflict resolution functions covering string, list, numeric, temporal, and provenance-aware paradigms were compared (22 in total, Table~\ref{tab:grid}), taken from the PyDI fusion module (\texttt{PyDI.fusion}). Since source reliability varies across attributes (Table~\ref{tab:final}), \texttt{prefer\_higher\_trust}, which takes the value of the most trusted source, was tested with all six possible source orders; where several orders tie on the small development set, the first one tried is kept. Additionally, a custom function, \texttt{publisher\_vote}, was implemented because PyDI's standard \texttt{voting} treats spelling variants such as ``Viking'' and ``Viking Press'' as different values; it votes over normalized publisher names, resolves ties by source trust, and returns the most frequent spelling.
 
-Inconsistencies in \texttt{rating}, \texttt{ratings\_count}, and \texttt{price} may reflect changes over time or subjective assessments rather than errors.
+\paragraph{Attributes without Ground Truth.} For attributes without ground truth, strategies were selected based on their characteristics: \texttt{median} for \texttt{rating} and \texttt{ratings\_count}, and trust-based selection (Amazon $>$ Goodreads $>$ DBpedia) for \texttt{price}, \texttt{language}, and \texttt{format}. For \texttt{genres\_genre}, Goodreads first was preferred over \texttt{union} because the source vocabularies hardly overlap (26.1\,\% of matched groups share a genre); Amazon was prioritised for \texttt{edition} (more complete), \texttt{awards\_award} comes from Goodreads.
 
-Overall, under the tolerant measure, $91.2\%$ of the $11,393$ merged groups contained at least one conflict across the ten attributes, with an average of $2.93$ conflicting attributes per group.% Considering only the five evaluated attributes, this share decreases to 86.3%.
-Thus, conflict resolution is relevant for nearly all merged groups.
-
-
-\subsection{Evaluation Set}\label{sec:evalset}
-% Size and content of your evaluation set and how you created it
-
-\paragraph{Construction.}
-The final evaluation set contains $48$ entities ($238$ values) for the attributes \texttt{title}, \texttt{authors\_author}, \texttt{publisher}, \texttt{publication\_date}, and \texttt{page\_count}. Initially, $79$ candidate entities were randomly sampled from the record groups of the identity resolution output available at that time, requiring at least two conflicting attributes. Only 48 of them could be verified with at least four attributes (\texttt{page\_count} was available for only 46 entities).
-
-Three entities changed groups after the final identity resolution run. Based on their ISBNs, two still represent the same edition, while one appears to be incorrectly matched and counts as an identity resolution error.
-
-Ground-truth values were manually retrieved from \href{https://search.worldcat.org/de}{WorldCat} via ISBN. As an independent global catalog of library materials, WorldCat provides broad international coverage and reliable edition-level metadata (compared to user-edited platforms). Where an ISBN referred to multiple editions, the edition matching the year and publisher of the evaluation set candidate was selected.
- 
-The 48 entities were split evenly into a development set for function selection and parameter tuning, and a test set for final evaluation (24 entities, 119 values each).
-
-\paragraph{Limitations.}
-Selecting the edition based on year and publisher may bias these attributes towards our input data. Since exact publication days were not available on WorldCat, publication dates were compared by year only. Furthermore, the evaluation set includes only ISBN-confirmed groups with at least two conflicting attributes, potentially underrepresenting identity resolution errors and making the evaluation more challenging than for an average group.
-
-Across all 238 ground-truth values, 19 values (8.0\%) do not appear in any record of their respective group, establishing a theoretical upper bound of 92.0\% accuracy for extractive fusion rules under tolerant matching.
-
-\subsection{Conflict Resolution Functions and Experimental Results}
-% Which conflict resolution functions have you tried for each attribute? Did you maybe define your own conflict resolution functions specifically for your use case or maybe there was something PYDi didn’t cover and you wanted to try it?
-
-\paragraph{Tested Strategies and Custom Resolution Function.}
-\begin{sloppypar}
-For each of the five evaluated attributes, 4--6 standard PyDI conflict resolution functions covering string, list, numeric, temporal, and provenance-aware paradigms were compared (Table~\ref{tab:cr-grid}): \texttt{longest\_string}, \texttt{shortest\_string}, \texttt{voting}, \texttt{union}, \texttt{intersection}, \texttt{intersection\_k\_sources}, \texttt{earliest}, \texttt{most\_recent}, \texttt{median}, \texttt{average}, \texttt{minimum}, \texttt{maximum}, and \texttt{prefer\_higher\_trust}, which takes the value of the most trusted source. Since source reliability varies across attributes (Table~\ref{tab:source_ranking}), \texttt{prefer\_higher\_trust} was tested with all six possible source orders. On the small development set, several orders often reach the same accuracy: for every attribute except \texttt{publisher}, two or three orders tie, and the first order tried is kept. The selected order therefore does not necessarily follow the shares of correct values; for \texttt{page\_count}, for instance, the order with DBpedia first reaches the same tolerant accuracy (0.739) as the selected order with Goodreads first.
-\end{sloppypar}
-
-\begin{table}[h]
-\caption{Source reliability on the dev part of the evaluation set: share of correct values per source (tolerant comparison, only entities where the source has a value). The last column gives the source order used for \texttt{prefer\_higher\_trust}, i.e.\ the first of the best orders in the grid (Table~\ref{tab:cr-grid}); except for \texttt{publisher}, two or three orders tie. G = Goodreads, A = Amazon, D = DBpedia; bold = most reliable source.}
-\label{tab:source_ranking}
-\centering
-\footnotesize
-\setlength{\tabcolsep}{6pt}
-\begin{tabular}{lrrrl}
-\toprule
-Attribute & Goodreads & Amazon & DBpedia & Trust order \\
-\midrule
-\texttt{title}             & 0.71 & \textbf{0.90} & 0.89 & A $>$ D $>$ G \\
-\texttt{authors\_author}   & \textbf{0.95} & 0.90 & \textbf{0.95} & G $>$ A $>$ D \\
-\texttt{publisher}         & \textbf{0.85} & 0.80 & 0.84 & G $>$ D $>$ A \\
-\texttt{publication\_date} & \textbf{1.00} & \textbf{1.00} & 0.94 & G $>$ A $>$ D \\
-\texttt{page\_count}       & 0.70 & 0.25 & \textbf{0.81} & G $>$ D $>$ A \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-Additionally, a custom function, \texttt{publisher\_vote}, was implemented because PyDI's standard voting treats spelling variants such as ``Viking'' and ``Viking Press'' as different values. Our function instead counts votes over normalized publisher names, resolves ties by source trust, and uses the most frequent spelling to represent the winning value.
-
-\paragraph{Attributes without Ground Truth.}
-For attributes without ground truth, strategies were selected based on their characteristics: median for \texttt{rating} and \texttt{ratings\_count}, and trust-based selection for \texttt{price}, \texttt{language}, and \texttt{format}. For \texttt{genres\_genre}, trust-based selection with Goodreads first was preferred over union due to the limited overlap between source vocabularies. Finally, Amazon was prioritised for \texttt{edition}, as it provides more complete edition information, while \texttt{awards\_award} was taken from Goodreads, the only source providing this attribute.
-
-\paragraph{Accuracy Comparison across Strategies.}
-% Which accuracy did the different conflict resolution functions deliver? What was the best function for each attribute?
-Functions were compared on the development set (24 entities) using tolerant accuracy. The function with the highest accuracy was selected for each attribute, with simpler functions preferred in case of ties, and subsequently evaluated on the held-out test set. Table~\ref{tab:cr-grid} shows the development results, while Table~\ref{tab:cr-final} compares the baseline and final strategy.
-
-\begin{table}[h]
-\caption{Tolerant accuracy of the conflict resolution functions on the dev part of the evaluation set (24 entities, 23 values for page count). Empty cell: function not tried for this attribute. \emph{trust} = \texttt{prefer\_higher\_trust} (best of 6 source orders); * = own function; bold = selected function (ties go to the simpler function).}
-\label{tab:cr-grid}
-\centering
-\scriptsize
-\setlength{\tabcolsep}{2.5pt}
+\begin{table}[!htb]
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Tolerant dev accuracy of the conflict resolution functions (24 entities, 23 values for \texttt{page\_count}). Empty: not tried; trust = \texttt{prefer\_higher\_trust} (best of 6 orders); * = own function; bold = selected.}
+\label{tab:grid}
 \resizebox{\textwidth}{!}{%
-\begin{tabular}{@{}l*{14}{r}l@{}}
+\begin{tabular}{l*{14}{c}l}
 \toprule
-Attribute & \rotatebox{60}{longest} & \rotatebox{60}{shortest} & \rotatebox{60}{voting} & \rotatebox{60}{union} & \rotatebox{60}{intersection} & \rotatebox{60}{intersection-$k$} & \rotatebox{60}{earliest} & \rotatebox{60}{most recent} & \rotatebox{60}{median} & \rotatebox{60}{average} & \rotatebox{60}{maximum} & \rotatebox{60}{minimum} & \rotatebox{60}{trust} & \rotatebox{60}{\texttt{publisher\_vote}*} & Selected \\
+Attribute & \rotatebox{70}{longest} & \rotatebox{70}{shortest} & \rotatebox{70}{voting} & \rotatebox{70}{union} & \rotatebox{70}{intersect.} & \rotatebox{70}{intersect.-k} & \rotatebox{70}{earliest} & \rotatebox{70}{most recent} & \rotatebox{70}{median} & \rotatebox{70}{average} & \rotatebox{70}{maximum} & \rotatebox{70}{minimum} & \rotatebox{70}{trust} & \rotatebox{70}{publ.\_vote*} & Selected\\
 \midrule
-title      & 0.750 & \textbf{0.875} & 0.750 & & & & & & & & & & 0.875 & & shortest \\
-authors    & & & & 0.917 & 0.917 & 0.917 & & & & & & & \textbf{0.958} & & trust (G $>$ A $>$ D) \\
-publisher  & 0.792 & & 0.833 & & & & & & & & & & \textbf{0.875} & 0.875 & trust (G $>$ D $>$ A) \\
-pub.\ date & & & \textbf{0.958} & & & & 0.917 & 0.958 & & & & & 0.958 & & voting \\
-page count & & & 0.652 & & & & & & 0.652 & 0.696 & 0.522 & \textbf{0.783} & 0.739 & & minimum \\
+title & 0.750 & \textbf{0.875} & 0.750 & & & & & & & & & & 0.875 & & shortest\\
+authors & & & & 0.917 & 0.917 & 0.917 & & & & & & & \textbf{0.958} & & trust (G $>$ A $>$ D)\\
+publisher & 0.792 & & 0.833 & & & & & & & & & & \textbf{0.875} & 0.875 & trust (G $>$ D $>$ A)\\
+pub.\ date & & & \textbf{0.958} & & & & 0.917 & 0.958 & & & & & 0.958 & & voting\\
+page count & & & 0.652 & & & & & & 0.652 & 0.696 & 0.522 & \textbf{0.783} & 0.739 & & minimum\\
 \bottomrule
 \end{tabular}}
 \end{table}
 
-On the test set, tolerant accuracy increased from 0.824 to 0.832, while strict accuracy improved from 0.681 to 0.748. Improvements were particularly notable for \texttt{title} and \texttt{publication\_date}, whereas \texttt{page\_count} remained unchanged and \texttt{authors\_author} and \texttt{publisher} decreased slightly (by one entity each). The custom \texttt{publisher\_vote} achieved the same tolerant development accuracy as \texttt{prefer\_higher\_trust}, but lower strict accuracy (0.458 vs. 0.583), so the simpler function was selected instead.
+\paragraph{Accuracy Comparison across Strategies.} Functions were compared on the development set (24 entities, Table~\ref{tab:grid}) using tolerant accuracy; the best function per attribute was selected (simpler functions preferred in case of ties) and evaluated on the held-out test set (Table~\ref{tab:final}). On the test set, tolerant accuracy increased from 0.824 to 0.832, while strict accuracy improved from 0.681 to 0.748 (PyDI's built-in evaluator, which compares \texttt{authors\_author} differently from our own tolerant comparison, reports 0.824). \texttt{publisher\_vote} reached the same tolerant development accuracy as \texttt{prefer\_higher\_trust}, but lower strict accuracy (0.458 vs.\ 0.583), so the simpler function was selected. Provenance-based functions did not outperform value-only alternatives on the test set (differences of 0--0.08, at most two entities); the lower \texttt{publisher} accuracy suggests the source order may not generalise well.
 
-\begin{table}[h]
-\caption{Tolerant accuracy of the baseline (longest string, union, median) and the final strategy on the dev and the test part of the evaluation set. G = Goodreads, A = Amazon, D = DBpedia. Overall is weighted by the number of values (119).}
-\label{tab:cr-final}
-\centering
-\footnotesize
+\begin{table}[!htb]
+\centering\footnotesize
+\caption{Source reliability on dev (share of correct values per source, tolerant; bold = most reliable) and tolerant accuracy of baseline (longest string, union, median) and final strategy. Trust orders: first of the best orders in Table~\ref{tab:grid}. G/A/D = Goodreads/Amazon/DBpedia.}
+\label{tab:final}
 \setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}llcccc@{}}
+\begin{tabular}{lccclcccc}
 \toprule
- & & \multicolumn{2}{c}{Dev} & \multicolumn{2}{c}{Test} \\
-\cmidrule(lr){3-4}\cmidrule(lr){5-6}
-Attribute & Selected function & Base. & Final & Base. & Final \\
+ & \multicolumn{3}{c}{Reliability} & & \multicolumn{2}{c}{Dev} & \multicolumn{2}{c}{Test}\\
+\cmidrule(lr){2-4}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+Attribute & G & A & D & Selected function & Base. & Final & Base. & Final\\
 \midrule
-title            & shortest string        & 0.750 & 0.875 & 0.875 & 0.958 \\
-authors          & trust (G $>$ A $>$ D)  & 0.917 & 0.958 & 0.958 & 0.917 \\
-publisher        & trust (G $>$ D $>$ A)  & 0.792 & 0.875 & 0.667 & 0.625 \\
-pub.\ date       & voting                 & 0.917 & 0.958 & 0.958 & 1.000 \\
-page count       & minimum                & 0.652 & 0.783 & 0.652 & 0.652 \\
+title & 0.71 & \textbf{0.90} & 0.89 & shortest string & 0.750 & 0.875 & 0.875 & 0.958\\
+authors & \textbf{0.95} & 0.90 & \textbf{0.95} & trust (G $>$ A $>$ D) & 0.917 & 0.958 & 0.958 & 0.917\\
+publisher & \textbf{0.85} & 0.80 & 0.84 & trust (G $>$ D $>$ A) & 0.792 & 0.875 & 0.667 & 0.625\\
+pub.\ date & \textbf{1.00} & \textbf{1.00} & 0.94 & voting & 0.917 & 0.958 & 0.958 & 1.000\\
+page count & 0.70 & 0.25 & \textbf{0.81} & minimum & 0.652 & 0.783 & 0.652 & 0.652\\
 \midrule
-\textbf{Overall} &                        & 0.807 & 0.891 & 0.824 & 0.832 \\
+Overall & & & & & 0.807 & 0.891 & 0.824 & 0.832\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Provenance-based functions did not outperform value-only alternatives on the test set; however, the differences were small (0--0.08, corresponding to at most two entities) and should be interpreted cautiously given the small test set. The lower publisher accuracy on the test set also suggests that the source order selected on the development set may not generalise well. Finally, page count is limited by the input data: for 12 of the 46 values, the ground-truth value is absent from all sources, limiting the maximum achievable accuracy for this attribute to 0.739.
-
-\subsection{Error Analysis and Pipeline Summary}
-% An analysis of the errors that remain after applying your best resolution function.
-Across the 238 evaluated values (dev and test combined), 33 errors remained, resulting in a tolerant accuracy of 86.1\%. Since the dev part was used to select the functions, this value is optimistic; the unbiased estimate is the test accuracy of 0.832. Most errors occurred in \texttt{page\_count} (13) and \texttt{publisher} (12), followed by \texttt{title} (4), \texttt{authors\_author} (3), and \texttt{publication\_date} (1). In 17 cases, the correct value was absent from all input sources, making these errors impossible to resolve through extractive fusion alone. This particularly affected page counts, where different editions or counting conventions caused deviations beyond the applied 2\% tolerance. Other cases involved publisher imprints being represented by their parent publishers, which would require external mappings to resolve reliably. In one further case, no source provides a value at all (\texttt{publication\_date}). Together with one of the two suspected identity-resolution errors discussed below (\texttt{title}), these are the 19 values without a correct candidate in any record of their group (Sect.~\ref{sec:evalset}).
-
-Of the remaining errors, 13 resulted from selecting an incorrect value. Several could potentially be addressed through improved normalization, for example by handling initials and imprint-related terms in publisher names or removing subtitles from titles where appropriate. Others would require attribute-specific strategies: using the more reliable source for page counts or combining author lists in cases where one source provides only a subset. However, such rules involve trade-offs and may introduce new errors. Additionally, two cases were suspected identity-resolution errors. An ISBN consistency check could have prevented one incorrect match, while the other involved records with different language versions of a title and would require a clearer definition of edition-level identity.
-
-Overall, the analysis shows that some errors could be reduced through improved normalization, source selection, and identity resolution, whereas errors caused by missing or incompatible source values cannot be fully addressed by the fusion strategy. These findings should be interpreted cautiously given the small evaluation set, where individual cases have a considerable impact on accuracy.
+\subsection{Error Analysis}
+Across the 238 evaluated values, 33 errors remained (tolerant accuracy 86.1\,\%; optimistic, as the dev part was used for selection -- the unbiased estimate is the test accuracy of 0.832; \texttt{page\_count} 13, \texttt{publisher} 12). In 17 cases, the correct value was absent from all input sources, making these errors impossible to resolve through extractive fusion alone; this particularly affected page counts (12 of 46 values, maximum accuracy 0.739), where different editions or counting conventions caused deviations beyond the 2\,\% tolerance, and publisher imprints represented by their parent publishers. In one further case, no source provides a value (\texttt{publication\_date}). Two cases were suspected identity-resolution errors: an ISBN consistency check could have prevented one, the other involved different language versions of a title. Together with the latter, these are the 19 values without a correct candidate (Sect.~\ref{sec:eval}). In the remaining 13 cases (\texttt{publisher} 8, \texttt{authors\_author} 3, \texttt{title} 1, \texttt{page\_count} 1), an incorrect value was selected although the correct one was available. Some could be addressed by improved normalization (publisher initials and imprints, title subtitles), but such rules may introduce new errors. Given the small evaluation set, individual cases have a considerable impact on accuracy.
 
 \section{Conclusion}
 We integrated 151,748 book records from Goodreads, DBpedia and Amazon into a
