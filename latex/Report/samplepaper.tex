@@ -629,30 +629,24 @@ Across the 238 evaluated values, 33 errors remained (tolerant accuracy 86.1\,\%;
 
 \section{Conclusion}
 We integrated 151,748 book records from Goodreads, DBpedia and Amazon into a
-common edition-level schema and fused them into 138,922 records. Schema mapping
-with MapForce produced typed, list-based XML for all three sources; most
-cleaning problems came from heterogeneous date formats, list encodings and a
-few invalid numbers. In identity resolution, learning-based matchers clearly
-outperformed rule-based ones, reaching a test F1 of 0.851 for
-Goodreads--Amazon but only 0.737 and 0.750 for the DBpedia pairs, because
-DBpedia describes works through their first edition and often lacks format and
-page count. Data fusion raised the density from 0.492 to 0.776 and reached a
-tolerant test accuracy of 0.832, with attribute-specific functions rather than
-one global source ranking.
+common edition-level schema using MapForce and fused them into 138,922
+records. Compared with the largest input dataset (DBpedia, 59,270 records),
+this adds 79,652 entities (+134.4\,\%). The density increased from 0.492 to
+0.776 (+0.284). The final dataset achieved an overall tolerant accuracy of
+0.832 (strict: 0.748) on the evaluation set.
 
-The central challenge throughout was the entity definition: different editions
-of the same work share title and author, so every phase depended on
-edition-level attributes such as date, publisher, format and page count that
-are often missing or imprecise. Several limitations remain: dates completed to
-1~January, labels derived from noisy ISBNs, and a small evaluation set for
-fusion, in which single cases change the accuracy noticeably. Validating each
-output against its source proved essential, as it revealed problems such as a
-spreadsheet-altered input file only late in the project.
+Learning-based identity resolution outperformed rule-based matching (test F1:
+0.851 for Goodreads--Amazon, 0.737 and 0.750 for the DBpedia pairs), partly
+because DBpedia often describes works through their first edition. Attribute-
+specific fusion functions addressed conflicts in the 91.2\,\% of merged
+groups that contained at least one conflict.
 
-Future work could add a fallback to the DBpedia \texttt{year} property, more
-corner cases in the training data, an edition-aware treatment of DBpedia
-records, and a larger evaluation set to make the fusion results more reliable.
-
+The main challenge was identifying editions, as different editions share
+titles and authors, while edition-level attributes are often missing or
+imprecise. Limitations include incomplete dates, noisy ISBN labels and a
+small fusion evaluation set. Future work could improve DBpedia matching
+using its \texttt{year} property, include more corner cases in the training
+data and expand the evaluation set.
 % \bibliographystyle{splncs04}
 % \bibliography{references}
 \end{document}
