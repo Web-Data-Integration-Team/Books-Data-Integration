@@ -541,8 +541,8 @@ In the final phase, the book records from the three datasets are integrated in P
 Attribute & Goodreads & Amazon & DBpedia & Fused & Identical & Tolerant\\
 \midrule
 title & 1.000 & 1.000 & 1.000 & 1.000 & 0.449 & 0.464\\
-publisher & 0.930 & 0.953 & 0.795 & 0.887 & 0.432 & 0.604\\
-publication\_date & 0.904 & 0.951 & 0.802 & 0.883 & 0.461 & 0.808\\
+publisher & 0.930 & 0.953 & 0.795 & 0.887 & 0.432 & 0.606\\
+publication\_date & 0.904 & 0.951 & 0.802 & 0.883 & 0.808 & 0.808\\
 format & 0.972 & 0.916 & 0.000 & 0.601 & 0.895 & 0.895\\
 language & 0.927 & 0.990 & 0.796 & 0.894 & 0.945 & 0.945\\
 authors\_author & 1.000 & 1.000 & 0.909 & 0.963 & 0.784 & 0.823\\
@@ -551,12 +551,12 @@ rating & 1.000 & 1.000 & 0.000 & 0.635 & 0.625 & 0.625\\
 ratings\_count & 1.000 & 1.000 & 0.000 & 0.635 & 0.624 & 0.624\\
 price & 0.726 & 0.882 & 0.000 & 0.506 & 0.734 & 0.734\\
 \midrule
-Mean & 0.941 & 0.940 & 0.492 & 0.776 & 0.636 & 0.707\\
+Mean & 0.941 & 0.940 & 0.492 & 0.776 & 0.671 & 0.707\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\paragraph{Consistency.} Consistency was measured in two variants (Table~\ref{tab:dens}). Identical consistency requires exact value matches, while for the tolerant measure, textual values were considered equal at a word-level Jaccard similarity of $\geq 0.8$ after normalization, page counts with a tolerance of 2\,\% and publication dates only by year. Publisher names were stripped of generic terms and legal forms, while \texttt{rating}, \texttt{ratings\_count}, and \texttt{price} still required exact equality. \texttt{format}, \texttt{language}, \texttt{authors\_author}, and \texttt{price} are already highly consistent, whereas \texttt{page\_count}, \texttt{title}, and \texttt{publisher} show data conflicts and potential for conflict resolution. \texttt{publisher} and \texttt{publication\_date} conflicts largely disappear under the tolerant measure (different notations). Overall, 91.2\,\% of the 11{,}393 merged groups contained at least one conflict across the ten attributes (2.93 on average), so conflict resolution is relevant for nearly all merged groups.
+\paragraph{Consistency.} Consistency was measured in two variants (Table~\ref{tab:dens}). Identical consistency requires exact value matches, while for the tolerant measure, textual values were considered equal at a word-level Jaccard similarity of $\geq 0.8$ after normalization, page counts with a tolerance of 2\,\% and publication dates only by year. Publisher names were stripped of generic terms and legal forms, while \texttt{rating}, \texttt{ratings\_count}, and \texttt{price} still required exact equality. \texttt{format}, \texttt{language}, \texttt{publication\_date}, and \texttt{authors\_author} are already highly consistent, whereas \texttt{page\_count}, \texttt{title}, and \texttt{publisher} show data conflicts and potential for conflict resolution. \texttt{publisher} conflicts largely disappear under the tolerant measure (different notations), while both measures coincide for \texttt{publication\_date}, as dates were reduced to the year before fusion. Overall, 91.2\,\% of the 11{,}393 merged groups contained at least one conflict across the ten attributes (2.93 on average), so conflict resolution is relevant for nearly all merged groups.
 
 \subsection{Evaluation Set}\label{sec:eval}
 \paragraph{Construction.} The final evaluation set contains 48 entities (238 values) for the attributes \texttt{title}, \texttt{authors\_author}, \texttt{publisher}, \texttt{publication\_date}, and \texttt{page\_count}. Initially, 90 candidate groups (60 + 30) were randomly sampled from the identity resolution output available at that time, requiring at least two conflicting attributes. After removing 11 (affected by the identity resolution re-run or without a matching WorldCat edition), only 48 of the remaining 79 could be verified with at least four attributes (\texttt{page\_count} was available for only 46). Ground-truth values were manually retrieved from \href{https://www.worldcat.org}{WorldCat} via ISBN. We chose WorldCat because, as an independent (external) global catalog of library materials, it provides broad international coverage and reliable edition-level metadata (compared to user-edited platforms). Where an ISBN referred to multiple editions, the edition matching the year and publisher of the evaluation set candidate was selected. The 48 entities were split evenly into a development set for function selection and parameter tuning, and a test set for final evaluation (24 entities, 119 values each).
@@ -587,7 +587,7 @@ page count & & & 0.652 & & & & & & 0.652 & 0.696 & 0.522 & \textbf{0.783} & 0.73
 \end{tabular}}
 \end{table}
 
-\paragraph{Accuracy Comparison across Strategies.} Functions were compared on the development set (24 entities, Table~\ref{tab:grid}) using tolerant accuracy; the best function per attribute was selected (simpler functions preferred in case of ties) and evaluated on the held-out test set (Table~\ref{tab:final}). On the test set, tolerant accuracy increased from 0.824 to 0.832, while strict accuracy improved from 0.681 to 0.748 (PyDI's built-in evaluator, which compares \texttt{authors\_author} differently from our own tolerant comparison, reports 0.824). \texttt{publisher\_vote} reached the same tolerant development accuracy as \texttt{prefer\_higher\_trust}, but lower strict accuracy (0.458 vs.\ 0.583), so the simpler function was selected. Provenance-based functions did not outperform value-only alternatives on the test set (differences of 0--0.08, at most two entities); the lower \texttt{publisher} accuracy suggests the source order may not generalise well.
+\paragraph{Accuracy Comparison across Strategies.} Functions were compared on the development set (24 entities, Table~\ref{tab:grid}) using tolerant accuracy; the best function per attribute was selected (simpler functions preferred in case of ties) and evaluated on the held-out test set (Table~\ref{tab:final}). On the test set, tolerant accuracy increased from 0.824 to 0.832, while strict accuracy improved from 0.681 to 0.748.\texttt{publisher\_vote} reached the same tolerant development accuracy as \texttt{prefer\_higher\_trust}, but lower strict accuracy (0.458 vs.\ 0.583), so the simpler function was selected. Provenance-based functions did not outperform value-only alternatives on the test set (differences of 0--0.08, at most two entities); the lower \texttt{publisher} accuracy suggests the source order may not generalise well.
 
 \begin{table}[!htb]
 \centering\footnotesize
