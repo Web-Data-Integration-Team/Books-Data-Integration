@@ -8,7 +8,13 @@
 \usepackage{threeparttable}
 \usepackage{ragged2e}
 \usepackage{amsmath}
-\usepackage{hyperref}
+\usepackage[hidelinks]{hyperref}
+\usepackage{placeins}
+
+\makeatletter
+\def\l@title#1#2{}
+\def\l@author#1#2{}
+\makeatother
 \setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
 \setlength{\intextsep}{8pt plus 2pt minus 2pt}
 \setlength{\floatsep}{6pt plus 2pt minus 2pt}
@@ -25,21 +31,83 @@
 \maketitle
 
 \begin{abstract}
-% TODO
+We integrate book data from Goodreads (52,478 records), DBpedia (59,270) and
+Amazon (40,000) at the level of the book \emph{edition}. The three sources are
+mapped with Altova MapForce into a common XML schema with 14 attributes.
+Identity resolution with PyDI combines blocking, rule-based and learning-based
+matchers and a global one-to-one assignment; the best matchers reach a test F1
+of 0.851 (Goodreads--Amazon), 0.737 (Goodreads--DBpedia) and 0.750
+(Amazon--DBpedia). The resulting 13,340 correspondences form 11,393 groups,
+which are fused into 138,922 records with attribute-specific conflict
+resolution functions. Fusion raises the density from 0.492 (DBpedia) to 0.776
+and reaches a tolerant accuracy of 0.832 on a manually verified test set. The
+main challenge throughout is telling apart different editions of the same
+work, which share title and author.
 \end{abstract}
+\newpage
+\setcounter{tocdepth}{2}
+\tableofcontents
+\newpage
+\setcounter{page}{1}
+
 
 \section{Introduction and Data}
-% TODO: use case, entity = edition, the three sources, integrated schema (short version of the proposal)
+We integrate book information from three independently maintained sources
+that describe overlapping books with different attribute names, formats and
+levels of detail. One record of the integrated dataset describes one
+\textbf{edition}: a specific publication of a work by a publisher, in a format,
+at a date, with its own page count and ISBN. Goodreads and Amazon list
+editions directly; a DBpedia resource describes a work, but its infobox values
+are those of the first edition, so it is treated as the first edition of its
+work.
 
+The sources are the Goodreads ``Best Books Ever''
+list\footnote{\url{https://doi.org/10.5281/zenodo.4265096}} (CSV, 52,478
+records), all DBpedia resources of type \texttt{dbo:Book} from the public
+SPARQL endpoint\footnote{\url{https://dbpedia.org/sparql}} (XML, 59,270), and
+the 40,000 most-rated editions with an ISBN from the Amazon Reviews 2023
+metadata\footnote{\url{https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023}}
+(CSV), chosen by popularity to match the Goodreads list.
 
+Table~\ref{tab:schema} shows the integrated schema with 14 attributes. The
+representations differ: Amazon titles carry series or edition details in
+brackets, Goodreads stores contributors with their roles in one string, and
+DBpedia dates range from bare years to full dates. Using the ISBN-13 only as an
+evaluation key, 6,087 editions occur in at least two datasets. For 63\% of the
+works that Goodreads and DBpedia share, the two sources list different
+editions, so title and author alone cannot tell editions apart; date,
+publisher, format and page count are needed.
 
+\begin{table}[htbp]
+\centering
+\caption{Integrated schema: attributes, XSD types and source fields
+(GR = Goodreads, DB = DBpedia, AM = Amazon).}
+\label{tab:schema}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}l l >{\RaggedRight\arraybackslash}X@{}}
+\toprule
+\textbf{Attribute} & \textbf{Type} & \textbf{Source fields} \\
+\midrule
+title             & string        & GR title, DB title, AM title \\
+authors           & list (author) & GR author, DB authors, AM authors \\
+genres            & list (genre)  & GR genres, DB genres, AM genres \\
+publication\_date & xs:date       & GR publishDate, DB release\_date, AM publication\_date \\
+publisher         & string        & GR publisher, DB publisher, AM publisher \\
+page\_count       & xs:integer    & GR pages, DB pages, AM pages \\
+language          & string        & GR language, DB language, AM language \\
+format            & string        & GR bookFormat, AM format \\
+edition           & string        & GR edition, AM edition \\
+rating            & xs:decimal    & GR rating, AM average\_rating \\
+ratings\_count    & xs:integer    & GR numRatings, AM ratings\_count \\
+price             & xs:decimal    & GR price, AM price \\
+series            & string        & GR series \\
+awards            & list (award)  & GR awards \\
+\bottomrule
+\end{tabularx}
+\end{table}
 
-
-
-
-
-
-
+\FloatBarrier
 
 
 
@@ -53,21 +121,20 @@ its source (e.g.\ \texttt{goodreads\_id\_1}). The IDs keep each record
 traceable and serve as keys for the correspondences produced during identity
 resolution.
 
-The schema contains 14 attributes. Only \texttt{title} is mandatory, because no
-source covers all attributes; a stricter schema would reject valid records or
-force artificial default values that would distort data fusion. Missing values
-are therefore omitted. The ISBN is not part of the schema because it is not
-used for matching; for the gold standard (Sect.~\ref{sec:gs}) it is taken
-directly from the source files.
+Of the 14 attributes (Table~\ref{tab:schema}), only \texttt{title} is
+mandatory, because no source covers all attributes; a stricter schema would
+reject valid records or force artificial default values that would distort
+data fusion. Missing values are therefore omitted. The ISBN is not part of the
+schema because it is not used for matching; the gold standard
+(Sect.~\ref{sec:gs}) takes it directly from the source files.
 
-We assigned explicit data types: \texttt{page\_count} and
-\texttt{ratings\_count} are \texttt{xs:integer}, \texttt{rating} and
-\texttt{price} are \texttt{xs:decimal}, and \texttt{publication\_date} is
-\texttt{xs:date}. \texttt{authors}, \texttt{genres} and \texttt{awards} are
-nested lists with one child element per value, which enables list-based
-comparators and union-based fusion. Compared with our proposal,
-\texttt{format} and \texttt{edition} were added because they distinguish
-editions of the same work, and the full date is kept instead of only the year.
+Numbers and dates have explicit XSD types (Table~\ref{tab:schema}), so that
+later steps can compare values without additional parsing. \texttt{authors},
+\texttt{genres} and \texttt{awards} are nested lists with one child element per
+value, which enables list-based comparators and union-based fusion. Compared
+with our proposal, \texttt{format} and \texttt{edition} were added because they
+distinguish editions of the same work, and the full date is kept instead of
+only the year.
 
 The \texttt{series} attribute remains in the target schema but is filled
 only from Goodreads, the only source with a dedicated field (23,469
@@ -153,11 +220,10 @@ validated the output against the sources: the Goodreads CSV read by the
 mapping had been re-saved in Excel, which rewrote 381 ambiguous US dates (now
 missing) and 7 titles (e.g.\ ``November 9'' became ``Nov-09''), and a fallback
 to the DBpedia \texttt{year} property would have recovered 4,933 further dates
-(88.6\%). Since identity resolution had already been run and our MapForce
-trial licence had expired, we report both as limitations.
+(88.6\%).
 
 Completing years to 1~January makes dates look more precise than they are: in
-DBpedia, 34,355 of the 34,676 1~January dates are added by us, in Goodreads
+DBpedia, 34,355 of the 34,676 dates on 1~January are added by us, in Goodreads
 4,362 of 5,581. This does not affect identity resolution, which compares only
 the year. In Amazon, 7,022 records (17.6\%) fall on 1~January without any
 completion, which suggests that the source itself uses this default for
@@ -183,7 +249,6 @@ required re-running all later steps, and our MapForce trial licence had
 expired; since few records are affected, we report them as limitations.  All numbers in this section were computed in the notebook
 \texttt{Phase1\_Data\_Checks.ipynb}, which profiles the raw files and compares
 each output file record by record with its source.
-
 
 
 
@@ -663,7 +728,30 @@ Of the remaining errors, 13 resulted from selecting an incorrect value. Several 
 Overall, the analysis shows that some errors could be reduced through improved normalization, source selection, and identity resolution, whereas errors caused by missing or incompatible source values cannot be fully addressed by the fusion strategy. These findings should be interpreted cautiously given the small evaluation set, where individual cases have a considerable impact on accuracy.
 
 \section{Conclusion}
-% TODO
+We integrated 151,748 book records from Goodreads, DBpedia and Amazon into a
+common edition-level schema and fused them into 138,922 records. Schema mapping
+with MapForce produced typed, list-based XML for all three sources; most
+cleaning problems came from heterogeneous date formats, list encodings and a
+few invalid numbers. In identity resolution, learning-based matchers clearly
+outperformed rule-based ones, reaching a test F1 of 0.851 for
+Goodreads--Amazon but only 0.737 and 0.750 for the DBpedia pairs, because
+DBpedia describes works through their first edition and often lacks format and
+page count. Data fusion raised the density from 0.492 to 0.776 and reached a
+tolerant test accuracy of 0.832, with attribute-specific functions rather than
+one global source ranking.
+
+The central challenge throughout was the entity definition: different editions
+of the same work share title and author, so every phase depended on
+edition-level attributes such as date, publisher, format and page count that
+are often missing or imprecise. Several limitations remain: dates completed to
+1~January, labels derived from noisy ISBNs, and a small evaluation set for
+fusion, in which single cases change the accuracy noticeably. Validating each
+output against its source proved essential, as it revealed problems such as a
+spreadsheet-altered input file only late in the project.
+
+Future work could add a fallback to the DBpedia \texttt{year} property, more
+corner cases in the training data, an edition-aware treatment of DBpedia
+records, and a larger evaluation set to make the fusion results more reliable.
 
 % \bibliographystyle{splncs04}
 % \bibliography{references}
