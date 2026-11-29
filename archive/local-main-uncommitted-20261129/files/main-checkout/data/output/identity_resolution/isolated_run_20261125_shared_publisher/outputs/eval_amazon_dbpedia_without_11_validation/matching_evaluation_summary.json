@@ -1,0 +1,14 @@
+{
+  "precision": 0.82,
+  "recall": 0.7192982456140351,
+  "f1": 0.7663551401869159,
+  "accuracy": 0.8743718592964824,
+  "true_positives": 41,
+  "false_positives": 9,
+  "false_negatives": 16,
+  "true_negatives": 133,
+  "threshold_used": 0.0,
+  "total_correspondences": 5530,
+  "filtered_correspondences": 5530,
+  "evaluation_timestamp": "2026-11-25T21:05:03.086330"
+}

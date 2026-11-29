@@ -1,0 +1,3993 @@
+[INFO ] root - Label distribution: 201 positive, 423 negative
+[INFO ] root - Label distribution: 67 positive, 142 negative
+[INFO ] root - Label distribution: 97 positive, 260 negative
+[INFO ] root - Label distribution: 209 positive, 424 negative
+[INFO ] root - Label distribution: 70 positive, 142 negative
+[INFO ] root - Label distribution: 108 positive, 255 negative
+[INFO ] root - Label distribution: 171 positive, 426 negative
+[INFO ] root - Label distribution: 57 positive, 142 negative
+[INFO ] root - Label distribution: 89 positive, 253 negative
+[INFO ] root - Filtered correspondences: 600321 -> 600321 (threshold=0.0)
+[INFO ] root - Greedy matching: 600321 -> 14796 correspondences (29592 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 600321 -> 14796 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 58148 -> 29592 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  45
+[INFO ] root -   True Negatives:  141
+[INFO ] root -   False Positives: 1
+[INFO ] root -   False Negatives: 22
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.890
+[INFO ] root -   Precision: 0.978
+[INFO ] root -   Recall:    0.672
+[INFO ] root -   F1-Score:  0.796
+[INFO ] root - Filtered correspondences: 296762 -> 296762 (threshold=0.0)
+[INFO ] root - Greedy matching: 296762 -> 12498 correspondences (24996 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 296762 -> 12498 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 51302 -> 24996 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  46
+[INFO ] root -   True Negatives:  141
+[INFO ] root -   False Positives: 1
+[INFO ] root -   False Negatives: 21
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.895
+[INFO ] root -   Precision: 0.979
+[INFO ] root -   Recall:    0.687
+[INFO ] root -   F1-Score:  0.807
+[INFO ] root - Filtered correspondences: 112798 -> 112798 (threshold=0.0)
+[INFO ] root - Greedy matching: 112798 -> 8852 correspondences (17704 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 112798 -> 8852 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 37491 -> 17704 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  46
+[INFO ] root -   True Negatives:  141
+[INFO ] root -   False Positives: 1
+[INFO ] root -   False Negatives: 21
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.895
+[INFO ] root -   Precision: 0.979
+[INFO ] root -   Recall:    0.687
+[INFO ] root -   F1-Score:  0.807
+[INFO ] root - Filtered correspondences: 37050 -> 37050 (threshold=0.0)
+[INFO ] root - Greedy matching: 37050 -> 5064 correspondences (10128 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 37050 -> 5064 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 21181 -> 10128 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  46
+[INFO ] root -   True Negatives:  142
+[INFO ] root -   False Positives: 0
+[INFO ] root -   False Negatives: 21
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.900
+[INFO ] root -   Precision: 1.000
+[INFO ] root -   Recall:    0.687
+[INFO ] root -   F1-Score:  0.814
+[INFO ] root - Filtered correspondences: 6155 -> 6155 (threshold=0.0)
+[INFO ] root - Greedy matching: 6155 -> 2570 correspondences (5140 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 6155 -> 2570 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 7158 -> 5140 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  34
+[INFO ] root -   True Negatives:  142
+[INFO ] root -   False Positives: 0
+[INFO ] root -   False Negatives: 33
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.842
+[INFO ] root -   Precision: 1.000
+[INFO ] root -   Recall:    0.507
+[INFO ] root -   F1-Score:  0.673
+[INFO ] root - Filtered correspondences: 595269 -> 595269 (threshold=0.0)
+[INFO ] root - Greedy matching: 595269 -> 14750 correspondences (29500 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 595269 -> 14750 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 57926 -> 29500 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  46
+[INFO ] root -   True Negatives:  140
+[INFO ] root -   False Positives: 2
+[INFO ] root -   False Negatives: 21
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.890
+[INFO ] root -   Precision: 0.958
+[INFO ] root -   Recall:    0.687
+[INFO ] root -   F1-Score:  0.800
+[INFO ] root - Filtered correspondences: 315739 -> 315739 (threshold=0.0)
+[INFO ] root - Greedy matching: 315739 -> 12757 correspondences (25514 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 315739 -> 12757 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 51880 -> 25514 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  46
+[INFO ] root -   True Negatives:  141
+[INFO ] root -   False Positives: 1
+[INFO ] root -   False Negatives: 21
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.895
+[INFO ] root -   Precision: 0.979
+[INFO ] root -   Recall:    0.687
+[INFO ] root -   F1-Score:  0.807
+[INFO ] root - Filtered correspondences: 125527 -> 125527 (threshold=0.0)
+[INFO ] root - Greedy matching: 125527 -> 9577 correspondences (19154 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 125527 -> 9577 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 39420 -> 19154 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  46
+[INFO ] root -   True Negatives:  141
+[INFO ] root -   False Positives: 1
+[INFO ] root -   False Negatives: 21
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.895
+[INFO ] root -   Precision: 0.979
+[INFO ] root -   Recall:    0.687
+[INFO ] root -   F1-Score:  0.807
+[INFO ] root - Filtered correspondences: 39517 -> 39517 (threshold=0.0)
+[INFO ] root - Greedy matching: 39517 -> 5415 correspondences (10830 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 39517 -> 5415 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 22333 -> 10830 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  45
+[INFO ] root -   True Negatives:  142
+[INFO ] root -   False Positives: 0
+[INFO ] root -   False Negatives: 22
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.895
+[INFO ] root -   Precision: 1.000
+[INFO ] root -   Recall:    0.672
+[INFO ] root -   F1-Score:  0.804
+[INFO ] root - Filtered correspondences: 6569 -> 6569 (threshold=0.0)
+[INFO ] root - Greedy matching: 6569 -> 2662 correspondences (5324 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 6569 -> 2662 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 7485 -> 5324 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  38
+[INFO ] root -   True Negatives:  142
+[INFO ] root -   False Positives: 0
+[INFO ] root -   False Negatives: 29
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.861
+[INFO ] root -   Precision: 1.000
+[INFO ] root -   Recall:    0.567
+[INFO ] root -   F1-Score:  0.724
+[INFO ] root - Filtered correspondences: 595269 -> 595269 (threshold=0.0)
+[INFO ] root - Greedy matching: 595269 -> 14750 correspondences (29500 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 595269 -> 14750 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 57926 -> 29500 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  46
+[INFO ] root -   True Negatives:  140
+[INFO ] root -   False Positives: 2
+[INFO ] root -   False Negatives: 21
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.890
+[INFO ] root -   Precision: 0.958
+[INFO ] root -   Recall:    0.687
+[INFO ] root -   F1-Score:  0.800
+[INFO ] root - Filtered correspondences: 315739 -> 315739 (threshold=0.0)
+[INFO ] root - Greedy matching: 315739 -> 12757 correspondences (25514 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 315739 -> 12757 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 51880 -> 25514 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  46
+[INFO ] root -   True Negatives:  141
+[INFO ] root -   False Positives: 1
+[INFO ] root -   False Negatives: 21
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.895
+[INFO ] root -   Precision: 0.979
+[INFO ] root -   Recall:    0.687
+[INFO ] root -   F1-Score:  0.807
+[INFO ] root - Filtered correspondences: 125527 -> 125527 (threshold=0.0)
+[INFO ] root - Greedy matching: 125527 -> 9577 correspondences (19154 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 125527 -> 9577 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 39420 -> 19154 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  46
+[INFO ] root -   True Negatives:  141
+[INFO ] root -   False Positives: 1
+[INFO ] root -   False Negatives: 21
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.895
+[INFO ] root -   Precision: 0.979
+[INFO ] root -   Recall:    0.687
+[INFO ] root -   F1-Score:  0.807
+[INFO ] root - Filtered correspondences: 39517 -> 39517 (threshold=0.0)
+[INFO ] root - Greedy matching: 39517 -> 5415 correspondences (10830 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 39517 -> 5415 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 22333 -> 10830 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  45
+[INFO ] root -   True Negatives:  142
+[INFO ] root -   False Positives: 0
+[INFO ] root -   False Negatives: 22
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.895
+[INFO ] root -   Precision: 1.000
+[INFO ] root -   Recall:    0.672
+[INFO ] root -   F1-Score:  0.804
+[INFO ] root - Filtered correspondences: 6569 -> 6569 (threshold=0.0)
+[INFO ] root - Greedy matching: 6569 -> 2662 correspondences (5324 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 6569 -> 2662 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 7485 -> 5324 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  38
+[INFO ] root -   True Negatives:  142
+[INFO ] root -   False Positives: 0
+[INFO ] root -   False Negatives: 29
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.861
+[INFO ] root -   Precision: 1.000
+[INFO ] root -   Recall:    0.567
+[INFO ] root -   F1-Score:  0.724
+[INFO ] root - Filtered correspondences: 145166 -> 145166 (threshold=0.0)
+[INFO ] root - Greedy matching: 145166 -> 7351 correspondences (14702 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 145166 -> 7351 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 35345 -> 14702 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  26
+[INFO ] root -   True Negatives:  142
+[INFO ] root -   False Positives: 0
+[INFO ] root -   False Negatives: 41
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.804
+[INFO ] root -   Precision: 1.000
+[INFO ] root -   Recall:    0.388
+[INFO ] root -   F1-Score:  0.559
+[INFO ] root - Filtered correspondences: 109082 -> 109082 (threshold=0.0)
+[INFO ] root - Greedy matching: 109082 -> 6761 correspondences (13522 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 109082 -> 6761 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 30698 -> 13522 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  29
+[INFO ] root -   True Negatives:  141
+[INFO ] root -   False Positives: 1
+[INFO ] root -   False Negatives: 38
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.813
+[INFO ] root -   Precision: 0.967
+[INFO ] root -   Recall:    0.433
+[INFO ] root -   F1-Score:  0.598
+[INFO ] root - Filtered correspondences: 91162 -> 91162 (threshold=0.0)
+[INFO ] root - Greedy matching: 91162 -> 6258 correspondences (12516 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 91162 -> 6258 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 28392 -> 12516 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  27
+[INFO ] root -   True Negatives:  141
+[INFO ] root -   False Positives: 1
+[INFO ] root -   False Negatives: 40
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.804
+[INFO ] root -   Precision: 0.964
+[INFO ] root -   Recall:    0.403
+[INFO ] root -   F1-Score:  0.568
+[INFO ] root - Filtered correspondences: 63348 -> 63348 (threshold=0.0)
+[INFO ] root - Greedy matching: 63348 -> 5508 correspondences (11016 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 63348 -> 5508 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 24925 -> 11016 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  26
+[INFO ] root -   True Negatives:  142
+[INFO ] root -   False Positives: 0
+[INFO ] root -   False Negatives: 41
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.804
+[INFO ] root -   Precision: 1.000
+[INFO ] root -   Recall:    0.388
+[INFO ] root -   F1-Score:  0.559
+[INFO ] root - Filtered correspondences: 37357 -> 37357 (threshold=0.0)
+[INFO ] root - Greedy matching: 37357 -> 4536 correspondences (9072 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 37357 -> 4536 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 19799 -> 9072 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  25
+[INFO ] root -   True Negatives:  142
+[INFO ] root -   False Positives: 0
+[INFO ] root -   False Negatives: 42
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.799
+[INFO ] root -   Precision: 1.000
+[INFO ] root -   Recall:    0.373
+[INFO ] root -   F1-Score:  0.543
+[INFO ] root - Filtered correspondences: 195229 -> 195229 (threshold=0.0)
+[INFO ] root - Greedy matching: 195229 -> 18765 correspondences (37530 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 195229 -> 18765 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 58169 -> 37530 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  62
+[INFO ] root -   True Negatives:  95
+[INFO ] root -   False Positives: 47
+[INFO ] root -   False Negatives: 8
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.741
+[INFO ] root -   Precision: 0.569
+[INFO ] root -   Recall:    0.886
+[INFO ] root -   F1-Score:  0.693
+[INFO ] root - Filtered correspondences: 87359 -> 87359 (threshold=0.0)
+[INFO ] root - Greedy matching: 87359 -> 14400 correspondences (28800 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 87359 -> 14400 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 44461 -> 28800 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  62
+[INFO ] root -   True Negatives:  98
+[INFO ] root -   False Positives: 44
+[INFO ] root -   False Negatives: 8
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.755
+[INFO ] root -   Precision: 0.585
+[INFO ] root -   Recall:    0.886
+[INFO ] root -   F1-Score:  0.705
+[INFO ] root - Filtered correspondences: 33075 -> 33075 (threshold=0.0)
+[INFO ] root - Greedy matching: 33075 -> 9483 correspondences (18966 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 33075 -> 9483 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 26728 -> 18966 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  59
+[INFO ] root -   True Negatives:  110
+[INFO ] root -   False Positives: 32
+[INFO ] root -   False Negatives: 11
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.797
+[INFO ] root -   Precision: 0.648
+[INFO ] root -   Recall:    0.843
+[INFO ] root -   F1-Score:  0.733
+[INFO ] root - Filtered correspondences: 11657 -> 11657 (threshold=0.0)
+[INFO ] root - Greedy matching: 11657 -> 5504 correspondences (11008 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 11657 -> 5504 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 13268 -> 11008 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  45
+[INFO ] root -   True Negatives:  124
+[INFO ] root -   False Positives: 18
+[INFO ] root -   False Negatives: 25
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.797
+[INFO ] root -   Precision: 0.714
+[INFO ] root -   Recall:    0.643
+[INFO ] root -   F1-Score:  0.677
+[INFO ] root - Filtered correspondences: 3133 -> 3133 (threshold=0.0)
+[INFO ] root - Greedy matching: 3133 -> 2755 correspondences (5510 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 3133 -> 2755 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 5707 -> 5510 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  22
+[INFO ] root -   True Negatives:  128
+[INFO ] root -   False Positives: 14
+[INFO ] root -   False Negatives: 48
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.708
+[INFO ] root -   Precision: 0.611
+[INFO ] root -   Recall:    0.314
+[INFO ] root -   F1-Score:  0.415
+[INFO ] root - Filtered correspondences: 204474 -> 204474 (threshold=0.0)
+[INFO ] root - Greedy matching: 204474 -> 18712 correspondences (37424 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 204474 -> 18712 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 58188 -> 37424 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  61
+[INFO ] root -   True Negatives:  98
+[INFO ] root -   False Positives: 44
+[INFO ] root -   False Negatives: 9
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.750
+[INFO ] root -   Precision: 0.581
+[INFO ] root -   Recall:    0.871
+[INFO ] root -   F1-Score:  0.697
+[INFO ] root - Filtered correspondences: 101927 -> 101927 (threshold=0.0)
+[INFO ] root - Greedy matching: 101927 -> 15404 correspondences (30808 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 101927 -> 15404 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 47005 -> 30808 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  61
+[INFO ] root -   True Negatives:  100
+[INFO ] root -   False Positives: 42
+[INFO ] root -   False Negatives: 9
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.759
+[INFO ] root -   Precision: 0.592
+[INFO ] root -   Recall:    0.871
+[INFO ] root -   F1-Score:  0.705
+[INFO ] root - Filtered correspondences: 36693 -> 36693 (threshold=0.0)
+[INFO ] root - Greedy matching: 36693 -> 10163 correspondences (20326 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 36693 -> 10163 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 28762 -> 20326 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  59
+[INFO ] root -   True Negatives:  109
+[INFO ] root -   False Positives: 33
+[INFO ] root -   False Negatives: 11
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.792
+[INFO ] root -   Precision: 0.641
+[INFO ] root -   Recall:    0.843
+[INFO ] root -   F1-Score:  0.728
+[INFO ] root - Filtered correspondences: 13156 -> 13156 (threshold=0.0)
+[INFO ] root - Greedy matching: 13156 -> 6111 correspondences (12222 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 13156 -> 6111 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 15031 -> 12222 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  49
+[INFO ] root -   True Negatives:  124
+[INFO ] root -   False Positives: 18
+[INFO ] root -   False Negatives: 21
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.816
+[INFO ] root -   Precision: 0.731
+[INFO ] root -   Recall:    0.700
+[INFO ] root -   F1-Score:  0.715
+[INFO ] root - Filtered correspondences: 3329 -> 3329 (threshold=0.0)
+[INFO ] root - Greedy matching: 3329 -> 2834 correspondences (5668 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 3329 -> 2834 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 5919 -> 5668 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  24
+[INFO ] root -   True Negatives:  128
+[INFO ] root -   False Positives: 14
+[INFO ] root -   False Negatives: 46
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.717
+[INFO ] root -   Precision: 0.632
+[INFO ] root -   Recall:    0.343
+[INFO ] root -   F1-Score:  0.444
+[INFO ] root - Filtered correspondences: 178757 -> 178757 (threshold=0.0)
+[INFO ] root - Greedy matching: 178757 -> 17583 correspondences (35166 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 178757 -> 17583 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 55649 -> 35166 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  59
+[INFO ] root -   True Negatives:  106
+[INFO ] root -   False Positives: 36
+[INFO ] root -   False Negatives: 11
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.778
+[INFO ] root -   Precision: 0.621
+[INFO ] root -   Recall:    0.843
+[INFO ] root -   F1-Score:  0.715
+[INFO ] root - Filtered correspondences: 83403 -> 83403 (threshold=0.0)
+[INFO ] root - Greedy matching: 83403 -> 13747 correspondences (27494 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 83403 -> 13747 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 43195 -> 27494 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  58
+[INFO ] root -   True Negatives:  110
+[INFO ] root -   False Positives: 32
+[INFO ] root -   False Negatives: 12
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.792
+[INFO ] root -   Precision: 0.644
+[INFO ] root -   Recall:    0.829
+[INFO ] root -   F1-Score:  0.725
+[INFO ] root - Filtered correspondences: 34094 -> 34094 (threshold=0.0)
+[INFO ] root - Greedy matching: 34094 -> 8987 correspondences (17974 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 34094 -> 8987 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 26387 -> 17974 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  50
+[INFO ] root -   True Negatives:  115
+[INFO ] root -   False Positives: 27
+[INFO ] root -   False Negatives: 20
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.778
+[INFO ] root -   Precision: 0.649
+[INFO ] root -   Recall:    0.714
+[INFO ] root -   F1-Score:  0.680
+[INFO ] root - Filtered correspondences: 13791 -> 13791 (threshold=0.0)
+[INFO ] root - Greedy matching: 13791 -> 5643 correspondences (11286 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 13791 -> 5643 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 14476 -> 11286 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  41
+[INFO ] root -   True Negatives:  127
+[INFO ] root -   False Positives: 15
+[INFO ] root -   False Negatives: 29
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.792
+[INFO ] root -   Precision: 0.732
+[INFO ] root -   Recall:    0.586
+[INFO ] root -   F1-Score:  0.651
+[INFO ] root - Filtered correspondences: 3559 -> 3559 (threshold=0.0)
+[INFO ] root - Greedy matching: 3559 -> 2851 correspondences (5702 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 3559 -> 2851 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 6027 -> 5702 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  21
+[INFO ] root -   True Negatives:  129
+[INFO ] root -   False Positives: 13
+[INFO ] root -   False Negatives: 49
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.708
+[INFO ] root -   Precision: 0.618
+[INFO ] root -   Recall:    0.300
+[INFO ] root -   F1-Score:  0.404
+[INFO ] root - Filtered correspondences: 92202 -> 92202 (threshold=0.0)
+[INFO ] root - Greedy matching: 92202 -> 11042 correspondences (22084 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 92202 -> 11042 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 40868 -> 22084 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  45
+[INFO ] root -   True Negatives:  126
+[INFO ] root -   False Positives: 16
+[INFO ] root -   False Negatives: 25
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.807
+[INFO ] root -   Precision: 0.738
+[INFO ] root -   Recall:    0.643
+[INFO ] root -   F1-Score:  0.687
+[INFO ] root - Filtered correspondences: 58645 -> 58645 (threshold=0.0)
+[INFO ] root - Greedy matching: 58645 -> 9126 correspondences (18252 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 58645 -> 9126 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 31335 -> 18252 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  39
+[INFO ] root -   True Negatives:  126
+[INFO ] root -   False Positives: 16
+[INFO ] root -   False Negatives: 31
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.778
+[INFO ] root -   Precision: 0.709
+[INFO ] root -   Recall:    0.557
+[INFO ] root -   F1-Score:  0.624
+[INFO ] root - Filtered correspondences: 36104 -> 36104 (threshold=0.0)
+[INFO ] root - Greedy matching: 36104 -> 7231 correspondences (14462 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 36104 -> 7231 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 23494 -> 14462 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  33
+[INFO ] root -   True Negatives:  128
+[INFO ] root -   False Positives: 14
+[INFO ] root -   False Negatives: 37
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.759
+[INFO ] root -   Precision: 0.702
+[INFO ] root -   Recall:    0.471
+[INFO ] root -   F1-Score:  0.564
+[INFO ] root - Filtered correspondences: 22823 -> 22823 (threshold=0.0)
+[INFO ] root - Greedy matching: 22823 -> 5961 correspondences (11922 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 22823 -> 5961 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 18073 -> 11922 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  22
+[INFO ] root -   True Negatives:  128
+[INFO ] root -   False Positives: 14
+[INFO ] root -   False Negatives: 48
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.708
+[INFO ] root -   Precision: 0.611
+[INFO ] root -   Recall:    0.314
+[INFO ] root -   F1-Score:  0.415
+[INFO ] root - Filtered correspondences: 10958 -> 10958 (threshold=0.0)
+[INFO ] root - Greedy matching: 10958 -> 4524 correspondences (9048 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 10958 -> 4524 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 11783 -> 9048 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  21
+[INFO ] root -   True Negatives:  128
+[INFO ] root -   False Positives: 14
+[INFO ] root -   False Negatives: 49
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.703
+[INFO ] root -   Precision: 0.600
+[INFO ] root -   Recall:    0.300
+[INFO ] root -   F1-Score:  0.400
+[INFO ] root - Filtered correspondences: 244976 -> 244976 (threshold=0.0)
+[INFO ] root - Greedy matching: 244976 -> 8998 correspondences (17996 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 244976 -> 8998 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 46042 -> 17996 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  27
+[INFO ] root -   True Negatives:  132
+[INFO ] root -   False Positives: 10
+[INFO ] root -   False Negatives: 30
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.799
+[INFO ] root -   Precision: 0.730
+[INFO ] root -   Recall:    0.474
+[INFO ] root -   F1-Score:  0.574
+[INFO ] root - Filtered correspondences: 109358 -> 109358 (threshold=0.0)
+[INFO ] root - Greedy matching: 109358 -> 5915 correspondences (11830 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 109358 -> 5915 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 34466 -> 11830 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  26
+[INFO ] root -   True Negatives:  130
+[INFO ] root -   False Positives: 12
+[INFO ] root -   False Negatives: 31
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.784
+[INFO ] root -   Precision: 0.684
+[INFO ] root -   Recall:    0.456
+[INFO ] root -   F1-Score:  0.547
+[INFO ] root - Filtered correspondences: 42061 -> 42061 (threshold=0.0)
+[INFO ] root - Greedy matching: 42061 -> 4036 correspondences (8072 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 42061 -> 4036 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 20206 -> 8072 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  26
+[INFO ] root -   True Negatives:  132
+[INFO ] root -   False Positives: 10
+[INFO ] root -   False Negatives: 31
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.794
+[INFO ] root -   Precision: 0.722
+[INFO ] root -   Recall:    0.456
+[INFO ] root -   F1-Score:  0.559
+[INFO ] root - Filtered correspondences: 10201 -> 10201 (threshold=0.0)
+[INFO ] root - Greedy matching: 10201 -> 2479 correspondences (4958 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 10201 -> 2479 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 9258 -> 4958 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  25
+[INFO ] root -   True Negatives:  132
+[INFO ] root -   False Positives: 10
+[INFO ] root -   False Negatives: 32
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.789
+[INFO ] root -   Precision: 0.714
+[INFO ] root -   Recall:    0.439
+[INFO ] root -   F1-Score:  0.543
+[INFO ] root - Filtered correspondences: 4187 -> 4187 (threshold=0.0)
+[INFO ] root - Greedy matching: 4187 -> 1612 correspondences (3224 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 4187 -> 1612 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 5501 -> 3224 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  17
+[INFO ] root -   True Negatives:  133
+[INFO ] root -   False Positives: 9
+[INFO ] root -   False Negatives: 40
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.754
+[INFO ] root -   Precision: 0.654
+[INFO ] root -   Recall:    0.298
+[INFO ] root -   F1-Score:  0.410
+[INFO ] root - Filtered correspondences: 258636 -> 258636 (threshold=0.0)
+[INFO ] root - Greedy matching: 258636 -> 9456 correspondences (18912 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 258636 -> 9456 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 48497 -> 18912 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  29
+[INFO ] root -   True Negatives:  128
+[INFO ] root -   False Positives: 14
+[INFO ] root -   False Negatives: 28
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.789
+[INFO ] root -   Precision: 0.674
+[INFO ] root -   Recall:    0.509
+[INFO ] root -   F1-Score:  0.580
+[INFO ] root - Filtered correspondences: 120334 -> 120334 (threshold=0.0)
+[INFO ] root - Greedy matching: 120334 -> 6042 correspondences (12084 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 120334 -> 6042 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 36674 -> 12084 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  30
+[INFO ] root -   True Negatives:  131
+[INFO ] root -   False Positives: 11
+[INFO ] root -   False Negatives: 27
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.809
+[INFO ] root -   Precision: 0.732
+[INFO ] root -   Recall:    0.526
+[INFO ] root -   F1-Score:  0.612
+[INFO ] root - Filtered correspondences: 39409 -> 39409 (threshold=0.0)
+[INFO ] root - Greedy matching: 39409 -> 3854 correspondences (7708 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 39409 -> 3854 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 20509 -> 7708 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  28
+[INFO ] root -   True Negatives:  129
+[INFO ] root -   False Positives: 13
+[INFO ] root -   False Negatives: 29
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.789
+[INFO ] root -   Precision: 0.683
+[INFO ] root -   Recall:    0.491
+[INFO ] root -   F1-Score:  0.571
+[INFO ] root - Filtered correspondences: 10030 -> 10030 (threshold=0.0)
+[INFO ] root - Greedy matching: 10030 -> 2567 correspondences (5134 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 10030 -> 2567 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 10346 -> 5134 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  24
+[INFO ] root -   True Negatives:  133
+[INFO ] root -   False Positives: 9
+[INFO ] root -   False Negatives: 33
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.789
+[INFO ] root -   Precision: 0.727
+[INFO ] root -   Recall:    0.421
+[INFO ] root -   F1-Score:  0.533
+[INFO ] root - Filtered correspondences: 4476 -> 4476 (threshold=0.0)
+[INFO ] root - Greedy matching: 4476 -> 1675 correspondences (3350 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 4476 -> 1675 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 5815 -> 3350 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  19
+[INFO ] root -   True Negatives:  132
+[INFO ] root -   False Positives: 10
+[INFO ] root -   False Negatives: 38
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.759
+[INFO ] root -   Precision: 0.655
+[INFO ] root -   Recall:    0.333
+[INFO ] root -   F1-Score:  0.442
+[INFO ] root - Filtered correspondences: 258636 -> 258636 (threshold=0.0)
+[INFO ] root - Greedy matching: 258636 -> 9456 correspondences (18912 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 258636 -> 9456 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 48497 -> 18912 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  29
+[INFO ] root -   True Negatives:  128
+[INFO ] root -   False Positives: 14
+[INFO ] root -   False Negatives: 28
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.789
+[INFO ] root -   Precision: 0.674
+[INFO ] root -   Recall:    0.509
+[INFO ] root -   F1-Score:  0.580
+[INFO ] root - Filtered correspondences: 120334 -> 120334 (threshold=0.0)
+[INFO ] root - Greedy matching: 120334 -> 6042 correspondences (12084 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 120334 -> 6042 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 36674 -> 12084 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  30
+[INFO ] root -   True Negatives:  131
+[INFO ] root -   False Positives: 11
+[INFO ] root -   False Negatives: 27
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.809
+[INFO ] root -   Precision: 0.732
+[INFO ] root -   Recall:    0.526
+[INFO ] root -   F1-Score:  0.612
+[INFO ] root - Filtered correspondences: 39409 -> 39409 (threshold=0.0)
+[INFO ] root - Greedy matching: 39409 -> 3854 correspondences (7708 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 39409 -> 3854 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 20509 -> 7708 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  28
+[INFO ] root -   True Negatives:  129
+[INFO ] root -   False Positives: 13
+[INFO ] root -   False Negatives: 29
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.789
+[INFO ] root -   Precision: 0.683
+[INFO ] root -   Recall:    0.491
+[INFO ] root -   F1-Score:  0.571
+[INFO ] root - Filtered correspondences: 10030 -> 10030 (threshold=0.0)
+[INFO ] root - Greedy matching: 10030 -> 2567 correspondences (5134 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 10030 -> 2567 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 10346 -> 5134 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  24
+[INFO ] root -   True Negatives:  133
+[INFO ] root -   False Positives: 9
+[INFO ] root -   False Negatives: 33
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.789
+[INFO ] root -   Precision: 0.727
+[INFO ] root -   Recall:    0.421
+[INFO ] root -   F1-Score:  0.533
+[INFO ] root - Filtered correspondences: 4476 -> 4476 (threshold=0.0)
+[INFO ] root - Greedy matching: 4476 -> 1675 correspondences (3350 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 4476 -> 1675 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 5815 -> 3350 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  19
+[INFO ] root -   True Negatives:  132
+[INFO ] root -   False Positives: 10
+[INFO ] root -   False Negatives: 38
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.759
+[INFO ] root -   Precision: 0.655
+[INFO ] root -   Recall:    0.333
+[INFO ] root -   F1-Score:  0.442
+[INFO ] root - Filtered correspondences: 136195 -> 136195 (threshold=0.0)
+[INFO ] root - Greedy matching: 136195 -> 6209 correspondences (12418 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 136195 -> 6209 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 33909 -> 12418 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  23
+[INFO ] root -   True Negatives:  134
+[INFO ] root -   False Positives: 8
+[INFO ] root -   False Negatives: 34
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.789
+[INFO ] root -   Precision: 0.742
+[INFO ] root -   Recall:    0.404
+[INFO ] root -   F1-Score:  0.523
+[INFO ] root - Filtered correspondences: 85900 -> 85900 (threshold=0.0)
+[INFO ] root - Greedy matching: 85900 -> 4965 correspondences (9930 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 85900 -> 4965 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 24414 -> 9930 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  22
+[INFO ] root -   True Negatives:  135
+[INFO ] root -   False Positives: 7
+[INFO ] root -   False Negatives: 35
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.789
+[INFO ] root -   Precision: 0.759
+[INFO ] root -   Recall:    0.386
+[INFO ] root -   F1-Score:  0.512
+[INFO ] root - Filtered correspondences: 52002 -> 52002 (threshold=0.0)
+[INFO ] root - Greedy matching: 52002 -> 3816 correspondences (7632 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 52002 -> 3816 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 17454 -> 7632 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  20
+[INFO ] root -   True Negatives:  133
+[INFO ] root -   False Positives: 9
+[INFO ] root -   False Negatives: 37
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.769
+[INFO ] root -   Precision: 0.690
+[INFO ] root -   Recall:    0.351
+[INFO ] root -   F1-Score:  0.465
+[INFO ] root - Filtered correspondences: 32830 -> 32830 (threshold=0.0)
+[INFO ] root - Greedy matching: 32830 -> 3228 correspondences (6456 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 32830 -> 3228 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 13917 -> 6456 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  16
+[INFO ] root -   True Negatives:  134
+[INFO ] root -   False Positives: 8
+[INFO ] root -   False Negatives: 41
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.754
+[INFO ] root -   Precision: 0.667
+[INFO ] root -   Recall:    0.281
+[INFO ] root -   F1-Score:  0.395
+[INFO ] root - Filtered correspondences: 16714 -> 16714 (threshold=0.0)
+[INFO ] root - Greedy matching: 16714 -> 2666 correspondences (5332 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 16714 -> 2666 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 10125 -> 5332 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  13
+[INFO ] root -   True Negatives:  134
+[INFO ] root -   False Positives: 8
+[INFO ] root -   False Negatives: 44
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.739
+[INFO ] root -   Precision: 0.619
+[INFO ] root -   Recall:    0.228
+[INFO ] root -   F1-Score:  0.333
+[INFO ] root - Filtered correspondences: 35845 -> 35845 (threshold=0.0)
+[INFO ] root - Greedy matching: 35845 -> 3798 correspondences (7596 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 35845 -> 3798 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 26779 -> 7596 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  45
+[INFO ] root -   True Negatives:  139
+[INFO ] root -   False Positives: 3
+[INFO ] root -   False Negatives: 22
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.880
+[INFO ] root -   Precision: 0.938
+[INFO ] root -   Recall:    0.672
+[INFO ] root -   F1-Score:  0.783
+[INFO ] root - Filtered correspondences: 28921 -> 28921 (threshold=0.0)
+[INFO ] root - Greedy matching: 28921 -> 3705 correspondences (7410 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 28921 -> 3705 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 24802 -> 7410 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  45
+[INFO ] root -   True Negatives:  139
+[INFO ] root -   False Positives: 3
+[INFO ] root -   False Negatives: 22
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.880
+[INFO ] root -   Precision: 0.938
+[INFO ] root -   Recall:    0.672
+[INFO ] root -   F1-Score:  0.783
+[INFO ] root - Filtered correspondences: 26107 -> 26107 (threshold=0.0)
+[INFO ] root - Greedy matching: 26107 -> 3677 correspondences (7354 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 26107 -> 3677 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 23400 -> 7354 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  44
+[INFO ] root -   True Negatives:  140
+[INFO ] root -   False Positives: 2
+[INFO ] root -   False Negatives: 23
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.880
+[INFO ] root -   Precision: 0.957
+[INFO ] root -   Recall:    0.657
+[INFO ] root -   F1-Score:  0.779
+[INFO ] root - Filtered correspondences: 23062 -> 23062 (threshold=0.0)
+[INFO ] root - Greedy matching: 23062 -> 3636 correspondences (7272 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 23062 -> 3636 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 21809 -> 7272 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  45
+[INFO ] root -   True Negatives:  140
+[INFO ] root -   False Positives: 2
+[INFO ] root -   False Negatives: 22
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.885
+[INFO ] root -   Precision: 0.957
+[INFO ] root -   Recall:    0.672
+[INFO ] root -   F1-Score:  0.789
+[INFO ] root - Filtered correspondences: 18818 -> 18818 (threshold=0.0)
+[INFO ] root - Greedy matching: 18818 -> 3542 correspondences (7084 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 18818 -> 3542 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 19152 -> 7084 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  44
+[INFO ] root -   True Negatives:  140
+[INFO ] root -   False Positives: 2
+[INFO ] root -   False Negatives: 23
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.880
+[INFO ] root -   Precision: 0.957
+[INFO ] root -   Recall:    0.657
+[INFO ] root -   F1-Score:  0.779
+[INFO ] root - Filtered correspondences: 14221 -> 14221 (threshold=0.0)
+[INFO ] root - Greedy matching: 14221 -> 3383 correspondences (6766 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 14221 -> 3383 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 15527 -> 6766 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  44
+[INFO ] root -   True Negatives:  139
+[INFO ] root -   False Positives: 3
+[INFO ] root -   False Negatives: 23
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.876
+[INFO ] root -   Precision: 0.936
+[INFO ] root -   Recall:    0.657
+[INFO ] root -   F1-Score:  0.772
+[INFO ] root - Filtered correspondences: 10563 -> 10563 (threshold=0.0)
+[INFO ] root - Greedy matching: 10563 -> 3143 correspondences (6286 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 10563 -> 3143 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 12523 -> 6286 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  44
+[INFO ] root -   True Negatives:  141
+[INFO ] root -   False Positives: 1
+[INFO ] root -   False Negatives: 23
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.885
+[INFO ] root -   Precision: 0.978
+[INFO ] root -   Recall:    0.657
+[INFO ] root -   F1-Score:  0.786
+[INFO ] root - Filtered correspondences: 7240 -> 7240 (threshold=0.0)
+[INFO ] root - Greedy matching: 7240 -> 2876 correspondences (5752 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 7240 -> 2876 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 9479 -> 5752 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  44
+[INFO ] root -   True Negatives:  141
+[INFO ] root -   False Positives: 1
+[INFO ] root -   False Negatives: 23
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.885
+[INFO ] root -   Precision: 0.978
+[INFO ] root -   Recall:    0.657
+[INFO ] root -   F1-Score:  0.786
+[INFO ] root - Filtered correspondences: 4898 -> 4898 (threshold=0.0)
+[INFO ] root - Greedy matching: 4898 -> 2531 correspondences (5062 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 4898 -> 2531 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 7104 -> 5062 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  43
+[INFO ] root -   True Negatives:  141
+[INFO ] root -   False Positives: 1
+[INFO ] root -   False Negatives: 24
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.880
+[INFO ] root -   Precision: 0.977
+[INFO ] root -   Recall:    0.642
+[INFO ] root -   F1-Score:  0.775
+[INFO ] root - Filtered correspondences: 3064 -> 3064 (threshold=0.0)
+[INFO ] root - Greedy matching: 3064 -> 1948 correspondences (3896 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 3064 -> 1948 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 4815 -> 3896 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  33
+[INFO ] root -   True Negatives:  142
+[INFO ] root -   False Positives: 0
+[INFO ] root -   False Negatives: 34
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.837
+[INFO ] root -   Precision: 1.000
+[INFO ] root -   Recall:    0.493
+[INFO ] root -   F1-Score:  0.660
+[INFO ] root - Filtered correspondences: 2164 -> 2164 (threshold=0.0)
+[INFO ] root - Greedy matching: 2164 -> 1594 correspondences (3188 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 2164 -> 1594 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 3701 -> 3188 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  30
+[INFO ] root -   True Negatives:  142
+[INFO ] root -   False Positives: 0
+[INFO ] root -   False Negatives: 37
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.823
+[INFO ] root -   Precision: 1.000
+[INFO ] root -   Recall:    0.448
+[INFO ] root -   F1-Score:  0.619
+[INFO ] root - Filtered correspondences: 33394 -> 33394 (threshold=0.0)
+[INFO ] root - Greedy matching: 33394 -> 3754 correspondences (7508 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 33394 -> 3754 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 25917 -> 7508 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  44
+[INFO ] root -   True Negatives:  140
+[INFO ] root -   False Positives: 2
+[INFO ] root -   False Negatives: 23
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.880
+[INFO ] root -   Precision: 0.957
+[INFO ] root -   Recall:    0.657
+[INFO ] root -   F1-Score:  0.779
+[INFO ] root - Filtered correspondences: 26788 -> 26788 (threshold=0.0)
+[INFO ] root - Greedy matching: 26788 -> 3650 correspondences (7300 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 26788 -> 3650 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 23983 -> 7300 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  45
+[INFO ] root -   True Negatives:  141
+[INFO ] root -   False Positives: 1
+[INFO ] root -   False Negatives: 22
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.890
+[INFO ] root -   Precision: 0.978
+[INFO ] root -   Recall:    0.672
+[INFO ] root -   F1-Score:  0.796
+[INFO ] root - Filtered correspondences: 24065 -> 24065 (threshold=0.0)
+[INFO ] root - Greedy matching: 24065 -> 3612 correspondences (7224 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 24065 -> 3612 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 22553 -> 7224 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  44
+[INFO ] root -   True Negatives:  141
+[INFO ] root -   False Positives: 1
+[INFO ] root -   False Negatives: 23
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.885
+[INFO ] root -   Precision: 0.978
+[INFO ] root -   Recall:    0.657
+[INFO ] root -   F1-Score:  0.786
+[INFO ] root - Filtered correspondences: 21170 -> 21170 (threshold=0.0)
+[INFO ] root - Greedy matching: 21170 -> 3559 correspondences (7118 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 21170 -> 3559 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 20956 -> 7118 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  44
+[INFO ] root -   True Negatives:  141
+[INFO ] root -   False Positives: 1
+[INFO ] root -   False Negatives: 23
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.885
+[INFO ] root -   Precision: 0.978
+[INFO ] root -   Recall:    0.657
+[INFO ] root -   F1-Score:  0.786
+[INFO ] root - Filtered correspondences: 17248 -> 17248 (threshold=0.0)
+[INFO ] root - Greedy matching: 17248 -> 3457 correspondences (6914 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 17248 -> 3457 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 18357 -> 6914 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  44
+[INFO ] root -   True Negatives:  140
+[INFO ] root -   False Positives: 2
+[INFO ] root -   False Negatives: 23
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.880
+[INFO ] root -   Precision: 0.957
+[INFO ] root -   Recall:    0.657
+[INFO ] root -   F1-Score:  0.779
+[INFO ] root - Filtered correspondences: 13057 -> 13057 (threshold=0.0)
+[INFO ] root - Greedy matching: 13057 -> 3313 correspondences (6626 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 13057 -> 3313 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 14827 -> 6626 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  45
+[INFO ] root -   True Negatives:  140
+[INFO ] root -   False Positives: 2
+[INFO ] root -   False Negatives: 22
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.885
+[INFO ] root -   Precision: 0.957
+[INFO ] root -   Recall:    0.672
+[INFO ] root -   F1-Score:  0.789
+[INFO ] root - Filtered correspondences: 9886 -> 9886 (threshold=0.0)
+[INFO ] root - Greedy matching: 9886 -> 3096 correspondences (6192 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 9886 -> 3096 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 12053 -> 6192 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  45
+[INFO ] root -   True Negatives:  141
+[INFO ] root -   False Positives: 1
+[INFO ] root -   False Negatives: 22
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.890
+[INFO ] root -   Precision: 0.978
+[INFO ] root -   Recall:    0.672
+[INFO ] root -   F1-Score:  0.796
+[INFO ] root - Filtered correspondences: 6706 -> 6706 (threshold=0.0)
+[INFO ] root - Greedy matching: 6706 -> 2823 correspondences (5646 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 6706 -> 2823 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 9063 -> 5646 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  44
+[INFO ] root -   True Negatives:  141
+[INFO ] root -   False Positives: 1
+[INFO ] root -   False Negatives: 23
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.885
+[INFO ] root -   Precision: 0.978
+[INFO ] root -   Recall:    0.657
+[INFO ] root -   F1-Score:  0.786
+[INFO ] root - Filtered correspondences: 4400 -> 4400 (threshold=0.0)
+[INFO ] root - Greedy matching: 4400 -> 2455 correspondences (4910 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 4400 -> 2455 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 6666 -> 4910 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  44
+[INFO ] root -   True Negatives:  141
+[INFO ] root -   False Positives: 1
+[INFO ] root -   False Negatives: 23
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.885
+[INFO ] root -   Precision: 0.978
+[INFO ] root -   Recall:    0.657
+[INFO ] root -   F1-Score:  0.786
+[INFO ] root - Filtered correspondences: 2584 -> 2584 (threshold=0.0)
+[INFO ] root - Greedy matching: 2584 -> 1838 correspondences (3676 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 2584 -> 1838 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 4348 -> 3676 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  33
+[INFO ] root -   True Negatives:  142
+[INFO ] root -   False Positives: 0
+[INFO ] root -   False Negatives: 34
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.837
+[INFO ] root -   Precision: 1.000
+[INFO ] root -   Recall:    0.493
+[INFO ] root -   F1-Score:  0.660
+[INFO ] root - Filtered correspondences: 1907 -> 1907 (threshold=0.0)
+[INFO ] root - Greedy matching: 1907 -> 1504 correspondences (3008 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 1907 -> 1504 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 3394 -> 3008 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  30
+[INFO ] root -   True Negatives:  142
+[INFO ] root -   False Positives: 0
+[INFO ] root -   False Negatives: 37
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.823
+[INFO ] root -   Precision: 1.000
+[INFO ] root -   Recall:    0.448
+[INFO ] root -   F1-Score:  0.619
+[INFO ] root - Filtered correspondences: 6731 -> 6731 (threshold=0.0)
+[INFO ] root - Greedy matching: 6731 -> 2546 correspondences (5092 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 6731 -> 2546 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 7570 -> 5092 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  38
+[INFO ] root -   True Negatives:  142
+[INFO ] root -   False Positives: 0
+[INFO ] root -   False Negatives: 29
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.861
+[INFO ] root -   Precision: 1.000
+[INFO ] root -   Recall:    0.567
+[INFO ] root -   F1-Score:  0.724
+[INFO ] root - Filtered correspondences: 6638 -> 6638 (threshold=0.0)
+[INFO ] root - Greedy matching: 6638 -> 2533 correspondences (5066 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 6638 -> 2533 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 7521 -> 5066 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  37
+[INFO ] root -   True Negatives:  142
+[INFO ] root -   False Positives: 0
+[INFO ] root -   False Negatives: 30
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.856
+[INFO ] root -   Precision: 1.000
+[INFO ] root -   Recall:    0.552
+[INFO ] root -   F1-Score:  0.712
+[INFO ] root - Filtered correspondences: 6501 -> 6501 (threshold=0.0)
+[INFO ] root - Greedy matching: 6501 -> 2516 correspondences (5032 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 6501 -> 2516 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 7436 -> 5032 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  37
+[INFO ] root -   True Negatives:  142
+[INFO ] root -   False Positives: 0
+[INFO ] root -   False Negatives: 30
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.856
+[INFO ] root -   Precision: 1.000
+[INFO ] root -   Recall:    0.552
+[INFO ] root -   F1-Score:  0.712
+[INFO ] root - Filtered correspondences: 6297 -> 6297 (threshold=0.0)
+[INFO ] root - Greedy matching: 6297 -> 2502 correspondences (5004 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 6297 -> 2502 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 7335 -> 5004 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  37
+[INFO ] root -   True Negatives:  142
+[INFO ] root -   False Positives: 0
+[INFO ] root -   False Negatives: 30
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.856
+[INFO ] root -   Precision: 1.000
+[INFO ] root -   Recall:    0.552
+[INFO ] root -   F1-Score:  0.712
+[INFO ] root - Filtered correspondences: 6050 -> 6050 (threshold=0.0)
+[INFO ] root - Greedy matching: 6050 -> 2473 correspondences (4946 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 6050 -> 2473 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 7163 -> 4946 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  37
+[INFO ] root -   True Negatives:  142
+[INFO ] root -   False Positives: 0
+[INFO ] root -   False Negatives: 30
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.856
+[INFO ] root -   Precision: 1.000
+[INFO ] root -   Recall:    0.552
+[INFO ] root -   F1-Score:  0.712
+[INFO ] root - Filtered correspondences: 5826 -> 5826 (threshold=0.0)
+[INFO ] root - Greedy matching: 5826 -> 2434 correspondences (4868 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 5826 -> 2434 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 7000 -> 4868 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  38
+[INFO ] root -   True Negatives:  142
+[INFO ] root -   False Positives: 0
+[INFO ] root -   False Negatives: 29
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.861
+[INFO ] root -   Precision: 1.000
+[INFO ] root -   Recall:    0.567
+[INFO ] root -   F1-Score:  0.724
+[INFO ] root - Filtered correspondences: 5490 -> 5490 (threshold=0.0)
+[INFO ] root - Greedy matching: 5490 -> 2388 correspondences (4776 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 5490 -> 2388 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 6769 -> 4776 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  36
+[INFO ] root -   True Negatives:  142
+[INFO ] root -   False Positives: 0
+[INFO ] root -   False Negatives: 31
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.852
+[INFO ] root -   Precision: 1.000
+[INFO ] root -   Recall:    0.537
+[INFO ] root -   F1-Score:  0.699
+[INFO ] root - Filtered correspondences: 4942 -> 4942 (threshold=0.0)
+[INFO ] root - Greedy matching: 4942 -> 2324 correspondences (4648 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 4942 -> 2324 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 6393 -> 4648 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  36
+[INFO ] root -   True Negatives:  142
+[INFO ] root -   False Positives: 0
+[INFO ] root -   False Negatives: 31
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.852
+[INFO ] root -   Precision: 1.000
+[INFO ] root -   Recall:    0.537
+[INFO ] root -   F1-Score:  0.699
+[INFO ] root - Filtered correspondences: 4228 -> 4228 (threshold=0.0)
+[INFO ] root - Greedy matching: 4228 -> 2228 correspondences (4456 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 4228 -> 2228 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 5891 -> 4456 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  36
+[INFO ] root -   True Negatives:  142
+[INFO ] root -   False Positives: 0
+[INFO ] root -   False Negatives: 31
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.852
+[INFO ] root -   Precision: 1.000
+[INFO ] root -   Recall:    0.537
+[INFO ] root -   F1-Score:  0.699
+[INFO ] root - Filtered correspondences: 3334 -> 3334 (threshold=0.0)
+[INFO ] root - Greedy matching: 3334 -> 2011 correspondences (4022 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 3334 -> 2011 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 5057 -> 4022 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  34
+[INFO ] root -   True Negatives:  142
+[INFO ] root -   False Positives: 0
+[INFO ] root -   False Negatives: 33
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.842
+[INFO ] root -   Precision: 1.000
+[INFO ] root -   Recall:    0.507
+[INFO ] root -   F1-Score:  0.673
+[INFO ] root - Filtered correspondences: 2196 -> 2196 (threshold=0.0)
+[INFO ] root - Greedy matching: 2196 -> 1611 correspondences (3222 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 2196 -> 1611 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 3749 -> 3222 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  30
+[INFO ] root -   True Negatives:  142
+[INFO ] root -   False Positives: 0
+[INFO ] root -   False Negatives: 37
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.823
+[INFO ] root -   Precision: 1.000
+[INFO ] root -   Recall:    0.448
+[INFO ] root -   F1-Score:  0.619
+[INFO ] root - Filtered correspondences: 6288 -> 6288 (threshold=0.0)
+[INFO ] root - Greedy matching: 6288 -> 2744 correspondences (5488 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 6288 -> 2744 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 8527 -> 5488 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  38
+[INFO ] root -   True Negatives:  141
+[INFO ] root -   False Positives: 1
+[INFO ] root -   False Negatives: 29
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.856
+[INFO ] root -   Precision: 0.974
+[INFO ] root -   Recall:    0.567
+[INFO ] root -   F1-Score:  0.717
+[INFO ] root - Filtered correspondences: 6287 -> 6287 (threshold=0.0)
+[INFO ] root - Greedy matching: 6287 -> 2744 correspondences (5488 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 6287 -> 2744 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 8526 -> 5488 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  38
+[INFO ] root -   True Negatives:  141
+[INFO ] root -   False Positives: 1
+[INFO ] root -   False Negatives: 29
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.856
+[INFO ] root -   Precision: 0.974
+[INFO ] root -   Recall:    0.567
+[INFO ] root -   F1-Score:  0.717
+[INFO ] root - Filtered correspondences: 6277 -> 6277 (threshold=0.0)
+[INFO ] root - Greedy matching: 6277 -> 2744 correspondences (5488 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 6277 -> 2744 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 8517 -> 5488 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  39
+[INFO ] root -   True Negatives:  142
+[INFO ] root -   False Positives: 0
+[INFO ] root -   False Negatives: 28
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.866
+[INFO ] root -   Precision: 1.000
+[INFO ] root -   Recall:    0.582
+[INFO ] root -   F1-Score:  0.736
+[INFO ] root - Filtered correspondences: 6231 -> 6231 (threshold=0.0)
+[INFO ] root - Greedy matching: 6231 -> 2740 correspondences (5480 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 6231 -> 2740 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 8477 -> 5480 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  38
+[INFO ] root -   True Negatives:  142
+[INFO ] root -   False Positives: 0
+[INFO ] root -   False Negatives: 29
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.861
+[INFO ] root -   Precision: 1.000
+[INFO ] root -   Recall:    0.567
+[INFO ] root -   F1-Score:  0.724
+[INFO ] root - Filtered correspondences: 6109 -> 6109 (threshold=0.0)
+[INFO ] root - Greedy matching: 6109 -> 2721 correspondences (5442 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 6109 -> 2721 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 8382 -> 5442 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  38
+[INFO ] root -   True Negatives:  142
+[INFO ] root -   False Positives: 0
+[INFO ] root -   False Negatives: 29
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.861
+[INFO ] root -   Precision: 1.000
+[INFO ] root -   Recall:    0.567
+[INFO ] root -   F1-Score:  0.724
+[INFO ] root - Filtered correspondences: 5838 -> 5838 (threshold=0.0)
+[INFO ] root - Greedy matching: 5838 -> 2689 correspondences (5378 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 5838 -> 2689 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 8140 -> 5378 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  38
+[INFO ] root -   True Negatives:  142
+[INFO ] root -   False Positives: 0
+[INFO ] root -   False Negatives: 29
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.861
+[INFO ] root -   Precision: 1.000
+[INFO ] root -   Recall:    0.567
+[INFO ] root -   F1-Score:  0.724
+[INFO ] root - Filtered correspondences: 5341 -> 5341 (threshold=0.0)
+[INFO ] root - Greedy matching: 5341 -> 2597 correspondences (5194 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 5341 -> 2597 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 7645 -> 5194 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  39
+[INFO ] root -   True Negatives:  142
+[INFO ] root -   False Positives: 0
+[INFO ] root -   False Negatives: 28
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.866
+[INFO ] root -   Precision: 1.000
+[INFO ] root -   Recall:    0.582
+[INFO ] root -   F1-Score:  0.736
+[INFO ] root - Filtered correspondences: 4441 -> 4441 (threshold=0.0)
+[INFO ] root - Greedy matching: 4441 -> 2459 correspondences (4918 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 4441 -> 2459 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 6691 -> 4918 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  39
+[INFO ] root -   True Negatives:  142
+[INFO ] root -   False Positives: 0
+[INFO ] root -   False Negatives: 28
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.866
+[INFO ] root -   Precision: 1.000
+[INFO ] root -   Recall:    0.582
+[INFO ] root -   F1-Score:  0.736
+[INFO ] root - Filtered correspondences: 3496 -> 3496 (threshold=0.0)
+[INFO ] root - Greedy matching: 3496 -> 2210 correspondences (4420 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 3496 -> 2210 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 5591 -> 4420 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  37
+[INFO ] root -   True Negatives:  142
+[INFO ] root -   False Positives: 0
+[INFO ] root -   False Negatives: 30
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.856
+[INFO ] root -   Precision: 1.000
+[INFO ] root -   Recall:    0.552
+[INFO ] root -   F1-Score:  0.712
+[INFO ] root - Filtered correspondences: 2471 -> 2471 (threshold=0.0)
+[INFO ] root - Greedy matching: 2471 -> 1814 correspondences (3628 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 2471 -> 1814 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 4239 -> 3628 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  33
+[INFO ] root -   True Negatives:  142
+[INFO ] root -   False Positives: 0
+[INFO ] root -   False Negatives: 34
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.837
+[INFO ] root -   Precision: 1.000
+[INFO ] root -   Recall:    0.493
+[INFO ] root -   F1-Score:  0.660
+[INFO ] root - Filtered correspondences: 1891 -> 1891 (threshold=0.0)
+[INFO ] root - Greedy matching: 1891 -> 1511 correspondences (3022 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 1891 -> 1511 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 3391 -> 3022 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  31
+[INFO ] root -   True Negatives:  142
+[INFO ] root -   False Positives: 0
+[INFO ] root -   False Negatives: 36
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.828
+[INFO ] root -   Precision: 1.000
+[INFO ] root -   Recall:    0.463
+[INFO ] root -   F1-Score:  0.633
+[INFO ] root - Filtered correspondences: 6731 -> 6731 (threshold=0.0)
+[INFO ] root - Greedy matching: 6731 -> 2546 correspondences (5092 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 6731 -> 2546 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 7570 -> 5092 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  38
+[INFO ] root -   True Negatives:  142
+[INFO ] root -   False Positives: 0
+[INFO ] root -   False Negatives: 29
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.861
+[INFO ] root -   Precision: 1.000
+[INFO ] root -   Recall:    0.567
+[INFO ] root -   F1-Score:  0.724
+[INFO ] root - Filtered correspondences: 6638 -> 6638 (threshold=0.0)
+[INFO ] root - Greedy matching: 6638 -> 2533 correspondences (5066 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 6638 -> 2533 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 7521 -> 5066 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  37
+[INFO ] root -   True Negatives:  142
+[INFO ] root -   False Positives: 0
+[INFO ] root -   False Negatives: 30
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.856
+[INFO ] root -   Precision: 1.000
+[INFO ] root -   Recall:    0.552
+[INFO ] root -   F1-Score:  0.712
+[INFO ] root - Filtered correspondences: 6501 -> 6501 (threshold=0.0)
+[INFO ] root - Greedy matching: 6501 -> 2516 correspondences (5032 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 6501 -> 2516 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 7436 -> 5032 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  37
+[INFO ] root -   True Negatives:  142
+[INFO ] root -   False Positives: 0
+[INFO ] root -   False Negatives: 30
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.856
+[INFO ] root -   Precision: 1.000
+[INFO ] root -   Recall:    0.552
+[INFO ] root -   F1-Score:  0.712
+[INFO ] root - Filtered correspondences: 6297 -> 6297 (threshold=0.0)
+[INFO ] root - Greedy matching: 6297 -> 2502 correspondences (5004 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 6297 -> 2502 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 7335 -> 5004 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  37
+[INFO ] root -   True Negatives:  142
+[INFO ] root -   False Positives: 0
+[INFO ] root -   False Negatives: 30
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.856
+[INFO ] root -   Precision: 1.000
+[INFO ] root -   Recall:    0.552
+[INFO ] root -   F1-Score:  0.712
+[INFO ] root - Filtered correspondences: 6050 -> 6050 (threshold=0.0)
+[INFO ] root - Greedy matching: 6050 -> 2473 correspondences (4946 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 6050 -> 2473 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 7163 -> 4946 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  37
+[INFO ] root -   True Negatives:  142
+[INFO ] root -   False Positives: 0
+[INFO ] root -   False Negatives: 30
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.856
+[INFO ] root -   Precision: 1.000
+[INFO ] root -   Recall:    0.552
+[INFO ] root -   F1-Score:  0.712
+[INFO ] root - Filtered correspondences: 5826 -> 5826 (threshold=0.0)
+[INFO ] root - Greedy matching: 5826 -> 2434 correspondences (4868 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 5826 -> 2434 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 7000 -> 4868 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  38
+[INFO ] root -   True Negatives:  142
+[INFO ] root -   False Positives: 0
+[INFO ] root -   False Negatives: 29
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.861
+[INFO ] root -   Precision: 1.000
+[INFO ] root -   Recall:    0.567
+[INFO ] root -   F1-Score:  0.724
+[INFO ] root - Filtered correspondences: 5490 -> 5490 (threshold=0.0)
+[INFO ] root - Greedy matching: 5490 -> 2388 correspondences (4776 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 5490 -> 2388 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 6769 -> 4776 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  36
+[INFO ] root -   True Negatives:  142
+[INFO ] root -   False Positives: 0
+[INFO ] root -   False Negatives: 31
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.852
+[INFO ] root -   Precision: 1.000
+[INFO ] root -   Recall:    0.537
+[INFO ] root -   F1-Score:  0.699
+[INFO ] root - Filtered correspondences: 4942 -> 4942 (threshold=0.0)
+[INFO ] root - Greedy matching: 4942 -> 2324 correspondences (4648 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 4942 -> 2324 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 6393 -> 4648 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  36
+[INFO ] root -   True Negatives:  142
+[INFO ] root -   False Positives: 0
+[INFO ] root -   False Negatives: 31
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.852
+[INFO ] root -   Precision: 1.000
+[INFO ] root -   Recall:    0.537
+[INFO ] root -   F1-Score:  0.699
+[INFO ] root - Filtered correspondences: 4228 -> 4228 (threshold=0.0)
+[INFO ] root - Greedy matching: 4228 -> 2228 correspondences (4456 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 4228 -> 2228 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 5891 -> 4456 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  36
+[INFO ] root -   True Negatives:  142
+[INFO ] root -   False Positives: 0
+[INFO ] root -   False Negatives: 31
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.852
+[INFO ] root -   Precision: 1.000
+[INFO ] root -   Recall:    0.537
+[INFO ] root -   F1-Score:  0.699
+[INFO ] root - Filtered correspondences: 3334 -> 3334 (threshold=0.0)
+[INFO ] root - Greedy matching: 3334 -> 2011 correspondences (4022 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 3334 -> 2011 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 5057 -> 4022 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  34
+[INFO ] root -   True Negatives:  142
+[INFO ] root -   False Positives: 0
+[INFO ] root -   False Negatives: 33
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.842
+[INFO ] root -   Precision: 1.000
+[INFO ] root -   Recall:    0.507
+[INFO ] root -   F1-Score:  0.673
+[INFO ] root - Filtered correspondences: 2196 -> 2196 (threshold=0.0)
+[INFO ] root - Greedy matching: 2196 -> 1611 correspondences (3222 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 2196 -> 1611 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 3749 -> 3222 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  30
+[INFO ] root -   True Negatives:  142
+[INFO ] root -   False Positives: 0
+[INFO ] root -   False Negatives: 37
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.823
+[INFO ] root -   Precision: 1.000
+[INFO ] root -   Recall:    0.448
+[INFO ] root -   F1-Score:  0.619
+[INFO ] root - Filtered correspondences: 18491 -> 18491 (threshold=0.0)
+[INFO ] root - Greedy matching: 18491 -> 11823 correspondences (23646 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 18491 -> 11823 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 25854 -> 23646 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  54
+[INFO ] root -   True Negatives:  79
+[INFO ] root -   False Positives: 63
+[INFO ] root -   False Negatives: 16
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.627
+[INFO ] root -   Precision: 0.462
+[INFO ] root -   Recall:    0.771
+[INFO ] root -   F1-Score:  0.578
+[INFO ] root - Filtered correspondences: 13031 -> 13031 (threshold=0.0)
+[INFO ] root - Greedy matching: 13031 -> 9618 correspondences (19236 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 13031 -> 9618 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 20433 -> 19236 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  53
+[INFO ] root -   True Negatives:  88
+[INFO ] root -   False Positives: 54
+[INFO ] root -   False Negatives: 17
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.665
+[INFO ] root -   Precision: 0.495
+[INFO ] root -   Recall:    0.757
+[INFO ] root -   F1-Score:  0.599
+[INFO ] root - Filtered correspondences: 11104 -> 11104 (threshold=0.0)
+[INFO ] root - Greedy matching: 11104 -> 8336 correspondences (16672 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 11104 -> 8336 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 17658 -> 16672 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  53
+[INFO ] root -   True Negatives:  93
+[INFO ] root -   False Positives: 49
+[INFO ] root -   False Negatives: 17
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.689
+[INFO ] root -   Precision: 0.520
+[INFO ] root -   Recall:    0.757
+[INFO ] root -   F1-Score:  0.616
+[INFO ] root - Filtered correspondences: 10159 -> 10159 (threshold=0.0)
+[INFO ] root - Greedy matching: 10159 -> 7921 correspondences (15842 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 10159 -> 7921 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 16628 -> 15842 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  53
+[INFO ] root -   True Negatives:  94
+[INFO ] root -   False Positives: 48
+[INFO ] root -   False Negatives: 17
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.693
+[INFO ] root -   Precision: 0.525
+[INFO ] root -   Recall:    0.757
+[INFO ] root -   F1-Score:  0.620
+[INFO ] root - Filtered correspondences: 8890 -> 8890 (threshold=0.0)
+[INFO ] root - Greedy matching: 8890 -> 7158 correspondences (14316 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 8890 -> 7158 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 14956 -> 14316 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  53
+[INFO ] root -   True Negatives:  102
+[INFO ] root -   False Positives: 40
+[INFO ] root -   False Negatives: 17
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.731
+[INFO ] root -   Precision: 0.570
+[INFO ] root -   Recall:    0.757
+[INFO ] root -   F1-Score:  0.650
+[INFO ] root - Filtered correspondences: 7750 -> 7750 (threshold=0.0)
+[INFO ] root - Greedy matching: 7750 -> 6471 correspondences (12942 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 7750 -> 6471 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 13451 -> 12942 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  52
+[INFO ] root -   True Negatives:  106
+[INFO ] root -   False Positives: 36
+[INFO ] root -   False Negatives: 18
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.745
+[INFO ] root -   Precision: 0.591
+[INFO ] root -   Recall:    0.743
+[INFO ] root -   F1-Score:  0.658
+[INFO ] root - Filtered correspondences: 6267 -> 6267 (threshold=0.0)
+[INFO ] root - Greedy matching: 6267 -> 5354 correspondences (10708 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 6267 -> 5354 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 11092 -> 10708 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  44
+[INFO ] root -   True Negatives:  117
+[INFO ] root -   False Positives: 25
+[INFO ] root -   False Negatives: 26
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.759
+[INFO ] root -   Precision: 0.638
+[INFO ] root -   Recall:    0.629
+[INFO ] root -   F1-Score:  0.633
+[INFO ] root - Filtered correspondences: 4889 -> 4889 (threshold=0.0)
+[INFO ] root - Greedy matching: 4889 -> 4205 correspondences (8410 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 4889 -> 4205 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 8733 -> 8410 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  39
+[INFO ] root -   True Negatives:  124
+[INFO ] root -   False Positives: 18
+[INFO ] root -   False Negatives: 31
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.769
+[INFO ] root -   Precision: 0.684
+[INFO ] root -   Recall:    0.557
+[INFO ] root -   F1-Score:  0.614
+[INFO ] root - Filtered correspondences: 3815 -> 3815 (threshold=0.0)
+[INFO ] root - Greedy matching: 3815 -> 3329 correspondences (6658 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 3815 -> 3329 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 6895 -> 6658 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  27
+[INFO ] root -   True Negatives:  125
+[INFO ] root -   False Positives: 17
+[INFO ] root -   False Negatives: 43
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.717
+[INFO ] root -   Precision: 0.614
+[INFO ] root -   Recall:    0.386
+[INFO ] root -   F1-Score:  0.474
+[INFO ] root - Filtered correspondences: 2903 -> 2903 (threshold=0.0)
+[INFO ] root - Greedy matching: 2903 -> 2627 correspondences (5254 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 2903 -> 2627 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 5402 -> 5254 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  20
+[INFO ] root -   True Negatives:  127
+[INFO ] root -   False Positives: 15
+[INFO ] root -   False Negatives: 50
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.693
+[INFO ] root -   Precision: 0.571
+[INFO ] root -   Recall:    0.286
+[INFO ] root -   F1-Score:  0.381
+[INFO ] root - Filtered correspondences: 2005 -> 2005 (threshold=0.0)
+[INFO ] root - Greedy matching: 2005 -> 1951 correspondences (3902 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 2005 -> 1951 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 3934 -> 3902 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  13
+[INFO ] root -   True Negatives:  135
+[INFO ] root -   False Positives: 7
+[INFO ] root -   False Negatives: 57
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.698
+[INFO ] root -   Precision: 0.650
+[INFO ] root -   Recall:    0.186
+[INFO ] root -   F1-Score:  0.289
+[INFO ] root - Filtered correspondences: 18491 -> 18491 (threshold=0.0)
+[INFO ] root - Greedy matching: 18491 -> 11823 correspondences (23646 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 18491 -> 11823 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 25854 -> 23646 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  54
+[INFO ] root -   True Negatives:  79
+[INFO ] root -   False Positives: 63
+[INFO ] root -   False Negatives: 16
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.627
+[INFO ] root -   Precision: 0.462
+[INFO ] root -   Recall:    0.771
+[INFO ] root -   F1-Score:  0.578
+[INFO ] root - Filtered correspondences: 13031 -> 13031 (threshold=0.0)
+[INFO ] root - Greedy matching: 13031 -> 9618 correspondences (19236 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 13031 -> 9618 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 20433 -> 19236 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  53
+[INFO ] root -   True Negatives:  88
+[INFO ] root -   False Positives: 54
+[INFO ] root -   False Negatives: 17
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.665
+[INFO ] root -   Precision: 0.495
+[INFO ] root -   Recall:    0.757
+[INFO ] root -   F1-Score:  0.599
+[INFO ] root - Filtered correspondences: 11104 -> 11104 (threshold=0.0)
+[INFO ] root - Greedy matching: 11104 -> 8336 correspondences (16672 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 11104 -> 8336 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 17658 -> 16672 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  53
+[INFO ] root -   True Negatives:  93
+[INFO ] root -   False Positives: 49
+[INFO ] root -   False Negatives: 17
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.689
+[INFO ] root -   Precision: 0.520
+[INFO ] root -   Recall:    0.757
+[INFO ] root -   F1-Score:  0.616
+[INFO ] root - Filtered correspondences: 10159 -> 10159 (threshold=0.0)
+[INFO ] root - Greedy matching: 10159 -> 7921 correspondences (15842 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 10159 -> 7921 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 16628 -> 15842 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  53
+[INFO ] root -   True Negatives:  94
+[INFO ] root -   False Positives: 48
+[INFO ] root -   False Negatives: 17
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.693
+[INFO ] root -   Precision: 0.525
+[INFO ] root -   Recall:    0.757
+[INFO ] root -   F1-Score:  0.620
+[INFO ] root - Filtered correspondences: 8890 -> 8890 (threshold=0.0)
+[INFO ] root - Greedy matching: 8890 -> 7158 correspondences (14316 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 8890 -> 7158 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 14956 -> 14316 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  53
+[INFO ] root -   True Negatives:  102
+[INFO ] root -   False Positives: 40
+[INFO ] root -   False Negatives: 17
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.731
+[INFO ] root -   Precision: 0.570
+[INFO ] root -   Recall:    0.757
+[INFO ] root -   F1-Score:  0.650
+[INFO ] root - Filtered correspondences: 7750 -> 7750 (threshold=0.0)
+[INFO ] root - Greedy matching: 7750 -> 6471 correspondences (12942 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 7750 -> 6471 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 13451 -> 12942 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  52
+[INFO ] root -   True Negatives:  106
+[INFO ] root -   False Positives: 36
+[INFO ] root -   False Negatives: 18
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.745
+[INFO ] root -   Precision: 0.591
+[INFO ] root -   Recall:    0.743
+[INFO ] root -   F1-Score:  0.658
+[INFO ] root - Filtered correspondences: 6267 -> 6267 (threshold=0.0)
+[INFO ] root - Greedy matching: 6267 -> 5354 correspondences (10708 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 6267 -> 5354 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 11092 -> 10708 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  44
+[INFO ] root -   True Negatives:  117
+[INFO ] root -   False Positives: 25
+[INFO ] root -   False Negatives: 26
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.759
+[INFO ] root -   Precision: 0.638
+[INFO ] root -   Recall:    0.629
+[INFO ] root -   F1-Score:  0.633
+[INFO ] root - Filtered correspondences: 4889 -> 4889 (threshold=0.0)
+[INFO ] root - Greedy matching: 4889 -> 4205 correspondences (8410 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 4889 -> 4205 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 8733 -> 8410 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  39
+[INFO ] root -   True Negatives:  124
+[INFO ] root -   False Positives: 18
+[INFO ] root -   False Negatives: 31
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.769
+[INFO ] root -   Precision: 0.684
+[INFO ] root -   Recall:    0.557
+[INFO ] root -   F1-Score:  0.614
+[INFO ] root - Filtered correspondences: 3815 -> 3815 (threshold=0.0)
+[INFO ] root - Greedy matching: 3815 -> 3329 correspondences (6658 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 3815 -> 3329 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 6895 -> 6658 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  27
+[INFO ] root -   True Negatives:  125
+[INFO ] root -   False Positives: 17
+[INFO ] root -   False Negatives: 43
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.717
+[INFO ] root -   Precision: 0.614
+[INFO ] root -   Recall:    0.386
+[INFO ] root -   F1-Score:  0.474
+[INFO ] root - Filtered correspondences: 2903 -> 2903 (threshold=0.0)
+[INFO ] root - Greedy matching: 2903 -> 2627 correspondences (5254 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 2903 -> 2627 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 5402 -> 5254 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  20
+[INFO ] root -   True Negatives:  127
+[INFO ] root -   False Positives: 15
+[INFO ] root -   False Negatives: 50
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.693
+[INFO ] root -   Precision: 0.571
+[INFO ] root -   Recall:    0.286
+[INFO ] root -   F1-Score:  0.381
+[INFO ] root - Filtered correspondences: 2005 -> 2005 (threshold=0.0)
+[INFO ] root - Greedy matching: 2005 -> 1951 correspondences (3902 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 2005 -> 1951 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 3934 -> 3902 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  13
+[INFO ] root -   True Negatives:  135
+[INFO ] root -   False Positives: 7
+[INFO ] root -   False Negatives: 57
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.698
+[INFO ] root -   Precision: 0.650
+[INFO ] root -   Recall:    0.186
+[INFO ] root -   F1-Score:  0.289
+[INFO ] root - Filtered correspondences: 7252 -> 7252 (threshold=0.0)
+[INFO ] root - Greedy matching: 7252 -> 6099 correspondences (12198 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 7252 -> 6099 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 12718 -> 12198 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  48
+[INFO ] root -   True Negatives:  112
+[INFO ] root -   False Positives: 30
+[INFO ] root -   False Negatives: 22
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.755
+[INFO ] root -   Precision: 0.615
+[INFO ] root -   Recall:    0.686
+[INFO ] root -   F1-Score:  0.649
+[INFO ] root - Filtered correspondences: 7190 -> 7190 (threshold=0.0)
+[INFO ] root - Greedy matching: 7190 -> 6075 correspondences (12150 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 7190 -> 6075 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 12647 -> 12150 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  48
+[INFO ] root -   True Negatives:  112
+[INFO ] root -   False Positives: 30
+[INFO ] root -   False Negatives: 22
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.755
+[INFO ] root -   Precision: 0.615
+[INFO ] root -   Recall:    0.686
+[INFO ] root -   F1-Score:  0.649
+[INFO ] root - Filtered correspondences: 7019 -> 7019 (threshold=0.0)
+[INFO ] root - Greedy matching: 7019 -> 6021 correspondences (12042 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 7019 -> 6021 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 12494 -> 12042 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  48
+[INFO ] root -   True Negatives:  112
+[INFO ] root -   False Positives: 30
+[INFO ] root -   False Negatives: 22
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.755
+[INFO ] root -   Precision: 0.615
+[INFO ] root -   Recall:    0.686
+[INFO ] root -   F1-Score:  0.649
+[INFO ] root - Filtered correspondences: 6919 -> 6919 (threshold=0.0)
+[INFO ] root - Greedy matching: 6919 -> 5974 correspondences (11948 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 6919 -> 5974 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 12364 -> 11948 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  48
+[INFO ] root -   True Negatives:  112
+[INFO ] root -   False Positives: 30
+[INFO ] root -   False Negatives: 22
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.755
+[INFO ] root -   Precision: 0.615
+[INFO ] root -   Recall:    0.686
+[INFO ] root -   F1-Score:  0.649
+[INFO ] root - Filtered correspondences: 6501 -> 6501 (threshold=0.0)
+[INFO ] root - Greedy matching: 6501 -> 5682 correspondences (11364 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 6501 -> 5682 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 11732 -> 11364 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  48
+[INFO ] root -   True Negatives:  113
+[INFO ] root -   False Positives: 29
+[INFO ] root -   False Negatives: 22
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.759
+[INFO ] root -   Precision: 0.623
+[INFO ] root -   Recall:    0.686
+[INFO ] root -   F1-Score:  0.653
+[INFO ] root - Filtered correspondences: 6117 -> 6117 (threshold=0.0)
+[INFO ] root - Greedy matching: 6117 -> 5428 correspondences (10856 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 6117 -> 5428 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 11166 -> 10856 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  47
+[INFO ] root -   True Negatives:  114
+[INFO ] root -   False Positives: 28
+[INFO ] root -   False Negatives: 23
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.759
+[INFO ] root -   Precision: 0.627
+[INFO ] root -   Recall:    0.671
+[INFO ] root -   F1-Score:  0.648
+[INFO ] root - Filtered correspondences: 5266 -> 5266 (threshold=0.0)
+[INFO ] root - Greedy matching: 5266 -> 4733 correspondences (9466 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 5266 -> 4733 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 9721 -> 9466 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  41
+[INFO ] root -   True Negatives:  122
+[INFO ] root -   False Positives: 20
+[INFO ] root -   False Negatives: 29
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.769
+[INFO ] root -   Precision: 0.672
+[INFO ] root -   Recall:    0.586
+[INFO ] root -   F1-Score:  0.626
+[INFO ] root - Filtered correspondences: 4253 -> 4253 (threshold=0.0)
+[INFO ] root - Greedy matching: 4253 -> 3809 correspondences (7618 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 4253 -> 3809 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 7852 -> 7618 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  37
+[INFO ] root -   True Negatives:  125
+[INFO ] root -   False Positives: 17
+[INFO ] root -   False Negatives: 33
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.764
+[INFO ] root -   Precision: 0.685
+[INFO ] root -   Recall:    0.529
+[INFO ] root -   F1-Score:  0.597
+[INFO ] root - Filtered correspondences: 3457 -> 3457 (threshold=0.0)
+[INFO ] root - Greedy matching: 3457 -> 3083 correspondences (6166 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 3457 -> 3083 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 6364 -> 6166 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  25
+[INFO ] root -   True Negatives:  126
+[INFO ] root -   False Positives: 16
+[INFO ] root -   False Negatives: 45
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.712
+[INFO ] root -   Precision: 0.610
+[INFO ] root -   Recall:    0.357
+[INFO ] root -   F1-Score:  0.450
+[INFO ] root - Filtered correspondences: 2790 -> 2790 (threshold=0.0)
+[INFO ] root - Greedy matching: 2790 -> 2535 correspondences (5070 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 2790 -> 2535 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 5210 -> 5070 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  20
+[INFO ] root -   True Negatives:  127
+[INFO ] root -   False Positives: 15
+[INFO ] root -   False Negatives: 50
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.693
+[INFO ] root -   Precision: 0.571
+[INFO ] root -   Recall:    0.286
+[INFO ] root -   F1-Score:  0.381
+[INFO ] root - Filtered correspondences: 2005 -> 2005 (threshold=0.0)
+[INFO ] root - Greedy matching: 2005 -> 1951 correspondences (3902 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 2005 -> 1951 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 3934 -> 3902 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  13
+[INFO ] root -   True Negatives:  135
+[INFO ] root -   False Positives: 7
+[INFO ] root -   False Negatives: 57
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.698
+[INFO ] root -   Precision: 0.650
+[INFO ] root -   Recall:    0.186
+[INFO ] root -   F1-Score:  0.289
+[INFO ] root - Filtered correspondences: 7252 -> 7252 (threshold=0.0)
+[INFO ] root - Greedy matching: 7252 -> 6099 correspondences (12198 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 7252 -> 6099 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 12718 -> 12198 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  48
+[INFO ] root -   True Negatives:  112
+[INFO ] root -   False Positives: 30
+[INFO ] root -   False Negatives: 22
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.755
+[INFO ] root -   Precision: 0.615
+[INFO ] root -   Recall:    0.686
+[INFO ] root -   F1-Score:  0.649
+[INFO ] root - Filtered correspondences: 7190 -> 7190 (threshold=0.0)
+[INFO ] root - Greedy matching: 7190 -> 6075 correspondences (12150 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 7190 -> 6075 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 12647 -> 12150 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  48
+[INFO ] root -   True Negatives:  112
+[INFO ] root -   False Positives: 30
+[INFO ] root -   False Negatives: 22
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.755
+[INFO ] root -   Precision: 0.615
+[INFO ] root -   Recall:    0.686
+[INFO ] root -   F1-Score:  0.649
+[INFO ] root - Filtered correspondences: 7019 -> 7019 (threshold=0.0)
+[INFO ] root - Greedy matching: 7019 -> 6021 correspondences (12042 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 7019 -> 6021 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 12494 -> 12042 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  48
+[INFO ] root -   True Negatives:  112
+[INFO ] root -   False Positives: 30
+[INFO ] root -   False Negatives: 22
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.755
+[INFO ] root -   Precision: 0.615
+[INFO ] root -   Recall:    0.686
+[INFO ] root -   F1-Score:  0.649
+[INFO ] root - Filtered correspondences: 6919 -> 6919 (threshold=0.0)
+[INFO ] root - Greedy matching: 6919 -> 5974 correspondences (11948 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 6919 -> 5974 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 12364 -> 11948 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  48
+[INFO ] root -   True Negatives:  112
+[INFO ] root -   False Positives: 30
+[INFO ] root -   False Negatives: 22
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.755
+[INFO ] root -   Precision: 0.615
+[INFO ] root -   Recall:    0.686
+[INFO ] root -   F1-Score:  0.649
+[INFO ] root - Filtered correspondences: 6501 -> 6501 (threshold=0.0)
+[INFO ] root - Greedy matching: 6501 -> 5682 correspondences (11364 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 6501 -> 5682 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 11732 -> 11364 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  48
+[INFO ] root -   True Negatives:  113
+[INFO ] root -   False Positives: 29
+[INFO ] root -   False Negatives: 22
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.759
+[INFO ] root -   Precision: 0.623
+[INFO ] root -   Recall:    0.686
+[INFO ] root -   F1-Score:  0.653
+[INFO ] root - Filtered correspondences: 6117 -> 6117 (threshold=0.0)
+[INFO ] root - Greedy matching: 6117 -> 5428 correspondences (10856 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 6117 -> 5428 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 11166 -> 10856 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  47
+[INFO ] root -   True Negatives:  114
+[INFO ] root -   False Positives: 28
+[INFO ] root -   False Negatives: 23
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.759
+[INFO ] root -   Precision: 0.627
+[INFO ] root -   Recall:    0.671
+[INFO ] root -   F1-Score:  0.648
+[INFO ] root - Filtered correspondences: 5266 -> 5266 (threshold=0.0)
+[INFO ] root - Greedy matching: 5266 -> 4733 correspondences (9466 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 5266 -> 4733 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 9721 -> 9466 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  41
+[INFO ] root -   True Negatives:  122
+[INFO ] root -   False Positives: 20
+[INFO ] root -   False Negatives: 29
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.769
+[INFO ] root -   Precision: 0.672
+[INFO ] root -   Recall:    0.586
+[INFO ] root -   F1-Score:  0.626
+[INFO ] root - Filtered correspondences: 4253 -> 4253 (threshold=0.0)
+[INFO ] root - Greedy matching: 4253 -> 3809 correspondences (7618 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 4253 -> 3809 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 7852 -> 7618 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  37
+[INFO ] root -   True Negatives:  125
+[INFO ] root -   False Positives: 17
+[INFO ] root -   False Negatives: 33
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.764
+[INFO ] root -   Precision: 0.685
+[INFO ] root -   Recall:    0.529
+[INFO ] root -   F1-Score:  0.597
+[INFO ] root - Filtered correspondences: 3457 -> 3457 (threshold=0.0)
+[INFO ] root - Greedy matching: 3457 -> 3083 correspondences (6166 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 3457 -> 3083 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 6364 -> 6166 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  25
+[INFO ] root -   True Negatives:  126
+[INFO ] root -   False Positives: 16
+[INFO ] root -   False Negatives: 45
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.712
+[INFO ] root -   Precision: 0.610
+[INFO ] root -   Recall:    0.357
+[INFO ] root -   F1-Score:  0.450
+[INFO ] root - Filtered correspondences: 2790 -> 2790 (threshold=0.0)
+[INFO ] root - Greedy matching: 2790 -> 2535 correspondences (5070 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 2790 -> 2535 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 5210 -> 5070 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  20
+[INFO ] root -   True Negatives:  127
+[INFO ] root -   False Positives: 15
+[INFO ] root -   False Negatives: 50
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.693
+[INFO ] root -   Precision: 0.571
+[INFO ] root -   Recall:    0.286
+[INFO ] root -   F1-Score:  0.381
+[INFO ] root - Filtered correspondences: 2005 -> 2005 (threshold=0.0)
+[INFO ] root - Greedy matching: 2005 -> 1951 correspondences (3902 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 2005 -> 1951 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 3934 -> 3902 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  13
+[INFO ] root -   True Negatives:  135
+[INFO ] root -   False Positives: 7
+[INFO ] root -   False Negatives: 57
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.698
+[INFO ] root -   Precision: 0.650
+[INFO ] root -   Recall:    0.186
+[INFO ] root -   F1-Score:  0.289
+[INFO ] root - Filtered correspondences: 7252 -> 7252 (threshold=0.0)
+[INFO ] root - Greedy matching: 7252 -> 6099 correspondences (12198 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 7252 -> 6099 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 12718 -> 12198 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  48
+[INFO ] root -   True Negatives:  112
+[INFO ] root -   False Positives: 30
+[INFO ] root -   False Negatives: 22
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.755
+[INFO ] root -   Precision: 0.615
+[INFO ] root -   Recall:    0.686
+[INFO ] root -   F1-Score:  0.649
+[INFO ] root - Filtered correspondences: 7190 -> 7190 (threshold=0.0)
+[INFO ] root - Greedy matching: 7190 -> 6075 correspondences (12150 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 7190 -> 6075 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 12647 -> 12150 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  48
+[INFO ] root -   True Negatives:  112
+[INFO ] root -   False Positives: 30
+[INFO ] root -   False Negatives: 22
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.755
+[INFO ] root -   Precision: 0.615
+[INFO ] root -   Recall:    0.686
+[INFO ] root -   F1-Score:  0.649
+[INFO ] root - Filtered correspondences: 7019 -> 7019 (threshold=0.0)
+[INFO ] root - Greedy matching: 7019 -> 6021 correspondences (12042 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 7019 -> 6021 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 12494 -> 12042 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  48
+[INFO ] root -   True Negatives:  112
+[INFO ] root -   False Positives: 30
+[INFO ] root -   False Negatives: 22
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.755
+[INFO ] root -   Precision: 0.615
+[INFO ] root -   Recall:    0.686
+[INFO ] root -   F1-Score:  0.649
+[INFO ] root - Filtered correspondences: 6919 -> 6919 (threshold=0.0)
+[INFO ] root - Greedy matching: 6919 -> 5974 correspondences (11948 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 6919 -> 5974 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 12364 -> 11948 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  48
+[INFO ] root -   True Negatives:  112
+[INFO ] root -   False Positives: 30
+[INFO ] root -   False Negatives: 22
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.755
+[INFO ] root -   Precision: 0.615
+[INFO ] root -   Recall:    0.686
+[INFO ] root -   F1-Score:  0.649
+[INFO ] root - Filtered correspondences: 6501 -> 6501 (threshold=0.0)
+[INFO ] root - Greedy matching: 6501 -> 5682 correspondences (11364 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 6501 -> 5682 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 11732 -> 11364 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  48
+[INFO ] root -   True Negatives:  113
+[INFO ] root -   False Positives: 29
+[INFO ] root -   False Negatives: 22
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.759
+[INFO ] root -   Precision: 0.623
+[INFO ] root -   Recall:    0.686
+[INFO ] root -   F1-Score:  0.653
+[INFO ] root - Filtered correspondences: 6117 -> 6117 (threshold=0.0)
+[INFO ] root - Greedy matching: 6117 -> 5428 correspondences (10856 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 6117 -> 5428 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 11166 -> 10856 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  47
+[INFO ] root -   True Negatives:  114
+[INFO ] root -   False Positives: 28
+[INFO ] root -   False Negatives: 23
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.759
+[INFO ] root -   Precision: 0.627
+[INFO ] root -   Recall:    0.671
+[INFO ] root -   F1-Score:  0.648
+[INFO ] root - Filtered correspondences: 5266 -> 5266 (threshold=0.0)
+[INFO ] root - Greedy matching: 5266 -> 4733 correspondences (9466 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 5266 -> 4733 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 9721 -> 9466 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  41
+[INFO ] root -   True Negatives:  122
+[INFO ] root -   False Positives: 20
+[INFO ] root -   False Negatives: 29
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.769
+[INFO ] root -   Precision: 0.672
+[INFO ] root -   Recall:    0.586
+[INFO ] root -   F1-Score:  0.626
+[INFO ] root - Filtered correspondences: 4253 -> 4253 (threshold=0.0)
+[INFO ] root - Greedy matching: 4253 -> 3809 correspondences (7618 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 4253 -> 3809 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 7852 -> 7618 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  37
+[INFO ] root -   True Negatives:  125
+[INFO ] root -   False Positives: 17
+[INFO ] root -   False Negatives: 33
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.764
+[INFO ] root -   Precision: 0.685
+[INFO ] root -   Recall:    0.529
+[INFO ] root -   F1-Score:  0.597
+[INFO ] root - Filtered correspondences: 3457 -> 3457 (threshold=0.0)
+[INFO ] root - Greedy matching: 3457 -> 3083 correspondences (6166 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 3457 -> 3083 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 6364 -> 6166 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  25
+[INFO ] root -   True Negatives:  126
+[INFO ] root -   False Positives: 16
+[INFO ] root -   False Negatives: 45
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.712
+[INFO ] root -   Precision: 0.610
+[INFO ] root -   Recall:    0.357
+[INFO ] root -   F1-Score:  0.450
+[INFO ] root - Filtered correspondences: 2790 -> 2790 (threshold=0.0)
+[INFO ] root - Greedy matching: 2790 -> 2535 correspondences (5070 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 2790 -> 2535 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 5210 -> 5070 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  20
+[INFO ] root -   True Negatives:  127
+[INFO ] root -   False Positives: 15
+[INFO ] root -   False Negatives: 50
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.693
+[INFO ] root -   Precision: 0.571
+[INFO ] root -   Recall:    0.286
+[INFO ] root -   F1-Score:  0.381
+[INFO ] root - Filtered correspondences: 2005 -> 2005 (threshold=0.0)
+[INFO ] root - Greedy matching: 2005 -> 1951 correspondences (3902 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 2005 -> 1951 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 3934 -> 3902 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  13
+[INFO ] root -   True Negatives:  135
+[INFO ] root -   False Positives: 7
+[INFO ] root -   False Negatives: 57
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.698
+[INFO ] root -   Precision: 0.650
+[INFO ] root -   Recall:    0.186
+[INFO ] root -   F1-Score:  0.289
+[INFO ] root - Filtered correspondences: 32974 -> 32974 (threshold=0.0)
+[INFO ] root - Greedy matching: 32974 -> 3036 correspondences (6072 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 32974 -> 3036 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 23302 -> 6072 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  26
+[INFO ] root -   True Negatives:  129
+[INFO ] root -   False Positives: 13
+[INFO ] root -   False Negatives: 31
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.779
+[INFO ] root -   Precision: 0.667
+[INFO ] root -   Recall:    0.456
+[INFO ] root -   F1-Score:  0.542
+[INFO ] root - Filtered correspondences: 31087 -> 31087 (threshold=0.0)
+[INFO ] root - Greedy matching: 31087 -> 2949 correspondences (5898 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 31087 -> 2949 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 23036 -> 5898 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  28
+[INFO ] root -   True Negatives:  129
+[INFO ] root -   False Positives: 13
+[INFO ] root -   False Negatives: 29
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.789
+[INFO ] root -   Precision: 0.683
+[INFO ] root -   Recall:    0.491
+[INFO ] root -   F1-Score:  0.571
+[INFO ] root - Filtered correspondences: 28741 -> 28741 (threshold=0.0)
+[INFO ] root - Greedy matching: 28741 -> 2852 correspondences (5704 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 28741 -> 2852 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 22508 -> 5704 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  28
+[INFO ] root -   True Negatives:  133
+[INFO ] root -   False Positives: 9
+[INFO ] root -   False Negatives: 29
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.809
+[INFO ] root -   Precision: 0.757
+[INFO ] root -   Recall:    0.491
+[INFO ] root -   F1-Score:  0.596
+[INFO ] root - Filtered correspondences: 25133 -> 25133 (threshold=0.0)
+[INFO ] root - Greedy matching: 25133 -> 2755 correspondences (5510 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 25133 -> 2755 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 21195 -> 5510 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  28
+[INFO ] root -   True Negatives:  132
+[INFO ] root -   False Positives: 10
+[INFO ] root -   False Negatives: 29
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.804
+[INFO ] root -   Precision: 0.737
+[INFO ] root -   Recall:    0.491
+[INFO ] root -   F1-Score:  0.589
+[INFO ] root - Filtered correspondences: 19381 -> 19381 (threshold=0.0)
+[INFO ] root - Greedy matching: 19381 -> 2652 correspondences (5304 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 19381 -> 2652 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 17566 -> 5304 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  28
+[INFO ] root -   True Negatives:  130
+[INFO ] root -   False Positives: 12
+[INFO ] root -   False Negatives: 29
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.794
+[INFO ] root -   Precision: 0.700
+[INFO ] root -   Recall:    0.491
+[INFO ] root -   F1-Score:  0.577
+[INFO ] root - Filtered correspondences: 15396 -> 15396 (threshold=0.0)
+[INFO ] root - Greedy matching: 15396 -> 2529 correspondences (5058 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 15396 -> 2529 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 14996 -> 5058 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  27
+[INFO ] root -   True Negatives:  132
+[INFO ] root -   False Positives: 10
+[INFO ] root -   False Negatives: 30
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.799
+[INFO ] root -   Precision: 0.730
+[INFO ] root -   Recall:    0.474
+[INFO ] root -   F1-Score:  0.574
+[INFO ] root - Filtered correspondences: 11060 -> 11060 (threshold=0.0)
+[INFO ] root - Greedy matching: 11060 -> 2376 correspondences (4752 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 11060 -> 2376 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 11302 -> 4752 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  27
+[INFO ] root -   True Negatives:  131
+[INFO ] root -   False Positives: 11
+[INFO ] root -   False Negatives: 30
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.794
+[INFO ] root -   Precision: 0.711
+[INFO ] root -   Recall:    0.474
+[INFO ] root -   F1-Score:  0.568
+[INFO ] root - Filtered correspondences: 7473 -> 7473 (threshold=0.0)
+[INFO ] root - Greedy matching: 7473 -> 2059 correspondences (4118 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 7473 -> 2059 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 8250 -> 4118 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  24
+[INFO ] root -   True Negatives:  134
+[INFO ] root -   False Positives: 8
+[INFO ] root -   False Negatives: 33
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.794
+[INFO ] root -   Precision: 0.750
+[INFO ] root -   Recall:    0.421
+[INFO ] root -   F1-Score:  0.539
+[INFO ] root - Filtered correspondences: 5883 -> 5883 (threshold=0.0)
+[INFO ] root - Greedy matching: 5883 -> 1857 correspondences (3714 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 5883 -> 1857 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 6997 -> 3714 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  20
+[INFO ] root -   True Negatives:  133
+[INFO ] root -   False Positives: 9
+[INFO ] root -   False Negatives: 37
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.769
+[INFO ] root -   Precision: 0.690
+[INFO ] root -   Recall:    0.351
+[INFO ] root -   F1-Score:  0.465
+[INFO ] root - Filtered correspondences: 4117 -> 4117 (threshold=0.0)
+[INFO ] root - Greedy matching: 4117 -> 1546 correspondences (3092 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 4117 -> 1546 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 5364 -> 3092 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  16
+[INFO ] root -   True Negatives:  132
+[INFO ] root -   False Positives: 10
+[INFO ] root -   False Negatives: 41
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.744
+[INFO ] root -   Precision: 0.615
+[INFO ] root -   Recall:    0.281
+[INFO ] root -   F1-Score:  0.386
+[INFO ] root - Filtered correspondences: 2735 -> 2735 (threshold=0.0)
+[INFO ] root - Greedy matching: 2735 -> 1295 correspondences (2590 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 2735 -> 1295 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 3997 -> 2590 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  15
+[INFO ] root -   True Negatives:  134
+[INFO ] root -   False Positives: 8
+[INFO ] root -   False Negatives: 42
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.749
+[INFO ] root -   Precision: 0.652
+[INFO ] root -   Recall:    0.263
+[INFO ] root -   F1-Score:  0.375
+[INFO ] root - Filtered correspondences: 32974 -> 32974 (threshold=0.0)
+[INFO ] root - Greedy matching: 32974 -> 3036 correspondences (6072 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 32974 -> 3036 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 23302 -> 6072 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  26
+[INFO ] root -   True Negatives:  129
+[INFO ] root -   False Positives: 13
+[INFO ] root -   False Negatives: 31
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.779
+[INFO ] root -   Precision: 0.667
+[INFO ] root -   Recall:    0.456
+[INFO ] root -   F1-Score:  0.542
+[INFO ] root - Filtered correspondences: 31087 -> 31087 (threshold=0.0)
+[INFO ] root - Greedy matching: 31087 -> 2949 correspondences (5898 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 31087 -> 2949 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 23036 -> 5898 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  28
+[INFO ] root -   True Negatives:  129
+[INFO ] root -   False Positives: 13
+[INFO ] root -   False Negatives: 29
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.789
+[INFO ] root -   Precision: 0.683
+[INFO ] root -   Recall:    0.491
+[INFO ] root -   F1-Score:  0.571
+[INFO ] root - Filtered correspondences: 28741 -> 28741 (threshold=0.0)
+[INFO ] root - Greedy matching: 28741 -> 2852 correspondences (5704 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 28741 -> 2852 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 22508 -> 5704 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  28
+[INFO ] root -   True Negatives:  133
+[INFO ] root -   False Positives: 9
+[INFO ] root -   False Negatives: 29
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.809
+[INFO ] root -   Precision: 0.757
+[INFO ] root -   Recall:    0.491
+[INFO ] root -   F1-Score:  0.596
+[INFO ] root - Filtered correspondences: 25133 -> 25133 (threshold=0.0)
+[INFO ] root - Greedy matching: 25133 -> 2755 correspondences (5510 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 25133 -> 2755 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 21195 -> 5510 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  28
+[INFO ] root -   True Negatives:  132
+[INFO ] root -   False Positives: 10
+[INFO ] root -   False Negatives: 29
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.804
+[INFO ] root -   Precision: 0.737
+[INFO ] root -   Recall:    0.491
+[INFO ] root -   F1-Score:  0.589
+[INFO ] root - Filtered correspondences: 19381 -> 19381 (threshold=0.0)
+[INFO ] root - Greedy matching: 19381 -> 2652 correspondences (5304 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 19381 -> 2652 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 17566 -> 5304 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  28
+[INFO ] root -   True Negatives:  130
+[INFO ] root -   False Positives: 12
+[INFO ] root -   False Negatives: 29
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.794
+[INFO ] root -   Precision: 0.700
+[INFO ] root -   Recall:    0.491
+[INFO ] root -   F1-Score:  0.577
+[INFO ] root - Filtered correspondences: 15396 -> 15396 (threshold=0.0)
+[INFO ] root - Greedy matching: 15396 -> 2529 correspondences (5058 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 15396 -> 2529 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 14996 -> 5058 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  27
+[INFO ] root -   True Negatives:  132
+[INFO ] root -   False Positives: 10
+[INFO ] root -   False Negatives: 30
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.799
+[INFO ] root -   Precision: 0.730
+[INFO ] root -   Recall:    0.474
+[INFO ] root -   F1-Score:  0.574
+[INFO ] root - Filtered correspondences: 11060 -> 11060 (threshold=0.0)
+[INFO ] root - Greedy matching: 11060 -> 2376 correspondences (4752 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 11060 -> 2376 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 11302 -> 4752 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  27
+[INFO ] root -   True Negatives:  131
+[INFO ] root -   False Positives: 11
+[INFO ] root -   False Negatives: 30
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.794
+[INFO ] root -   Precision: 0.711
+[INFO ] root -   Recall:    0.474
+[INFO ] root -   F1-Score:  0.568
+[INFO ] root - Filtered correspondences: 7473 -> 7473 (threshold=0.0)
+[INFO ] root - Greedy matching: 7473 -> 2059 correspondences (4118 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 7473 -> 2059 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 8250 -> 4118 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  24
+[INFO ] root -   True Negatives:  134
+[INFO ] root -   False Positives: 8
+[INFO ] root -   False Negatives: 33
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.794
+[INFO ] root -   Precision: 0.750
+[INFO ] root -   Recall:    0.421
+[INFO ] root -   F1-Score:  0.539
+[INFO ] root - Filtered correspondences: 5883 -> 5883 (threshold=0.0)
+[INFO ] root - Greedy matching: 5883 -> 1857 correspondences (3714 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 5883 -> 1857 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 6997 -> 3714 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  20
+[INFO ] root -   True Negatives:  133
+[INFO ] root -   False Positives: 9
+[INFO ] root -   False Negatives: 37
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.769
+[INFO ] root -   Precision: 0.690
+[INFO ] root -   Recall:    0.351
+[INFO ] root -   F1-Score:  0.465
+[INFO ] root - Filtered correspondences: 4117 -> 4117 (threshold=0.0)
+[INFO ] root - Greedy matching: 4117 -> 1546 correspondences (3092 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 4117 -> 1546 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 5364 -> 3092 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  16
+[INFO ] root -   True Negatives:  132
+[INFO ] root -   False Positives: 10
+[INFO ] root -   False Negatives: 41
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.744
+[INFO ] root -   Precision: 0.615
+[INFO ] root -   Recall:    0.281
+[INFO ] root -   F1-Score:  0.386
+[INFO ] root - Filtered correspondences: 2735 -> 2735 (threshold=0.0)
+[INFO ] root - Greedy matching: 2735 -> 1295 correspondences (2590 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 2735 -> 1295 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 3997 -> 2590 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  15
+[INFO ] root -   True Negatives:  134
+[INFO ] root -   False Positives: 8
+[INFO ] root -   False Negatives: 42
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.749
+[INFO ] root -   Precision: 0.652
+[INFO ] root -   Recall:    0.263
+[INFO ] root -   F1-Score:  0.375
+[INFO ] root - Filtered correspondences: 6384 -> 6384 (threshold=0.0)
+[INFO ] root - Greedy matching: 6384 -> 2038 correspondences (4076 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 6384 -> 2038 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 7426 -> 4076 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  24
+[INFO ] root -   True Negatives:  134
+[INFO ] root -   False Positives: 8
+[INFO ] root -   False Negatives: 33
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.794
+[INFO ] root -   Precision: 0.750
+[INFO ] root -   Recall:    0.421
+[INFO ] root -   F1-Score:  0.539
+[INFO ] root - Filtered correspondences: 6384 -> 6384 (threshold=0.0)
+[INFO ] root - Greedy matching: 6384 -> 2038 correspondences (4076 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 6384 -> 2038 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 7426 -> 4076 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  24
+[INFO ] root -   True Negatives:  134
+[INFO ] root -   False Positives: 8
+[INFO ] root -   False Negatives: 33
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.794
+[INFO ] root -   Precision: 0.750
+[INFO ] root -   Recall:    0.421
+[INFO ] root -   F1-Score:  0.539
+[INFO ] root - Filtered correspondences: 6384 -> 6384 (threshold=0.0)
+[INFO ] root - Greedy matching: 6384 -> 2038 correspondences (4076 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 6384 -> 2038 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 7426 -> 4076 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  24
+[INFO ] root -   True Negatives:  134
+[INFO ] root -   False Positives: 8
+[INFO ] root -   False Negatives: 33
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.794
+[INFO ] root -   Precision: 0.750
+[INFO ] root -   Recall:    0.421
+[INFO ] root -   F1-Score:  0.539
+[INFO ] root - Filtered correspondences: 6383 -> 6383 (threshold=0.0)
+[INFO ] root - Greedy matching: 6383 -> 2038 correspondences (4076 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 6383 -> 2038 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 7425 -> 4076 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  25
+[INFO ] root -   True Negatives:  134
+[INFO ] root -   False Positives: 8
+[INFO ] root -   False Negatives: 32
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.799
+[INFO ] root -   Precision: 0.758
+[INFO ] root -   Recall:    0.439
+[INFO ] root -   F1-Score:  0.556
+[INFO ] root - Filtered correspondences: 6363 -> 6363 (threshold=0.0)
+[INFO ] root - Greedy matching: 6363 -> 2038 correspondences (4076 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 6363 -> 2038 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 7411 -> 4076 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  26
+[INFO ] root -   True Negatives:  135
+[INFO ] root -   False Positives: 7
+[INFO ] root -   False Negatives: 31
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.809
+[INFO ] root -   Precision: 0.788
+[INFO ] root -   Recall:    0.456
+[INFO ] root -   F1-Score:  0.578
+[INFO ] root - Filtered correspondences: 6312 -> 6312 (threshold=0.0)
+[INFO ] root - Greedy matching: 6312 -> 2030 correspondences (4060 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 6312 -> 2030 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 7373 -> 4060 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  23
+[INFO ] root -   True Negatives:  135
+[INFO ] root -   False Positives: 7
+[INFO ] root -   False Negatives: 34
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.794
+[INFO ] root -   Precision: 0.767
+[INFO ] root -   Recall:    0.404
+[INFO ] root -   F1-Score:  0.529
+[INFO ] root - Filtered correspondences: 6165 -> 6165 (threshold=0.0)
+[INFO ] root - Greedy matching: 6165 -> 2006 correspondences (4012 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 6165 -> 2006 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 7261 -> 4012 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  26
+[INFO ] root -   True Negatives:  136
+[INFO ] root -   False Positives: 6
+[INFO ] root -   False Negatives: 31
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.814
+[INFO ] root -   Precision: 0.812
+[INFO ] root -   Recall:    0.456
+[INFO ] root -   F1-Score:  0.584
+[INFO ] root - Filtered correspondences: 5627 -> 5627 (threshold=0.0)
+[INFO ] root - Greedy matching: 5627 -> 1947 correspondences (3894 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 5627 -> 1947 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 6933 -> 3894 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  26
+[INFO ] root -   True Negatives:  135
+[INFO ] root -   False Positives: 7
+[INFO ] root -   False Negatives: 31
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.809
+[INFO ] root -   Precision: 0.788
+[INFO ] root -   Recall:    0.456
+[INFO ] root -   F1-Score:  0.578
+[INFO ] root - Filtered correspondences: 4926 -> 4926 (threshold=0.0)
+[INFO ] root - Greedy matching: 4926 -> 1794 correspondences (3588 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 4926 -> 1794 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 6251 -> 3588 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  22
+[INFO ] root -   True Negatives:  133
+[INFO ] root -   False Positives: 9
+[INFO ] root -   False Negatives: 35
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.779
+[INFO ] root -   Precision: 0.710
+[INFO ] root -   Recall:    0.386
+[INFO ] root -   F1-Score:  0.500
+[INFO ] root - Filtered correspondences: 3735 -> 3735 (threshold=0.0)
+[INFO ] root - Greedy matching: 3735 -> 1513 correspondences (3026 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 3735 -> 1513 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 5040 -> 3026 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  18
+[INFO ] root -   True Negatives:  134
+[INFO ] root -   False Positives: 8
+[INFO ] root -   False Negatives: 39
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.764
+[INFO ] root -   Precision: 0.692
+[INFO ] root -   Recall:    0.316
+[INFO ] root -   F1-Score:  0.434
+[INFO ] root - Filtered correspondences: 2606 -> 2606 (threshold=0.0)
+[INFO ] root - Greedy matching: 2606 -> 1272 correspondences (2544 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 2606 -> 1272 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 3846 -> 2544 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  14
+[INFO ] root -   True Negatives:  133
+[INFO ] root -   False Positives: 9
+[INFO ] root -   False Negatives: 43
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.739
+[INFO ] root -   Precision: 0.609
+[INFO ] root -   Recall:    0.246
+[INFO ] root -   F1-Score:  0.350
+[INFO ] root - Filtered correspondences: 6384 -> 6384 (threshold=0.0)
+[INFO ] root - Greedy matching: 6384 -> 2038 correspondences (4076 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 6384 -> 2038 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 7426 -> 4076 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  24
+[INFO ] root -   True Negatives:  134
+[INFO ] root -   False Positives: 8
+[INFO ] root -   False Negatives: 33
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.794
+[INFO ] root -   Precision: 0.750
+[INFO ] root -   Recall:    0.421
+[INFO ] root -   F1-Score:  0.539
+[INFO ] root - Filtered correspondences: 6384 -> 6384 (threshold=0.0)
+[INFO ] root - Greedy matching: 6384 -> 2038 correspondences (4076 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 6384 -> 2038 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 7426 -> 4076 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  24
+[INFO ] root -   True Negatives:  134
+[INFO ] root -   False Positives: 8
+[INFO ] root -   False Negatives: 33
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.794
+[INFO ] root -   Precision: 0.750
+[INFO ] root -   Recall:    0.421
+[INFO ] root -   F1-Score:  0.539
+[INFO ] root - Filtered correspondences: 6384 -> 6384 (threshold=0.0)
+[INFO ] root - Greedy matching: 6384 -> 2038 correspondences (4076 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 6384 -> 2038 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 7426 -> 4076 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  24
+[INFO ] root -   True Negatives:  134
+[INFO ] root -   False Positives: 8
+[INFO ] root -   False Negatives: 33
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.794
+[INFO ] root -   Precision: 0.750
+[INFO ] root -   Recall:    0.421
+[INFO ] root -   F1-Score:  0.539
+[INFO ] root - Filtered correspondences: 6383 -> 6383 (threshold=0.0)
+[INFO ] root - Greedy matching: 6383 -> 2038 correspondences (4076 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 6383 -> 2038 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 7425 -> 4076 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  25
+[INFO ] root -   True Negatives:  134
+[INFO ] root -   False Positives: 8
+[INFO ] root -   False Negatives: 32
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.799
+[INFO ] root -   Precision: 0.758
+[INFO ] root -   Recall:    0.439
+[INFO ] root -   F1-Score:  0.556
+[INFO ] root - Filtered correspondences: 6363 -> 6363 (threshold=0.0)
+[INFO ] root - Greedy matching: 6363 -> 2038 correspondences (4076 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 6363 -> 2038 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 7411 -> 4076 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  26
+[INFO ] root -   True Negatives:  135
+[INFO ] root -   False Positives: 7
+[INFO ] root -   False Negatives: 31
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.809
+[INFO ] root -   Precision: 0.788
+[INFO ] root -   Recall:    0.456
+[INFO ] root -   F1-Score:  0.578
+[INFO ] root - Filtered correspondences: 6312 -> 6312 (threshold=0.0)
+[INFO ] root - Greedy matching: 6312 -> 2030 correspondences (4060 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 6312 -> 2030 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 7373 -> 4060 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  23
+[INFO ] root -   True Negatives:  135
+[INFO ] root -   False Positives: 7
+[INFO ] root -   False Negatives: 34
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.794
+[INFO ] root -   Precision: 0.767
+[INFO ] root -   Recall:    0.404
+[INFO ] root -   F1-Score:  0.529
+[INFO ] root - Filtered correspondences: 6165 -> 6165 (threshold=0.0)
+[INFO ] root - Greedy matching: 6165 -> 2006 correspondences (4012 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 6165 -> 2006 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 7261 -> 4012 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  26
+[INFO ] root -   True Negatives:  136
+[INFO ] root -   False Positives: 6
+[INFO ] root -   False Negatives: 31
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.814
+[INFO ] root -   Precision: 0.812
+[INFO ] root -   Recall:    0.456
+[INFO ] root -   F1-Score:  0.584
+[INFO ] root - Filtered correspondences: 5627 -> 5627 (threshold=0.0)
+[INFO ] root - Greedy matching: 5627 -> 1947 correspondences (3894 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 5627 -> 1947 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 6933 -> 3894 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  26
+[INFO ] root -   True Negatives:  135
+[INFO ] root -   False Positives: 7
+[INFO ] root -   False Negatives: 31
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.809
+[INFO ] root -   Precision: 0.788
+[INFO ] root -   Recall:    0.456
+[INFO ] root -   F1-Score:  0.578
+[INFO ] root - Filtered correspondences: 4926 -> 4926 (threshold=0.0)
+[INFO ] root - Greedy matching: 4926 -> 1794 correspondences (3588 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 4926 -> 1794 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 6251 -> 3588 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  22
+[INFO ] root -   True Negatives:  133
+[INFO ] root -   False Positives: 9
+[INFO ] root -   False Negatives: 35
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.779
+[INFO ] root -   Precision: 0.710
+[INFO ] root -   Recall:    0.386
+[INFO ] root -   F1-Score:  0.500
+[INFO ] root - Filtered correspondences: 3735 -> 3735 (threshold=0.0)
+[INFO ] root - Greedy matching: 3735 -> 1513 correspondences (3026 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 3735 -> 1513 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 5040 -> 3026 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  18
+[INFO ] root -   True Negatives:  134
+[INFO ] root -   False Positives: 8
+[INFO ] root -   False Negatives: 39
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.764
+[INFO ] root -   Precision: 0.692
+[INFO ] root -   Recall:    0.316
+[INFO ] root -   F1-Score:  0.434
+[INFO ] root - Filtered correspondences: 2606 -> 2606 (threshold=0.0)
+[INFO ] root - Greedy matching: 2606 -> 1272 correspondences (2544 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 2606 -> 1272 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 3846 -> 2544 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  14
+[INFO ] root -   True Negatives:  133
+[INFO ] root -   False Positives: 9
+[INFO ] root -   False Negatives: 43
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.739
+[INFO ] root -   Precision: 0.609
+[INFO ] root -   Recall:    0.246
+[INFO ] root -   F1-Score:  0.350
+[INFO ] root - Filtered correspondences: 6384 -> 6384 (threshold=0.0)
+[INFO ] root - Greedy matching: 6384 -> 2038 correspondences (4076 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 6384 -> 2038 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 7426 -> 4076 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  24
+[INFO ] root -   True Negatives:  134
+[INFO ] root -   False Positives: 8
+[INFO ] root -   False Negatives: 33
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.794
+[INFO ] root -   Precision: 0.750
+[INFO ] root -   Recall:    0.421
+[INFO ] root -   F1-Score:  0.539
+[INFO ] root - Filtered correspondences: 6384 -> 6384 (threshold=0.0)
+[INFO ] root - Greedy matching: 6384 -> 2038 correspondences (4076 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 6384 -> 2038 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 7426 -> 4076 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  24
+[INFO ] root -   True Negatives:  134
+[INFO ] root -   False Positives: 8
+[INFO ] root -   False Negatives: 33
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.794
+[INFO ] root -   Precision: 0.750
+[INFO ] root -   Recall:    0.421
+[INFO ] root -   F1-Score:  0.539
+[INFO ] root - Filtered correspondences: 6384 -> 6384 (threshold=0.0)
+[INFO ] root - Greedy matching: 6384 -> 2038 correspondences (4076 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 6384 -> 2038 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 7426 -> 4076 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  24
+[INFO ] root -   True Negatives:  134
+[INFO ] root -   False Positives: 8
+[INFO ] root -   False Negatives: 33
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.794
+[INFO ] root -   Precision: 0.750
+[INFO ] root -   Recall:    0.421
+[INFO ] root -   F1-Score:  0.539
+[INFO ] root - Filtered correspondences: 6383 -> 6383 (threshold=0.0)
+[INFO ] root - Greedy matching: 6383 -> 2038 correspondences (4076 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 6383 -> 2038 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 7425 -> 4076 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  25
+[INFO ] root -   True Negatives:  134
+[INFO ] root -   False Positives: 8
+[INFO ] root -   False Negatives: 32
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.799
+[INFO ] root -   Precision: 0.758
+[INFO ] root -   Recall:    0.439
+[INFO ] root -   F1-Score:  0.556
+[INFO ] root - Filtered correspondences: 6363 -> 6363 (threshold=0.0)
+[INFO ] root - Greedy matching: 6363 -> 2038 correspondences (4076 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 6363 -> 2038 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 7411 -> 4076 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  26
+[INFO ] root -   True Negatives:  135
+[INFO ] root -   False Positives: 7
+[INFO ] root -   False Negatives: 31
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.809
+[INFO ] root -   Precision: 0.788
+[INFO ] root -   Recall:    0.456
+[INFO ] root -   F1-Score:  0.578
+[INFO ] root - Filtered correspondences: 6312 -> 6312 (threshold=0.0)
+[INFO ] root - Greedy matching: 6312 -> 2030 correspondences (4060 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 6312 -> 2030 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 7373 -> 4060 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  23
+[INFO ] root -   True Negatives:  135
+[INFO ] root -   False Positives: 7
+[INFO ] root -   False Negatives: 34
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.794
+[INFO ] root -   Precision: 0.767
+[INFO ] root -   Recall:    0.404
+[INFO ] root -   F1-Score:  0.529
+[INFO ] root - Filtered correspondences: 6165 -> 6165 (threshold=0.0)
+[INFO ] root - Greedy matching: 6165 -> 2006 correspondences (4012 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 6165 -> 2006 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 7261 -> 4012 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  26
+[INFO ] root -   True Negatives:  136
+[INFO ] root -   False Positives: 6
+[INFO ] root -   False Negatives: 31
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.814
+[INFO ] root -   Precision: 0.812
+[INFO ] root -   Recall:    0.456
+[INFO ] root -   F1-Score:  0.584
+[INFO ] root - Filtered correspondences: 5627 -> 5627 (threshold=0.0)
+[INFO ] root - Greedy matching: 5627 -> 1947 correspondences (3894 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 5627 -> 1947 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 6933 -> 3894 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  26
+[INFO ] root -   True Negatives:  135
+[INFO ] root -   False Positives: 7
+[INFO ] root -   False Negatives: 31
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.809
+[INFO ] root -   Precision: 0.788
+[INFO ] root -   Recall:    0.456
+[INFO ] root -   F1-Score:  0.578
+[INFO ] root - Filtered correspondences: 4926 -> 4926 (threshold=0.0)
+[INFO ] root - Greedy matching: 4926 -> 1794 correspondences (3588 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 4926 -> 1794 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 6251 -> 3588 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  22
+[INFO ] root -   True Negatives:  133
+[INFO ] root -   False Positives: 9
+[INFO ] root -   False Negatives: 35
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.779
+[INFO ] root -   Precision: 0.710
+[INFO ] root -   Recall:    0.386
+[INFO ] root -   F1-Score:  0.500
+[INFO ] root - Filtered correspondences: 3735 -> 3735 (threshold=0.0)
+[INFO ] root - Greedy matching: 3735 -> 1513 correspondences (3026 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 3735 -> 1513 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 5040 -> 3026 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  18
+[INFO ] root -   True Negatives:  134
+[INFO ] root -   False Positives: 8
+[INFO ] root -   False Negatives: 39
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.764
+[INFO ] root -   Precision: 0.692
+[INFO ] root -   Recall:    0.316
+[INFO ] root -   F1-Score:  0.434
+[INFO ] root - Filtered correspondences: 2606 -> 2606 (threshold=0.0)
+[INFO ] root - Greedy matching: 2606 -> 1272 correspondences (2544 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 2606 -> 1272 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 3846 -> 2544 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  14
+[INFO ] root -   True Negatives:  133
+[INFO ] root -   False Positives: 9
+[INFO ] root -   False Negatives: 43
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.739
+[INFO ] root -   Precision: 0.609
+[INFO ] root -   Recall:    0.246
+[INFO ] root -   F1-Score:  0.350
+[INFO ] root - Filtered correspondences: 600321 -> 600321 (threshold=0.0)
+[INFO ] root - Greedy matching: 600321 -> 14796 correspondences (29592 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 600321 -> 14796 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 58148 -> 29592 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  45
+[INFO ] root -   True Negatives:  141
+[INFO ] root -   False Positives: 1
+[INFO ] root -   False Negatives: 22
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.890
+[INFO ] root -   Precision: 0.978
+[INFO ] root -   Recall:    0.672
+[INFO ] root -   F1-Score:  0.796
+[INFO ] root - Filtered correspondences: 441990 -> 441990 (threshold=0.0)
+[INFO ] root - Greedy matching: 441990 -> 13850 correspondences (27700 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 441990 -> 13850 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 55493 -> 27700 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  46
+[INFO ] root -   True Negatives:  140
+[INFO ] root -   False Positives: 2
+[INFO ] root -   False Negatives: 21
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.890
+[INFO ] root -   Precision: 0.958
+[INFO ] root -   Recall:    0.687
+[INFO ] root -   F1-Score:  0.800
+[INFO ] root - Filtered correspondences: 296762 -> 296762 (threshold=0.0)
+[INFO ] root - Greedy matching: 296762 -> 12498 correspondences (24996 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 296762 -> 12498 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 51302 -> 24996 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  46
+[INFO ] root -   True Negatives:  141
+[INFO ] root -   False Positives: 1
+[INFO ] root -   False Negatives: 21
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.895
+[INFO ] root -   Precision: 0.979
+[INFO ] root -   Recall:    0.687
+[INFO ] root -   F1-Score:  0.807
+[INFO ] root - Filtered correspondences: 189531 -> 189531 (threshold=0.0)
+[INFO ] root - Greedy matching: 189531 -> 10978 correspondences (21956 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 189531 -> 10978 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 45382 -> 21956 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  45
+[INFO ] root -   True Negatives:  141
+[INFO ] root -   False Positives: 1
+[INFO ] root -   False Negatives: 22
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.890
+[INFO ] root -   Precision: 0.978
+[INFO ] root -   Recall:    0.672
+[INFO ] root -   F1-Score:  0.796
+[INFO ] root - Filtered correspondences: 112798 -> 112798 (threshold=0.0)
+[INFO ] root - Greedy matching: 112798 -> 8852 correspondences (17704 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 112798 -> 8852 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 37491 -> 17704 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  46
+[INFO ] root -   True Negatives:  141
+[INFO ] root -   False Positives: 1
+[INFO ] root -   False Negatives: 21
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.895
+[INFO ] root -   Precision: 0.979
+[INFO ] root -   Recall:    0.687
+[INFO ] root -   F1-Score:  0.807
+[INFO ] root - Filtered correspondences: 67214 -> 67214 (threshold=0.0)
+[INFO ] root - Greedy matching: 67214 -> 6728 correspondences (13456 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 67214 -> 6728 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 29630 -> 13456 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  46
+[INFO ] root -   True Negatives:  142
+[INFO ] root -   False Positives: 0
+[INFO ] root -   False Negatives: 21
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.900
+[INFO ] root -   Precision: 1.000
+[INFO ] root -   Recall:    0.687
+[INFO ] root -   F1-Score:  0.814
+[INFO ] root - Filtered correspondences: 37050 -> 37050 (threshold=0.0)
+[INFO ] root - Greedy matching: 37050 -> 5064 correspondences (10128 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 37050 -> 5064 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 21181 -> 10128 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  46
+[INFO ] root -   True Negatives:  142
+[INFO ] root -   False Positives: 0
+[INFO ] root -   False Negatives: 21
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.900
+[INFO ] root -   Precision: 1.000
+[INFO ] root -   Recall:    0.687
+[INFO ] root -   F1-Score:  0.814
+[INFO ] root - Filtered correspondences: 18145 -> 18145 (threshold=0.0)
+[INFO ] root - Greedy matching: 18145 -> 3846 correspondences (7692 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 18145 -> 3846 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 13280 -> 7692 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  44
+[INFO ] root -   True Negatives:  142
+[INFO ] root -   False Positives: 0
+[INFO ] root -   False Negatives: 23
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.890
+[INFO ] root -   Precision: 1.000
+[INFO ] root -   Recall:    0.657
+[INFO ] root -   F1-Score:  0.793
+[INFO ] root - Filtered correspondences: 6155 -> 6155 (threshold=0.0)
+[INFO ] root - Greedy matching: 6155 -> 2570 correspondences (5140 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 6155 -> 2570 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 7158 -> 5140 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  34
+[INFO ] root -   True Negatives:  142
+[INFO ] root -   False Positives: 0
+[INFO ] root -   False Negatives: 33
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.842
+[INFO ] root -   Precision: 1.000
+[INFO ] root -   Recall:    0.507
+[INFO ] root -   F1-Score:  0.673
+[INFO ] root - Filtered correspondences: 2248 -> 2248 (threshold=0.0)
+[INFO ] root - Greedy matching: 2248 -> 1631 correspondences (3262 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 2248 -> 1631 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 3802 -> 3262 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  30
+[INFO ] root -   True Negatives:  142
+[INFO ] root -   False Positives: 0
+[INFO ] root -   False Negatives: 37
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.823
+[INFO ] root -   Precision: 1.000
+[INFO ] root -   Recall:    0.448
+[INFO ] root -   F1-Score:  0.619
+[INFO ] root - Filtered correspondences: 195229 -> 195229 (threshold=0.0)
+[INFO ] root - Greedy matching: 195229 -> 18765 correspondences (37530 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 195229 -> 18765 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 58169 -> 37530 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  62
+[INFO ] root -   True Negatives:  95
+[INFO ] root -   False Positives: 47
+[INFO ] root -   False Negatives: 8
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.741
+[INFO ] root -   Precision: 0.569
+[INFO ] root -   Recall:    0.886
+[INFO ] root -   F1-Score:  0.693
+[INFO ] root - Filtered correspondences: 136682 -> 136682 (threshold=0.0)
+[INFO ] root - Greedy matching: 136682 -> 16631 correspondences (33262 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 136682 -> 16631 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 51943 -> 33262 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  62
+[INFO ] root -   True Negatives:  98
+[INFO ] root -   False Positives: 44
+[INFO ] root -   False Negatives: 8
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.755
+[INFO ] root -   Precision: 0.585
+[INFO ] root -   Recall:    0.886
+[INFO ] root -   F1-Score:  0.705
+[INFO ] root - Filtered correspondences: 87359 -> 87359 (threshold=0.0)
+[INFO ] root - Greedy matching: 87359 -> 14400 correspondences (28800 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 87359 -> 14400 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 44461 -> 28800 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  62
+[INFO ] root -   True Negatives:  98
+[INFO ] root -   False Positives: 44
+[INFO ] root -   False Negatives: 8
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.755
+[INFO ] root -   Precision: 0.585
+[INFO ] root -   Recall:    0.886
+[INFO ] root -   F1-Score:  0.705
+[INFO ] root - Filtered correspondences: 53903 -> 53903 (threshold=0.0)
+[INFO ] root - Greedy matching: 53903 -> 11968 correspondences (23936 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 53903 -> 11968 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 35702 -> 23936 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  60
+[INFO ] root -   True Negatives:  106
+[INFO ] root -   False Positives: 36
+[INFO ] root -   False Negatives: 10
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.783
+[INFO ] root -   Precision: 0.625
+[INFO ] root -   Recall:    0.857
+[INFO ] root -   F1-Score:  0.723
+[INFO ] root - Filtered correspondences: 33075 -> 33075 (threshold=0.0)
+[INFO ] root - Greedy matching: 33075 -> 9483 correspondences (18966 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 33075 -> 9483 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 26728 -> 18966 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  59
+[INFO ] root -   True Negatives:  110
+[INFO ] root -   False Positives: 32
+[INFO ] root -   False Negatives: 11
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.797
+[INFO ] root -   Precision: 0.648
+[INFO ] root -   Recall:    0.843
+[INFO ] root -   F1-Score:  0.733
+[INFO ] root - Filtered correspondences: 20231 -> 20231 (threshold=0.0)
+[INFO ] root - Greedy matching: 20231 -> 7519 correspondences (15038 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 20231 -> 7519 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 19584 -> 15038 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  50
+[INFO ] root -   True Negatives:  119
+[INFO ] root -   False Positives: 23
+[INFO ] root -   False Negatives: 20
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.797
+[INFO ] root -   Precision: 0.685
+[INFO ] root -   Recall:    0.714
+[INFO ] root -   F1-Score:  0.699
+[INFO ] root - Filtered correspondences: 11657 -> 11657 (threshold=0.0)
+[INFO ] root - Greedy matching: 11657 -> 5504 correspondences (11008 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 11657 -> 5504 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 13268 -> 11008 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  45
+[INFO ] root -   True Negatives:  124
+[INFO ] root -   False Positives: 18
+[INFO ] root -   False Negatives: 25
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.797
+[INFO ] root -   Precision: 0.714
+[INFO ] root -   Recall:    0.643
+[INFO ] root -   F1-Score:  0.677
+[INFO ] root - Filtered correspondences: 5941 -> 5941 (threshold=0.0)
+[INFO ] root - Greedy matching: 5941 -> 3874 correspondences (7748 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 5941 -> 3874 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 8552 -> 7748 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  31
+[INFO ] root -   True Negatives:  125
+[INFO ] root -   False Positives: 17
+[INFO ] root -   False Negatives: 39
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.736
+[INFO ] root -   Precision: 0.646
+[INFO ] root -   Recall:    0.443
+[INFO ] root -   F1-Score:  0.525
+[INFO ] root - Filtered correspondences: 3133 -> 3133 (threshold=0.0)
+[INFO ] root - Greedy matching: 3133 -> 2755 correspondences (5510 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 3133 -> 2755 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 5707 -> 5510 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  22
+[INFO ] root -   True Negatives:  128
+[INFO ] root -   False Positives: 14
+[INFO ] root -   False Negatives: 48
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.708
+[INFO ] root -   Precision: 0.611
+[INFO ] root -   Recall:    0.314
+[INFO ] root -   F1-Score:  0.415
+[INFO ] root - Filtered correspondences: 2024 -> 2024 (threshold=0.0)
+[INFO ] root - Greedy matching: 2024 -> 1970 correspondences (3940 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 2024 -> 1970 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 3972 -> 3940 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  15
+[INFO ] root -   True Negatives:  135
+[INFO ] root -   False Positives: 7
+[INFO ] root -   False Negatives: 55
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.708
+[INFO ] root -   Precision: 0.682
+[INFO ] root -   Recall:    0.214
+[INFO ] root -   F1-Score:  0.326
+[INFO ] root - Filtered correspondences: 258636 -> 258636 (threshold=0.0)
+[INFO ] root - Greedy matching: 258636 -> 9456 correspondences (18912 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 258636 -> 9456 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 48497 -> 18912 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  29
+[INFO ] root -   True Negatives:  128
+[INFO ] root -   False Positives: 14
+[INFO ] root -   False Negatives: 28
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.789
+[INFO ] root -   Precision: 0.674
+[INFO ] root -   Recall:    0.509
+[INFO ] root -   F1-Score:  0.580
+[INFO ] root - Filtered correspondences: 177207 -> 177207 (threshold=0.0)
+[INFO ] root - Greedy matching: 177207 -> 7477 correspondences (14954 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 177207 -> 7477 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 43768 -> 14954 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  29
+[INFO ] root -   True Negatives:  129
+[INFO ] root -   False Positives: 13
+[INFO ] root -   False Negatives: 28
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.794
+[INFO ] root -   Precision: 0.690
+[INFO ] root -   Recall:    0.509
+[INFO ] root -   F1-Score:  0.586
+[INFO ] root - Filtered correspondences: 120334 -> 120334 (threshold=0.0)
+[INFO ] root - Greedy matching: 120334 -> 6042 correspondences (12084 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 120334 -> 6042 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 36674 -> 12084 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  30
+[INFO ] root -   True Negatives:  131
+[INFO ] root -   False Positives: 11
+[INFO ] root -   False Negatives: 27
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.809
+[INFO ] root -   Precision: 0.732
+[INFO ] root -   Recall:    0.526
+[INFO ] root -   F1-Score:  0.612
+[INFO ] root - Filtered correspondences: 72612 -> 72612 (threshold=0.0)
+[INFO ] root - Greedy matching: 72612 -> 4954 correspondences (9908 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 72612 -> 4954 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 27827 -> 9908 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  27
+[INFO ] root -   True Negatives:  128
+[INFO ] root -   False Positives: 14
+[INFO ] root -   False Negatives: 30
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.779
+[INFO ] root -   Precision: 0.659
+[INFO ] root -   Recall:    0.474
+[INFO ] root -   F1-Score:  0.551
+[INFO ] root - Filtered correspondences: 39409 -> 39409 (threshold=0.0)
+[INFO ] root - Greedy matching: 39409 -> 3854 correspondences (7708 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 39409 -> 3854 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 20509 -> 7708 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  28
+[INFO ] root -   True Negatives:  129
+[INFO ] root -   False Positives: 13
+[INFO ] root -   False Negatives: 29
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.789
+[INFO ] root -   Precision: 0.683
+[INFO ] root -   Recall:    0.491
+[INFO ] root -   F1-Score:  0.571
+[INFO ] root - Filtered correspondences: 19254 -> 19254 (threshold=0.0)
+[INFO ] root - Greedy matching: 19254 -> 3161 correspondences (6322 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 19254 -> 3161 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 14557 -> 6322 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  29
+[INFO ] root -   True Negatives:  131
+[INFO ] root -   False Positives: 11
+[INFO ] root -   False Negatives: 28
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.804
+[INFO ] root -   Precision: 0.725
+[INFO ] root -   Recall:    0.509
+[INFO ] root -   F1-Score:  0.598
+[INFO ] root - Filtered correspondences: 10030 -> 10030 (threshold=0.0)
+[INFO ] root - Greedy matching: 10030 -> 2567 correspondences (5134 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 10030 -> 2567 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 10346 -> 5134 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  24
+[INFO ] root -   True Negatives:  133
+[INFO ] root -   False Positives: 9
+[INFO ] root -   False Negatives: 33
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.789
+[INFO ] root -   Precision: 0.727
+[INFO ] root -   Recall:    0.421
+[INFO ] root -   F1-Score:  0.533
+[INFO ] root - Filtered correspondences: 6543 -> 6543 (threshold=0.0)
+[INFO ] root - Greedy matching: 6543 -> 2069 correspondences (4138 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 6543 -> 2069 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 7753 -> 4138 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  21
+[INFO ] root -   True Negatives:  133
+[INFO ] root -   False Positives: 9
+[INFO ] root -   False Negatives: 36
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.774
+[INFO ] root -   Precision: 0.700
+[INFO ] root -   Recall:    0.368
+[INFO ] root -   F1-Score:  0.483
+[INFO ] root - Filtered correspondences: 4476 -> 4476 (threshold=0.0)
+[INFO ] root - Greedy matching: 4476 -> 1675 correspondences (3350 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 4476 -> 1675 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 5815 -> 3350 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  19
+[INFO ] root -   True Negatives:  132
+[INFO ] root -   False Positives: 10
+[INFO ] root -   False Negatives: 38
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.759
+[INFO ] root -   Precision: 0.655
+[INFO ] root -   Recall:    0.333
+[INFO ] root -   F1-Score:  0.442
+[INFO ] root - Filtered correspondences: 2751 -> 2751 (threshold=0.0)
+[INFO ] root - Greedy matching: 2751 -> 1300 correspondences (2600 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 2751 -> 1300 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 4019 -> 2600 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  15
+[INFO ] root -   True Negatives:  135
+[INFO ] root -   False Positives: 7
+[INFO ] root -   False Negatives: 42
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.754
+[INFO ] root -   Precision: 0.682
+[INFO ] root -   Recall:    0.263
+[INFO ] root -   F1-Score:  0.380
+[INFO ] PyDI.entitymatching.ml_based.MLBasedMatcher - Starting Entity Matching
+[INFO ] PyDI.entitymatching.ml_based.MLBasedMatcher - Blocking 52478 x 40000 elements
+[INFO ] PyDI.entitymatching.ml_based.MLBasedMatcher - Matching 52478 x 40000 elements after 0:00:0.000; 1315284 blocked pairs (reduction ratio: 0.9993734117153855)
+[INFO ] PyDI.entitymatching.ml_based.MLBasedMatcher - Entity Matching finished after 0:00:144.067; found 12112 correspondences.
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  61
+[INFO ] root -   True Negatives:  136
+[INFO ] root -   False Positives: 6
+[INFO ] root -   False Negatives: 6
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.943
+[INFO ] root -   Precision: 0.910
+[INFO ] root -   Recall:    0.910
+[INFO ] root -   F1-Score:  0.910
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  82
+[INFO ] root -   True Negatives:  240
+[INFO ] root -   False Positives: 20
+[INFO ] root -   False Negatives: 15
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.902
+[INFO ] root -   Precision: 0.804
+[INFO ] root -   Recall:    0.845
+[INFO ] root -   F1-Score:  0.824
+[INFO ] root - Filtered correspondences: 12112 -> 12112 (threshold=0.0)
+[INFO ] root - Greedy matching: 12112 -> 4406 correspondences (8812 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 12112 -> 4406 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 13016 -> 8812 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  50
+[INFO ] root -   True Negatives:  141
+[INFO ] root -   False Positives: 1
+[INFO ] root -   False Negatives: 17
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.914
+[INFO ] root -   Precision: 0.980
+[INFO ] root -   Recall:    0.746
+[INFO ] root -   F1-Score:  0.847
+[INFO ] root - Filtered correspondences: 8815 -> 8815 (threshold=0.0)
+[INFO ] root - Greedy matching: 8815 -> 3830 correspondences (7660 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 8815 -> 3830 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 10716 -> 7660 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  50
+[INFO ] root -   True Negatives:  141
+[INFO ] root -   False Positives: 1
+[INFO ] root -   False Negatives: 17
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.914
+[INFO ] root -   Precision: 0.980
+[INFO ] root -   Recall:    0.746
+[INFO ] root -   F1-Score:  0.847
+[INFO ] root - Filtered correspondences: 6613 -> 6613 (threshold=0.0)
+[INFO ] root - Greedy matching: 6613 -> 3330 correspondences (6660 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 6613 -> 3330 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 8758 -> 6660 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  48
+[INFO ] root -   True Negatives:  141
+[INFO ] root -   False Positives: 1
+[INFO ] root -   False Negatives: 19
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.904
+[INFO ] root -   Precision: 0.980
+[INFO ] root -   Recall:    0.716
+[INFO ] root -   F1-Score:  0.828
+[INFO ] root - Filtered correspondences: 4691 -> 4691 (threshold=0.0)
+[INFO ] root - Greedy matching: 4691 -> 2775 correspondences (5550 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 4691 -> 2775 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 6847 -> 5550 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  43
+[INFO ] root -   True Negatives:  141
+[INFO ] root -   False Positives: 1
+[INFO ] root -   False Negatives: 24
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.880
+[INFO ] root -   Precision: 0.977
+[INFO ] root -   Recall:    0.642
+[INFO ] root -   F1-Score:  0.775
+[INFO ] root - Filtered correspondences: 2913 -> 2913 (threshold=0.0)
+[INFO ] root - Greedy matching: 2913 -> 2186 correspondences (4372 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 2913 -> 2186 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 4906 -> 4372 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  36
+[INFO ] root -   True Negatives:  141
+[INFO ] root -   False Positives: 1
+[INFO ] root -   False Negatives: 31
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.847
+[INFO ] root -   Precision: 0.973
+[INFO ] root -   Recall:    0.537
+[INFO ] root -   F1-Score:  0.692
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  71
+[INFO ] root -   True Negatives:  260
+[INFO ] root -   False Positives: 0
+[INFO ] root -   False Negatives: 26
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.927
+[INFO ] root -   Precision: 1.000
+[INFO ] root -   Recall:    0.732
+[INFO ] root -   F1-Score:  0.845
+[INFO ] PyDI.entitymatching.ml_based.MLBasedMatcher - Starting Entity Matching
+[INFO ] PyDI.entitymatching.ml_based.MLBasedMatcher - Blocking 52478 x 59270 elements
+[INFO ] PyDI.entitymatching.ml_based.MLBasedMatcher - Matching 52478 x 59270 elements after 0:00:0.000; 1071227 blocked pairs (reduction ratio: 0.9996555951108933)
+[INFO ] PyDI.entitymatching.ml_based.MLBasedMatcher - Entity Matching finished after 0:00:113.707; found 18303 correspondences.
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  57
+[INFO ] root -   True Negatives:  121
+[INFO ] root -   False Positives: 21
+[INFO ] root -   False Negatives: 13
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.840
+[INFO ] root -   Precision: 0.731
+[INFO ] root -   Recall:    0.814
+[INFO ] root -   F1-Score:  0.770
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  82
+[INFO ] root -   True Negatives:  224
+[INFO ] root -   False Positives: 31
+[INFO ] root -   False Negatives: 26
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.843
+[INFO ] root -   Precision: 0.726
+[INFO ] root -   Recall:    0.759
+[INFO ] root -   F1-Score:  0.742
+[INFO ] root - Filtered correspondences: 18303 -> 18303 (threshold=0.0)
+[INFO ] root - Greedy matching: 18303 -> 7558 correspondences (15116 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 18303 -> 7558 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 19082 -> 15116 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  55
+[INFO ] root -   True Negatives:  126
+[INFO ] root -   False Positives: 16
+[INFO ] root -   False Negatives: 15
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.854
+[INFO ] root -   Precision: 0.775
+[INFO ] root -   Recall:    0.786
+[INFO ] root -   F1-Score:  0.780
+[INFO ] root - Filtered correspondences: 10628 -> 10628 (threshold=0.0)
+[INFO ] root - Greedy matching: 10628 -> 5604 correspondences (11208 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 10628 -> 5604 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 13303 -> 11208 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  52
+[INFO ] root -   True Negatives:  127
+[INFO ] root -   False Positives: 15
+[INFO ] root -   False Negatives: 18
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.844
+[INFO ] root -   Precision: 0.776
+[INFO ] root -   Recall:    0.743
+[INFO ] root -   F1-Score:  0.759
+[INFO ] root - Filtered correspondences: 6309 -> 6309 (threshold=0.0)
+[INFO ] root - Greedy matching: 6309 -> 3928 correspondences (7856 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 6309 -> 3928 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 8956 -> 7856 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  41
+[INFO ] root -   True Negatives:  131
+[INFO ] root -   False Positives: 11
+[INFO ] root -   False Negatives: 29
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.811
+[INFO ] root -   Precision: 0.788
+[INFO ] root -   Recall:    0.586
+[INFO ] root -   F1-Score:  0.672
+[INFO ] root - Filtered correspondences: 3262 -> 3262 (threshold=0.0)
+[INFO ] root - Greedy matching: 3262 -> 2401 correspondences (4802 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 3262 -> 2401 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 5227 -> 4802 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  26
+[INFO ] root -   True Negatives:  134
+[INFO ] root -   False Positives: 8
+[INFO ] root -   False Negatives: 44
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.755
+[INFO ] root -   Precision: 0.765
+[INFO ] root -   Recall:    0.371
+[INFO ] root -   F1-Score:  0.500
+[INFO ] root - Filtered correspondences: 1226 -> 1226 (threshold=0.0)
+[INFO ] root - Greedy matching: 1226 -> 1117 correspondences (2234 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 1226 -> 1117 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 2300 -> 2234 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  15
+[INFO ] root -   True Negatives:  139
+[INFO ] root -   False Positives: 3
+[INFO ] root -   False Negatives: 55
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.726
+[INFO ] root -   Precision: 0.833
+[INFO ] root -   Recall:    0.214
+[INFO ] root -   F1-Score:  0.341
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  76
+[INFO ] root -   True Negatives:  230
+[INFO ] root -   False Positives: 25
+[INFO ] root -   False Negatives: 32
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.843
+[INFO ] root -   Precision: 0.752
+[INFO ] root -   Recall:    0.704
+[INFO ] root -   F1-Score:  0.727
+[INFO ] PyDI.entitymatching.ml_based.MLBasedMatcher - Starting Entity Matching
+[INFO ] PyDI.entitymatching.ml_based.MLBasedMatcher - Blocking 40000 x 59270 elements
+[INFO ] PyDI.entitymatching.ml_based.MLBasedMatcher - Matching 40000 x 59270 elements after 0:00:0.000; 1212964 blocked pairs (reduction ratio: 0.999488373544795)
+[INFO ] PyDI.entitymatching.ml_based.MLBasedMatcher - Entity Matching finished after 0:00:121.996; found 5530 correspondences.
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  41
+[INFO ] root -   True Negatives:  133
+[INFO ] root -   False Positives: 9
+[INFO ] root -   False Negatives: 16
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.874
+[INFO ] root -   Precision: 0.820
+[INFO ] root -   Recall:    0.719
+[INFO ] root -   F1-Score:  0.766
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  74
+[INFO ] root -   True Negatives:  233
+[INFO ] root -   False Positives: 20
+[INFO ] root -   False Negatives: 15
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.898
+[INFO ] root -   Precision: 0.787
+[INFO ] root -   Recall:    0.831
+[INFO ] root -   F1-Score:  0.809
+[INFO ] root - Filtered correspondences: 5530 -> 5530 (threshold=0.0)
+[INFO ] root - Greedy matching: 5530 -> 2350 correspondences (4700 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 5530 -> 2350 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 7279 -> 4700 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  26
+[INFO ] root -   True Negatives:  142
+[INFO ] root -   False Positives: 0
+[INFO ] root -   False Negatives: 31
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.844
+[INFO ] root -   Precision: 1.000
+[INFO ] root -   Recall:    0.456
+[INFO ] root -   F1-Score:  0.627
+[INFO ] root - Filtered correspondences: 3545 -> 3545 (threshold=0.0)
+[INFO ] root - Greedy matching: 3545 -> 1899 correspondences (3798 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 3545 -> 1899 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 5284 -> 3798 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  26
+[INFO ] root -   True Negatives:  142
+[INFO ] root -   False Positives: 0
+[INFO ] root -   False Negatives: 31
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.844
+[INFO ] root -   Precision: 1.000
+[INFO ] root -   Recall:    0.456
+[INFO ] root -   F1-Score:  0.627
+[INFO ] root - Filtered correspondences: 2506 -> 2506 (threshold=0.0)
+[INFO ] root - Greedy matching: 2506 -> 1589 correspondences (3178 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 2506 -> 1589 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 4039 -> 3178 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  24
+[INFO ] root -   True Negatives:  142
+[INFO ] root -   False Positives: 0
+[INFO ] root -   False Negatives: 33
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.834
+[INFO ] root -   Precision: 1.000
+[INFO ] root -   Recall:    0.421
+[INFO ] root -   F1-Score:  0.593
+[INFO ] root - Filtered correspondences: 1667 -> 1667 (threshold=0.0)
+[INFO ] root - Greedy matching: 1667 -> 1239 correspondences (2478 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 1667 -> 1239 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 2897 -> 2478 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  20
+[INFO ] root -   True Negatives:  142
+[INFO ] root -   False Positives: 0
+[INFO ] root -   False Negatives: 37
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.814
+[INFO ] root -   Precision: 1.000
+[INFO ] root -   Recall:    0.351
+[INFO ] root -   F1-Score:  0.519
+[INFO ] root - Filtered correspondences: 948 -> 948 (threshold=0.0)
+[INFO ] root - Greedy matching: 948 -> 790 correspondences (1580 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 948 -> 790 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 1737 -> 1580 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  15
+[INFO ] root -   True Negatives:  142
+[INFO ] root -   False Positives: 0
+[INFO ] root -   False Negatives: 42
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.789
+[INFO ] root -   Precision: 1.000
+[INFO ] root -   Recall:    0.263
+[INFO ] root -   F1-Score:  0.417
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  58
+[INFO ] root -   True Negatives:  242
+[INFO ] root -   False Positives: 11
+[INFO ] root -   False Negatives: 31
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.877
+[INFO ] root -   Precision: 0.841
+[INFO ] root -   Recall:    0.652
+[INFO ] root -   F1-Score:  0.734
+[INFO ] root - Filtered correspondences: 37050 -> 37050 (threshold=0.0)
+[INFO ] root - Greedy matching: 37050 -> 5064 correspondences (10128 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 37050 -> 5064 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 21181 -> 10128 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  61
+[INFO ] root -   True Negatives:  254
+[INFO ] root -   False Positives: 6
+[INFO ] root -   False Negatives: 36
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.882
+[INFO ] root -   Precision: 0.910
+[INFO ] root -   Recall:    0.629
+[INFO ] root -   F1-Score:  0.744
+[INFO ] root - Filtered correspondences: 33075 -> 33075 (threshold=0.0)
+[INFO ] root - Greedy matching: 33075 -> 9483 correspondences (18966 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 33075 -> 9483 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 26728 -> 18966 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  86
+[INFO ] root -   True Negatives:  199
+[INFO ] root -   False Positives: 56
+[INFO ] root -   False Negatives: 22
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.785
+[INFO ] root -   Precision: 0.606
+[INFO ] root -   Recall:    0.796
+[INFO ] root -   F1-Score:  0.688
+[INFO ] root - Filtered correspondences: 120334 -> 120334 (threshold=0.0)
+[INFO ] root - Greedy matching: 120334 -> 6042 correspondences (12084 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 120334 -> 6042 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 36674 -> 12084 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  42
+[INFO ] root -   True Negatives:  242
+[INFO ] root -   False Positives: 11
+[INFO ] root -   False Negatives: 47
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.830
+[INFO ] root -   Precision: 0.792
+[INFO ] root -   Recall:    0.472
+[INFO ] root -   F1-Score:  0.592
+[INFO ] root - Filtered correspondences: 28741 -> 28741 (threshold=0.0)
+[INFO ] root - Greedy matching: 28741 -> 2852 correspondences (5704 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 28741 -> 2852 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 22508 -> 5704 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  40
+[INFO ] root -   True Negatives:  240
+[INFO ] root -   False Positives: 13
+[INFO ] root -   False Negatives: 49
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.819
+[INFO ] root -   Precision: 0.755
+[INFO ] root -   Recall:    0.449
+[INFO ] root -   F1-Score:  0.563
+[INFO ] root - Filtered correspondences: 9886 -> 9886 (threshold=0.0)
+[INFO ] root - Greedy matching: 9886 -> 3096 correspondences (6192 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 9886 -> 3096 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 12053 -> 6192 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  66
+[INFO ] root -   True Negatives:  256
+[INFO ] root -   False Positives: 4
+[INFO ] root -   False Negatives: 31
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.902
+[INFO ] root -   Precision: 0.943
+[INFO ] root -   Recall:    0.680
+[INFO ] root -   F1-Score:  0.790
+[INFO ] root - Filtered correspondences: 7750 -> 7750 (threshold=0.0)
+[INFO ] root - Greedy matching: 7750 -> 6471 correspondences (12942 entities matched)
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 7750 -> 6471 correspondences
+[INFO ] root - GreedyOneToOneMatchingAlgorithm: 13451 -> 12942 entities
+[INFO ] root - Confusion Matrix:
+[INFO ] root -   True Positives:  82
+[INFO ] root -   True Negatives:  199
+[INFO ] root -   False Positives: 56
+[INFO ] root -   False Negatives: 26
+[INFO ] root - Performance Metrics:
+[INFO ] root -   Accuracy:  0.774
+[INFO ] root -   Precision: 0.594
+[INFO ] root -   Recall:    0.759
+[INFO ] root -   F1-Score:  0.667
+[INFO ] PyDI.entitymatching.evaluation - Cluster Size Distribution of 10840 clusters:
+[INFO ] PyDI.entitymatching.evaluation - 	Cluster Size	| Frequency	| Percentage
+[INFO ] PyDI.entitymatching.evaluation - 	──────────────────────────────────────────────────
+[INFO ] PyDI.entitymatching.evaluation - 		2	|	9340	|	86.16%
+[INFO ] PyDI.entitymatching.evaluation - 		3	|	1119	|	10.32%
+[INFO ] PyDI.entitymatching.evaluation - 		4	|	325	|	3.00%
+[INFO ] PyDI.entitymatching.evaluation - 		5	|	34	|	0.31%
+[INFO ] PyDI.entitymatching.evaluation - 		6	|	16	|	0.15%
+[INFO ] PyDI.entitymatching.evaluation - 		7	|	3	|	0.03%
+[INFO ] PyDI.entitymatching.evaluation - 		8	|	2	|	0.02%
+[INFO ] PyDI.entitymatching.evaluation - 		10	|	1	|	0.01%
+[INFO ] root - Cluster size distribution written to data/output/identity_resolution/isolated_run_20261125_shared_publisher/outputs/cluster_analysis/cluster_size_distribution.csv
+[INFO ] PyDI.entitymatching.evaluation - Cluster Size Distribution of 11104 clusters:
+[INFO ] PyDI.entitymatching.evaluation - 	Cluster Size	| Frequency	| Percentage
+[INFO ] PyDI.entitymatching.evaluation - 	──────────────────────────────────────────────────
+[INFO ] PyDI.entitymatching.evaluation - 		2	|	9804	|	88.29%
+[INFO ] PyDI.entitymatching.evaluation - 		3	|	1300	|	11.71%
+[INFO ] root - Cluster size distribution written to data/output/identity_resolution/isolated_run_20261125_shared_publisher/outputs/cluster_analysis_cleaned/cluster_size_distribution.csv

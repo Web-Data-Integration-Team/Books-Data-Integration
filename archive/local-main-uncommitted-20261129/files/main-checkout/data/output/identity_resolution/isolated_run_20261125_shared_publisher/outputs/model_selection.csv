@@ -1,0 +1,13 @@
+pair,model,cv f1 (train),val precision,val recall,val f1,params
+goodreads_amazon,LogisticRegression,0.8782890334817312,0.7948717948717948,0.9253731343283582,0.8551724137931035,"{'C': 10.0, 'class_weight': 'balanced'}"
+goodreads_amazon,RandomForest,0.8933355985366974,0.8591549295774648,0.9104477611940298,0.8840579710144928,"{'class_weight': None, 'max_depth': 5, 'n_estimators': 300}"
+goodreads_amazon,GradientBoosting,0.9044227967154796,0.9104477611940298,0.9104477611940298,0.9104477611940298,"{'learning_rate': 0.05, 'max_depth': 2, 'n_estimators': 200}"
+goodreads_amazon,Rule baseline,,0.7777777777777778,0.6268656716417911,0.6942148760330579,{'threshold': 0.99}
+goodreads_dbpedia,LogisticRegression,0.7556777272851697,0.6984126984126984,0.6285714285714286,0.6616541353383458,"{'C': 10.0, 'class_weight': None}"
+goodreads_dbpedia,RandomForest,0.8083691192528402,0.7341772151898734,0.8285714285714286,0.7785234899328859,"{'class_weight': 'balanced', 'max_depth': 10, 'n_estimators': 100}"
+goodreads_dbpedia,GradientBoosting,0.7935344894076731,0.7428571428571429,0.7428571428571429,0.7428571428571429,"{'learning_rate': 0.1, 'max_depth': 3, 'n_estimators': 100}"
+goodreads_dbpedia,Rule baseline,,0.47368421052631576,0.9,0.6206896551724138,{'threshold': 0.65}
+amazon_dbpedia,LogisticRegression,0.743253600876516,0.6811594202898551,0.8245614035087719,0.746031746031746,"{'C': 10.0, 'class_weight': 'balanced'}"
+amazon_dbpedia,RandomForest,0.8256312253432629,0.8235294117647058,0.7368421052631579,0.7777777777777778,"{'class_weight': None, 'max_depth': None, 'n_estimators': 100}"
+amazon_dbpedia,GradientBoosting,0.8242556334288089,0.7647058823529411,0.6842105263157895,0.7222222222222222,"{'learning_rate': 0.05, 'max_depth': 2, 'n_estimators': 200}"
+amazon_dbpedia,Rule baseline,,0.4274193548387097,0.9298245614035088,0.585635359116022,{'threshold': 0.65}
