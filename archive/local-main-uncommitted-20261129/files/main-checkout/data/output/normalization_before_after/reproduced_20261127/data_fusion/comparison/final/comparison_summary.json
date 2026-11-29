@@ -1,0 +1,425 @@
+{
+  "experiment": "new Data Fusion normalization comparison; fixed correspondence groups; not historical reproduction",
+  "same_input_hashes": true,
+  "same_evaluation_split": true,
+  "same_fusion_group_keys": true,
+  "fused_rows_baseline": 139147,
+  "fused_rows_treatment": 139147,
+  "fused_attribute_value_changes": 139720,
+  "test_prediction_rows": 119,
+  "test_predictions_changed": 24,
+  "baseline_custom_metrics": [
+    {
+      "attribute": "title",
+      "denominator": 24,
+      "strict_correct": 23,
+      "strict_accuracy": 0.9583333333333334,
+      "tolerant_correct": 23,
+      "tolerant_accuracy": 0.9583333333333334,
+      "strict_errors": 1,
+      "tolerant_errors": 1
+    },
+    {
+      "attribute": "authors_author",
+      "denominator": 24,
+      "strict_correct": 21,
+      "strict_accuracy": 0.875,
+      "tolerant_correct": 22,
+      "tolerant_accuracy": 0.9166666666666666,
+      "strict_errors": 3,
+      "tolerant_errors": 2
+    },
+    {
+      "attribute": "publisher",
+      "denominator": 24,
+      "strict_correct": 14,
+      "strict_accuracy": 0.5833333333333334,
+      "tolerant_correct": 18,
+      "tolerant_accuracy": 0.75,
+      "strict_errors": 10,
+      "tolerant_errors": 6
+    },
+    {
+      "attribute": "publication_date",
+      "denominator": 24,
+      "strict_correct": 24,
+      "strict_accuracy": 1.0,
+      "tolerant_correct": 24,
+      "tolerant_accuracy": 1.0,
+      "strict_errors": 0,
+      "tolerant_errors": 0
+    },
+    {
+      "attribute": "page_count",
+      "denominator": 23,
+      "strict_correct": 10,
+      "strict_accuracy": 0.4347826086956521,
+      "tolerant_correct": 14,
+      "tolerant_accuracy": 0.6086956521739131,
+      "strict_errors": 13,
+      "tolerant_errors": 9
+    },
+    {
+      "attribute": "OVERALL",
+      "denominator": 119,
+      "strict_correct": 92,
+      "strict_accuracy": 0.773109243697479,
+      "tolerant_correct": 101,
+      "tolerant_accuracy": 0.8487394957983193,
+      "strict_errors": 27,
+      "tolerant_errors": 18
+    }
+  ],
+  "treatment_custom_metrics": [
+    {
+      "attribute": "title",
+      "denominator": 24,
+      "strict_correct": 23,
+      "strict_accuracy": 0.9583333333333334,
+      "tolerant_correct": 23,
+      "tolerant_accuracy": 0.9583333333333334,
+      "strict_errors": 1,
+      "tolerant_errors": 1
+    },
+    {
+      "attribute": "authors_author",
+      "denominator": 24,
+      "strict_correct": 21,
+      "strict_accuracy": 0.875,
+      "tolerant_correct": 22,
+      "tolerant_accuracy": 0.9166666666666666,
+      "strict_errors": 3,
+      "tolerant_errors": 2
+    },
+    {
+      "attribute": "publisher",
+      "denominator": 24,
+      "strict_correct": 14,
+      "strict_accuracy": 0.5833333333333334,
+      "tolerant_correct": 18,
+      "tolerant_accuracy": 0.75,
+      "strict_errors": 10,
+      "tolerant_errors": 6
+    },
+    {
+      "attribute": "publication_date",
+      "denominator": 24,
+      "strict_correct": 24,
+      "strict_accuracy": 1.0,
+      "tolerant_correct": 24,
+      "tolerant_accuracy": 1.0,
+      "strict_errors": 0,
+      "tolerant_errors": 0
+    },
+    {
+      "attribute": "page_count",
+      "denominator": 23,
+      "strict_correct": 10,
+      "strict_accuracy": 0.4347826086956521,
+      "tolerant_correct": 14,
+      "tolerant_accuracy": 0.6086956521739131,
+      "strict_errors": 13,
+      "tolerant_errors": 9
+    },
+    {
+      "attribute": "OVERALL",
+      "denominator": 119,
+      "strict_correct": 92,
+      "strict_accuracy": 0.773109243697479,
+      "tolerant_correct": 101,
+      "tolerant_accuracy": 0.8487394957983193,
+      "strict_errors": 27,
+      "tolerant_errors": 18
+    }
+  ],
+  "baseline_pydi_metrics": {
+    "overall_accuracy": 0.6526946107784432,
+    "macro_accuracy": 0.6524327122153208,
+    "num_evaluated_records": 24,
+    "num_evaluated_attributes": 7,
+    "total_evaluations": 167,
+    "total_correct": 109,
+    "publisher_accuracy": 0.75,
+    "publisher_count": 24,
+    "publication_date_accuracy": 1.0,
+    "publication_date_count": 24,
+    "title_raw_accuracy": 0.375,
+    "title_raw_count": 24,
+    "title_accuracy": 0.9583333333333334,
+    "title_count": 24,
+    "page_count_accuracy": 0.6086956521739131,
+    "page_count_count": 23,
+    "authors_author_accuracy": 0.875,
+    "authors_author_count": 24,
+    "publication_date_raw_accuracy": 0.0,
+    "publication_date_raw_count": 24
+  },
+  "treatment_pydi_metrics": {
+    "overall_accuracy": 0.6526946107784432,
+    "macro_accuracy": 0.6524327122153208,
+    "num_evaluated_records": 24,
+    "num_evaluated_attributes": 7,
+    "total_evaluations": 167,
+    "total_correct": 109,
+    "title_accuracy": 0.9583333333333334,
+    "title_count": 24,
+    "publisher_accuracy": 0.75,
+    "publisher_count": 24,
+    "authors_author_accuracy": 0.875,
+    "authors_author_count": 24,
+    "publication_date_raw_accuracy": 0.0,
+    "publication_date_raw_count": 24,
+    "page_count_accuracy": 0.6086956521739131,
+    "page_count_count": 23,
+    "title_raw_accuracy": 0.375,
+    "title_raw_count": 24,
+    "publication_date_accuracy": 1.0,
+    "publication_date_count": 24
+  },
+  "baseline_selected_strategies": [
+    {
+      "attribute": "title",
+      "function": "shortest_string",
+      "trust_order": "-",
+      "dev_tolerant_correct": 21,
+      "dev_denominator": 24,
+      "dev_tolerant_accuracy": 0.875
+    },
+    {
+      "attribute": "authors_author",
+      "function": "prefer_higher_trust",
+      "trust_order": "goodreads > amazon > dbpedia",
+      "dev_tolerant_correct": 23,
+      "dev_denominator": 24,
+      "dev_tolerant_accuracy": 0.9583333333333334
+    },
+    {
+      "attribute": "publisher",
+      "function": "prefer_higher_trust",
+      "trust_order": "amazon > goodreads > dbpedia",
+      "dev_tolerant_correct": 19,
+      "dev_denominator": 24,
+      "dev_tolerant_accuracy": 0.7916666666666666
+    },
+    {
+      "attribute": "publication_date",
+      "function": "voting",
+      "trust_order": "-",
+      "dev_tolerant_correct": 23,
+      "dev_denominator": 24,
+      "dev_tolerant_accuracy": 0.9583333333333334
+    },
+    {
+      "attribute": "page_count",
+      "function": "minimum",
+      "trust_order": "-",
+      "dev_tolerant_correct": 18,
+      "dev_denominator": 23,
+      "dev_tolerant_accuracy": 0.782608695652174
+    }
+  ],
+  "treatment_selected_strategies": [
+    {
+      "attribute": "title",
+      "function": "shortest_string",
+      "trust_order": "-",
+      "dev_tolerant_correct": 21,
+      "dev_denominator": 24,
+      "dev_tolerant_accuracy": 0.875
+    },
+    {
+      "attribute": "authors_author",
+      "function": "prefer_higher_trust",
+      "trust_order": "goodreads > amazon > dbpedia",
+      "dev_tolerant_correct": 23,
+      "dev_denominator": 24,
+      "dev_tolerant_accuracy": 0.9583333333333334
+    },
+    {
+      "attribute": "publisher",
+      "function": "prefer_higher_trust",
+      "trust_order": "amazon > goodreads > dbpedia",
+      "dev_tolerant_correct": 19,
+      "dev_denominator": 24,
+      "dev_tolerant_accuracy": 0.7916666666666666
+    },
+    {
+      "attribute": "publication_date",
+      "function": "voting",
+      "trust_order": "-",
+      "dev_tolerant_correct": 23,
+      "dev_denominator": 24,
+      "dev_tolerant_accuracy": 0.9583333333333334
+    },
+    {
+      "attribute": "page_count",
+      "function": "minimum",
+      "trust_order": "-",
+      "dev_tolerant_correct": 18,
+      "dev_denominator": 23,
+      "dev_tolerant_accuracy": 0.782608695652174
+    }
+  ],
+  "baseline_final_strategy": [
+    {
+      "attribute": "title",
+      "function": "shortest_string",
+      "trust_order": "-",
+      "selection": "development grid"
+    },
+    {
+      "attribute": "publisher",
+      "function": "prefer_higher_trust",
+      "trust_order": "amazon > goodreads > dbpedia",
+      "selection": "development grid"
+    },
+    {
+      "attribute": "publication_date",
+      "function": "voting",
+      "trust_order": "-",
+      "selection": "development grid"
+    },
+    {
+      "attribute": "format",
+      "function": "prefer_higher_trust",
+      "trust_order": "amazon > goodreads > dbpedia",
+      "selection": "fixed source rule"
+    },
+    {
+      "attribute": "language",
+      "function": "prefer_higher_trust",
+      "trust_order": "amazon > goodreads > dbpedia",
+      "selection": "fixed source rule"
+    },
+    {
+      "attribute": "authors_author",
+      "function": "prefer_higher_trust",
+      "trust_order": "goodreads > amazon > dbpedia",
+      "selection": "development grid"
+    },
+    {
+      "attribute": "page_count",
+      "function": "minimum",
+      "trust_order": "-",
+      "selection": "development grid"
+    },
+    {
+      "attribute": "rating",
+      "function": "median",
+      "trust_order": "-",
+      "selection": "fixed source rule"
+    },
+    {
+      "attribute": "ratings_count",
+      "function": "median",
+      "trust_order": "-",
+      "selection": "fixed source rule"
+    },
+    {
+      "attribute": "price",
+      "function": "prefer_higher_trust",
+      "trust_order": "amazon > goodreads > dbpedia",
+      "selection": "fixed source rule"
+    },
+    {
+      "attribute": "genres_genre",
+      "function": "prefer_higher_trust",
+      "trust_order": "goodreads > amazon > dbpedia",
+      "selection": "fixed, no gold truth"
+    },
+    {
+      "attribute": "edition",
+      "function": "prefer_higher_trust",
+      "trust_order": "amazon > goodreads > dbpedia",
+      "selection": "fixed, no gold truth"
+    },
+    {
+      "attribute": "awards_award",
+      "function": "prefer_higher_trust",
+      "trust_order": "goodreads > amazon > dbpedia",
+      "selection": "fixed, no gold truth"
+    }
+  ],
+  "treatment_final_strategy": [
+    {
+      "attribute": "title",
+      "function": "shortest_string",
+      "trust_order": "-",
+      "selection": "development grid"
+    },
+    {
+      "attribute": "publisher",
+      "function": "prefer_higher_trust",
+      "trust_order": "amazon > goodreads > dbpedia",
+      "selection": "development grid"
+    },
+    {
+      "attribute": "publication_date",
+      "function": "voting",
+      "trust_order": "-",
+      "selection": "development grid"
+    },
+    {
+      "attribute": "format",
+      "function": "prefer_higher_trust",
+      "trust_order": "amazon > goodreads > dbpedia",
+      "selection": "fixed source rule"
+    },
+    {
+      "attribute": "language",
+      "function": "prefer_higher_trust",
+      "trust_order": "amazon > goodreads > dbpedia",
+      "selection": "fixed source rule"
+    },
+    {
+      "attribute": "authors_author",
+      "function": "prefer_higher_trust",
+      "trust_order": "goodreads > amazon > dbpedia",
+      "selection": "development grid"
+    },
+    {
+      "attribute": "page_count",
+      "function": "minimum",
+      "trust_order": "-",
+      "selection": "development grid"
+    },
+    {
+      "attribute": "rating",
+      "function": "median",
+      "trust_order": "-",
+      "selection": "fixed source rule"
+    },
+    {
+      "attribute": "ratings_count",
+      "function": "median",
+      "trust_order": "-",
+      "selection": "fixed source rule"
+    },
+    {
+      "attribute": "price",
+      "function": "prefer_higher_trust",
+      "trust_order": "amazon > goodreads > dbpedia",
+      "selection": "fixed source rule"
+    },
+    {
+      "attribute": "genres_genre",
+      "function": "prefer_higher_trust",
+      "trust_order": "goodreads > amazon > dbpedia",
+      "selection": "fixed, no gold truth"
+    },
+    {
+      "attribute": "edition",
+      "function": "prefer_higher_trust",
+      "trust_order": "amazon > goodreads > dbpedia",
+      "selection": "fixed, no gold truth"
+    },
+    {
+      "attribute": "awards_award",
+      "function": "prefer_higher_trust",
+      "trust_order": "goodreads > amazon > dbpedia",
+      "selection": "fixed, no gold truth"
+    }
+  ],
+  "baseline_manifest_sha256": "c9d777d3ed49a5e3395e5cc0768dbfe347eb7770595c08ad55fd3904d3a2a0ee",
+  "treatment_manifest_sha256": "c9aac213d7fa1ed2d4ca302c711d2968fab52608f08591095c02cc89d6a7bc05"
+}

@@ -1,0 +1,7 @@
+pair,model,variant,split,correspondences,precision,recall,f1
+goodreads_amazon,LinearRule (grid 0-3),"threshold 0.8, with 1:1 (selected)",validation,5064,1.0,0.6865671641791045,0.8141592920353982
+goodreads_amazon,LinearRule (grid 0-3),"threshold 0.8, with 1:1 (selected)",test,5064,0.9104477611940298,0.6288659793814433,0.7439024390243902
+goodreads_dbpedia,LinearRule (grid 0-3),"threshold 0.7, with 1:1 (selected)",validation,9483,0.6483516483516484,0.8428571428571429,0.732919254658385
+goodreads_dbpedia,LinearRule (grid 0-3),"threshold 0.7, with 1:1 (selected)",test,9483,0.6056338028169014,0.7962962962962963,0.688
+amazon_dbpedia,LinearRule (grid 0-4),"threshold 0.6, with 1:1 (selected)",validation,6042,0.7317073170731707,0.5263157894736842,0.6122448979591836
+amazon_dbpedia,LinearRule (grid 0-4),"threshold 0.6, with 1:1 (selected)",test,6042,0.7924528301886793,0.47191011235955055,0.5915492957746479

@@ -1,12 +1,41 @@
+# Python environments and generated runtime state
 raw/
 *.jsonl
 .venv/
-.DS_Store
+.venv-pydi/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Jupyter/IPython runtime state
+.jupyter_runtime/
+.ipython/
+
+# LaTeX build products (existing tracked artifacts remain tracked)
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.lof
+*.lot
+*.log
+*.out
+*.synctex.gz
+*.toc
+
+# Local report build directories
+/latex/Report/final_integration_build/
+/latex/Report/final_submission_build_20261129/
 latex/*.aux
 latex/*.log
 latex/*.fls
 latex/*.fdb_latexmk
 latex/*.synctex.gz
-__pycache__/
 logs/
 data/output/identity_resolution/eval_*/
+
+# Editor and operating-system metadata
+.DS_Store
