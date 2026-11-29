@@ -1,0 +1,160 @@
+{
+  "title": "Books Data Integration submission data and reproducibility manifest",
+  "created_date": "2026-11-29",
+  "scope": "References canonical source and result files already in the repository; archives the exact 13,076 correspondence CSV blobs used by the November 27 Data Fusion experiment.",
+  "provenance": {
+    "goodreads": "Best Books Ever dataset, Zenodo DOI 10.5281/zenodo.4265096; source CSV has 52,478 records. The record lists CC BY-NC 4.0.",
+    "amazon": "Amazon Reviews 2023 Books metadata. The project uses the existing 40,000-row selected subset. amazon_subset.py documents filtering to titled/author-attributed records with ISBN, ranking by ratings_count descending and ASIN tie-break; source raw/meta_Books.jsonl (~14 GB) is not in the project. The dataset authors state they cannot assign a license; do not treat this manifest as redistribution permission.",
+    "dbpedia": "DBpedia dbo:Book SPARQL extraction; data/dbpedia_books.py records extraction procedure. The repository snapshot is retained because live endpoint output may change.",
+    "frozen_correspondences": "Each archived CSV was recovered from the Git blob at commit fde6f252b56068ab963f9f9d2c68ca62e73eabdf and verified against the November 27 Data Fusion manifest SHA-256 before writing this separate copy.",
+    "current_correspondences": "The current root correspondence files are a different 13,340-pair snapshot; they are listed separately and are not substitutes for the archived 13,076-pair files."
+  },
+  "files": {
+    "goodreads_source": {
+      "path": "data/books_1.Best_Books_Ever.csv",
+      "format": "csv",
+      "bytes": 73839808,
+      "records": 52478,
+      "sha256": "6b56f444a9c26fa643b41fb6b6a9248af3d81f3812e11e25595d5a65b6340453"
+    },
+    "goodreads_translated": {
+      "path": "data/goodreads.xml",
+      "format": "xml",
+      "bytes": 38126448,
+      "records": 52478,
+      "sha256": "fdda1499efd27f84ffff5c433f103023dd1e8816a99986331e58a6dc971a8ea4"
+    },
+    "amazon_selected_subset": {
+      "path": "data/amazon_books_subset.csv",
+      "format": "csv",
+      "bytes": 9178555,
+      "records": 40000,
+      "sha256": "836f84ef5facb588511f6269babf74a08132d1e330c59f0294c5b507c61737c0"
+    },
+    "amazon_translated": {
+      "path": "data/amazon.xml",
+      "format": "xml",
+      "bytes": 21602935,
+      "records": 40000,
+      "sha256": "3d5fc49001e29e24206f21b9c411fb58c593f14fc33729eb2ebbf942c10339cf"
+    },
+    "dbpedia_extraction": {
+      "path": "data/dbpedia_book_data.xml",
+      "format": "xml",
+      "bytes": 27075882,
+      "records": 59270,
+      "sha256": "d0e0a8a30074cd3257ad5de7b57f539f72c5d2174e93a0ff57fe32f6c5d97be0"
+    },
+    "dbpedia_translated": {
+      "path": "data/dbpedia.xml",
+      "format": "xml",
+      "bytes": 19846291,
+      "records": 59270,
+      "sha256": "7b9b9f96185d647133af9b82896cb77373214cd4838a8acae95f8368eefe7c96"
+    },
+    "fusion_evaluation_truth": {
+      "path": "gold_standard/fusion/fusion_evaluation_set.xml",
+      "format": "xml",
+      "bytes": 10815,
+      "records": 48,
+      "sha256": "35e3380d70446e4a7c5730b65b7c2fe8689915720d5e634360ee4dc326aad21c"
+    },
+    "current_root_fused_output": {
+      "path": "data/output/data_fusion/fused_books.csv",
+      "format": "csv",
+      "bytes": 92453477,
+      "records": 138922,
+      "sha256": "fabd268c58bf4cfa251ad7eaf809ea511ccd37cc14187ab1467b49ca5b7e1761"
+    },
+    "frozen_13076_goodreads_amazon": {
+      "path": "data/submission_subset/frozen_correspondences/goodreads_amazon.csv",
+      "format": "csv",
+      "bytes": 353510,
+      "records": 3763,
+      "sha256": "59a0f12b6999a480d07ffb86c422048747e746f9c7e27c9a1d0ce6adbd0a229f"
+    },
+    "frozen_13076_goodreads_dbpedia": {
+      "path": "data/submission_subset/frozen_correspondences/goodreads_dbpedia.csv",
+      "format": "csv",
+      "bytes": 620747,
+      "records": 7085,
+      "sha256": "798574b50d261ac2ad877049c2656ba7aae98654c0b083fa376ba52d8c6cbf81"
+    },
+    "frozen_13076_amazon_dbpedia": {
+      "path": "data/submission_subset/frozen_correspondences/amazon_dbpedia.csv",
+      "format": "csv",
+      "bytes": 195585,
+      "records": 2228,
+      "sha256": "94b71c012a1c6e2bc173e6775d092bbfd56f1bad776a7cd979a1fc4cc430c481"
+    },
+    "current_correspondence_goodreads_amazon": {
+      "path": "data/correspondences/goodreads_amazon.csv",
+      "format": "csv",
+      "bytes": 377791,
+      "records": 4029,
+      "sha256": "ff5b51327331de802f675729ce515062791cc7a4bbbda881ec0eb0fce64d74b3"
+    },
+    "current_correspondence_goodreads_dbpedia": {
+      "path": "data/correspondences/goodreads_dbpedia.csv",
+      "format": "csv",
+      "bytes": 641324,
+      "records": 7078,
+      "sha256": "8b437841ec0ba515d9555d4945b5ca3cb2d3cdd88314b8df7efe2218592b2417"
+    },
+    "current_correspondence_amazon_dbpedia": {
+      "path": "data/correspondences/amazon_dbpedia.csv",
+      "format": "csv",
+      "bytes": 166342,
+      "records": 2233,
+      "sha256": "b34521def9bb751e12eef42c5d730bb74e0c54d7b3c6a2fd1772e17f63c8e741"
+    },
+    "ir_labels_goodreads_amazon_train": {
+      "path": "gold_standard/goodreads_amazon_train.csv",
+      "format": "csv",
+      "bytes": 33066,
+      "records": 833,
+      "sha256": "1c6ce2d44e5486c7b1e06a274f5bffb4b6721e16ce86509f91b3fe625ad38b17"
+    },
+    "ir_labels_goodreads_amazon_test": {
+      "path": "gold_standard/goodreads_amazon_test.csv",
+      "format": "csv",
+      "bytes": 14204,
+      "records": 357,
+      "sha256": "707701af2424d5df0a613ede5ade8363b4be1fd1839b4aaa7a6b2e6dc3fdd9d7"
+    },
+    "ir_labels_goodreads_dbpedia_train": {
+      "path": "gold_standard/goodreads_dbpedia_train.csv",
+      "format": "csv",
+      "bytes": 34740,
+      "records": 845,
+      "sha256": "c860e6fdaecb622ef31f0d1562bdc819091abf9bc6e2b74ce2a91d7a609cd77a"
+    },
+    "ir_labels_goodreads_dbpedia_test": {
+      "path": "gold_standard/goodreads_dbpedia_test.csv",
+      "format": "csv",
+      "bytes": 14958,
+      "records": 363,
+      "sha256": "6653d7dd162ff24453f24fd23b95b52e47ea08a1e1af4cf6b8477036320297d4"
+    },
+    "ir_labels_amazon_dbpedia_train": {
+      "path": "gold_standard/amazon_dbpedia_train.csv",
+      "format": "csv",
+      "bytes": 30376,
+      "records": 796,
+      "sha256": "10d5c35d9a3d5b76dfbe30f75b43e97faa5ca59694e5f9d7a6fb0452c5585bfc"
+    },
+    "ir_labels_amazon_dbpedia_test": {
+      "path": "gold_standard/amazon_dbpedia_test.csv",
+      "format": "csv",
+      "bytes": 13090,
+      "records": 342,
+      "sha256": "a0fc57bdf5d996da89bafc985d9609dc81fd926d9a2d71657c91a9f3340d84e2"
+    }
+  },
+  "interpretation": {
+    "current_root_fused_output_records": 138922,
+    "november_27_data_fusion_experiment_groups": 139147,
+    "warning": "The current root fused CSV count and November 27 experiment group count describe different correspondence snapshots. The integrated report draft currently says 139,147 for the root fused CSV; that statement conflicts with this verified 138,922-row file and must be corrected before final report submission.",
+    "amazon_books_random.csv": "Alternate 40,000-row sample; not the primary source snapshot used by the current Amazon translated XML."
+  }
+}
