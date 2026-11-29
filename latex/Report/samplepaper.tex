@@ -61,13 +61,31 @@ editions directly; a DBpedia resource describes a work, but its infobox values
 are those of the first edition, so it is treated as the first edition of its
 work.
 
-The sources are the Goodreads ``Best Books Ever''
+The sources (Table~\ref{tab:datasets}) are the Goodreads ``Best Books Ever''
 list\footnote{\url{https://doi.org/10.5281/zenodo.4265096}} (CSV, 52,478
 records), all DBpedia resources of type \texttt{dbo:Book} from the public
 SPARQL endpoint\footnote{\url{https://dbpedia.org/sparql}} (XML, 59,270), and
 the 40,000 most-rated editions with an ISBN from the Amazon Reviews 2023
 metadata\footnote{\url{https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023}}
 (CSV), chosen by popularity to match the Goodreads list.
+
+\begin{table}[h!]
+\centering
+\caption{Input datasets (sources in the footnotes). MV = more than 30\% missing values.}
+\label{tab:datasets}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{@{}l l r r >{\RaggedRight\arraybackslash}X@{}}
+\toprule
+\textbf{Dataset} & \textbf{Format} & \textbf{\#Ent.} & \textbf{\#Attr.} & \textbf{Attributes} \\
+\midrule
+Goodreads & CSV & 52,478 & 25 & title, series (MV), author, rating, language, isbn, genres, bookFormat, edition (MV), pages, publisher, publishDate, awards (MV), numRatings, price, description, characters (MV), \dots \\
+DBpedia & XML & 59,270 & 9 & title, authors, publisher, release\_date, year, pages (MV), language, genres (MV), isbns (MV) \\
+Amazon & CSV & 40,000 & 14 & title, authors, format, publisher, edition (MV), publication\_date, language, pages, genres, average\_rating, ratings\_count, price, isbn13, isbn10 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
 
 Table~\ref{tab:schema} shows the integrated schema with 14 attributes. The
 representations differ: Amazon titles carry series or edition details in
